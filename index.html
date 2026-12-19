@@ -291,6 +291,20 @@
 .admin-panel:not(.hidden),.pbox details[open] section,.pbox:not([hidden]){animation:panelIn .36s ease-out}
 @media(max-width:600px){.pfields{grid-template-columns:1fr;gap:4px}.pbox input{font-size:16px!important}}
 @media(prefers-reduced-motion:reduce){.admin-panel,.page-view,.pbox,.pbox *{animation:none!important}}
+</style><style>
+#updates-slides-container{min-height:0}
+#updates-stage.mixed #updates-slides-container{display:grid;grid-template-columns:minmax(0,1fr)}
+#updates-stage.mixed .update-slide{grid-area:1/1;position:relative;min-width:0;align-self:stretch}
+.update-slide:not(.is-active){visibility:hidden}
+.update-slide.is-exiting{visibility:visible}
+
+.wideSlide{display:grid;align-items:center;width:100%;aspect-ratio:3;align-self:center!important}
+.wideSlide button,.wideSlide img{display:block;width:100%;aspect-ratio:3;object-fit:contain;cursor:zoom-in}
+#updates-stage .storyPhoto{width:clamp(84px,22%,240px);height:auto;aspect-ratio:4/3}
+#updates-stage.mixed .storyPhoto{width:36%;max-width:460px}
+#updates-stage .update-slide p{overflow-wrap:anywhere}
+#updates-dots{flex-wrap:wrap}
+@media(max-width:540px){#updates-stage .update-slide:not(.wideSlide){padding:12px;gap:12px}#updates-stage .update-slide p{font-size:18px}#updates-stage.mixed .storyPhoto{width:30%}}
 </style></head>
 <body class="bg-ivory text-ink font-sans antialiased selection:bg-gold/20 selection:text-ink min-h-screen flex flex-col">
 
@@ -484,7 +498,7 @@
                 <div class="max-w-6xl xl:max-w-7xl mx-auto px-5 sm:px-8 py-10 space-y-10">
 
                     <!-- BODY HIGHLIGHTS & UPDATES SLIDER -->
-                    <div class="space-y-3">
+                    <div id="highlightArea" class="space-y-3">
                         <div class="flex items-center justify-between gap-3">
                             <div class="flex items-center gap-2.5">
                                 <span class="relative flex h-2.5 w-2.5">
@@ -1206,7 +1220,8 @@
             document.getElementById('updates-heading').textContent = siteData.updatesHeading || 'New Updates & Highlights';
             const rawSpeed = Number(siteData.marqueeSpeed);
             const pauseSec = (rawSpeed >= 2 && rawSpeed <= 15) ? rawSpeed : 4;
-            const updates = (siteData.updates && siteData.updates.length) ? siteData.updates : getDefaultSiteData().updates;
+            const updates = (siteData.updates||[]).filter(u=>u&&(u.layout!=='banner'||u.imageUrl));
+            document.getElementById('highlightArea').hidden=!updates.length;
             initUpdatesSlider(updates, pauseSec);
 
             // Featured Usthad on Home (Round Portrait)
@@ -1382,16 +1397,22 @@
             const stage = document.getElementById('updates-stage');
             if (!container || !dotsWrap || !stage) return;
 
+            stage.classList.toggle('mixed',updateSlidesData.some(u=>u.layout==='banner'));
+            if(!updateSlidesData.length){container.replaceChildren();dotsWrap.replaceChildren();return}
             stage.style.setProperty('--slide-pause', (updatePauseDurationMs / 1000) + 's');
 
             container.innerHTML = updateSlidesData.map((u, idx) => {
+                if(u.layout==='banner'&&u.imageUrl){
+                  const alt=escapeHtml(u.title||'View full highlight'),src=escapeHtml(u.imageUrl);
+                  return `<div data-slide-idx="${idx}" class="update-slide wideSlide ${idx===0?'is-active':''}"><button type="button" data-lb-src="${src}" data-lb-caption="${alt}" onclick="openLightboxFromEl(this)"><img src="${src}" alt="${alt}"></button></div>`;
+                }
                 const hasImg = Boolean(u.imageUrl);
                 const clickAttr = hasImg
                     ? `data-lb-src="${escapeHtml(u.imageUrl)}" data-lb-caption="${escapeHtml(u.title)}" data-lb-meta="${escapeHtml(u.tag)} · ${escapeHtml(u.date)}" onclick="openLightboxFromEl(this)"`
                     : '';
                 return `
                     <div data-slide-idx="${idx}" class="update-slide ${idx === 0 ? 'is-active' : ''} p-4 sm:p-5 flex items-center gap-4 sm:gap-5">
-                        <div ${clickAttr} class="w-20 h-20 sm:w-24 sm:h-20 rounded-xl bg-deep text-gold-light border border-gold/30 overflow-hidden shrink-0 flex items-center justify-center ${hasImg ? 'cursor-pointer group' : ''}">
+                        <div ${clickAttr} class="storyPhoto w-20 h-20 sm:w-24 sm:h-20 rounded-xl bg-deep text-gold-light border border-gold/30 overflow-hidden shrink-0 flex items-center justify-center ${hasImg ? 'cursor-pointer group' : ''}">
                             ${hasImg
                                 ? `<img src="${escapeHtml(u.imageUrl)}" alt="${escapeHtml(u.title)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />`
                                 : `<span class="font-serif text-2xl">M</span>`}
@@ -1443,7 +1464,7 @@
             const nextSlide = slides[nextIdx];
             if (!prevSlide || !nextSlide) return;
 
-            nextSlide.classList.add('no-transition');
+            prevSlide.inert=true;nextSlide.inert=false;nextSlide.classList.add('no-transition');
             nextSlide.classList.remove('is-active', 'is-exiting');
             void nextSlide.offsetWidth;
             nextSlide.classList.remove('no-transition');
