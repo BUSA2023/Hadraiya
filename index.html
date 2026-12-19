@@ -5,43 +5,109 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Markazul Ulama Dars — Chenakkalangadi, Malappuram</title>
     <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/BUSA2023/Hadraiya/refs/heads/main/file_000000007cc08211be292d575072aa54.png">
-    <meta name="description" content="Markazul Ulama Dars, Chenakkalangadi, Malappuram, Kerala — Guidance, Knowledge, Righteous Generation.">
+    <meta name="description" content="Markazul Ulama Dars, Chenakkalangadi, Malappuram, Kerala — Guidance, Knowledge, Adab & Classical Islamic Scholarship.">
 
     <!-- Google Fonts: Cormorant Garamond (Classical Editorial Serif) & Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- Custom Tailwind Palette (Warm Alabaster, Deep Obsidian Ink, Antique Bronze — Zero Green) -->
+    <!-- Dynamic Theme Variables & Tailwind Config -->
     <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-                    },
-                    colors: {
-                        alabaster: '#FAF8F5',
-                        limestone: '#F1ECE4',
-                        sand: '#E4DDD3',
-                        ink: '#151412',
-                        charcoal: '#24221E',
-                        muted: '#6B655D',
-                        bronze: '#946B43',
-                        'bronze-light': '#C49F78',
-                        'bronze-dark': '#72502E',
+        if (typeof tailwind !== 'undefined') {
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        fontFamily: {
+                            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                        },
+                        colors: {
+                            ivory: 'var(--c-ivory)',
+                            parchment: 'var(--c-parchment)',
+                            borderline: 'var(--c-border)',
+                            deep: 'var(--c-deep)',
+                            'deep-soft': 'var(--c-deep-soft)',
+                            ink: 'var(--c-ink)',
+                            muted: 'var(--c-muted)',
+                            gold: 'var(--c-gold)',
+                            'gold-light': 'var(--c-gold-light)',
+                            'gold-dark': 'var(--c-gold-dark)',
+                        }
                     }
                 }
-            }
-        };
+            };
+        }
     </script>
 
     <style>
-        /* Editorial Animations & Smooth Transitions */
+        /* =========================================================
+           THEME PALETTES (Switchable from Separate admin.html)
+           Default: Royal Midnight Sapphire, Warm Ivory & Champagne Gold
+           ========================================================= */
+        :root,
+        [data-theme="sapphire-gold"] {
+            --c-ivory: #F9F7F3;
+            --c-parchment: #EFECE4;
+            --c-border: #DED8CA;
+            --c-deep: #10233B;
+            --c-deep-soft: #1B3556;
+            --c-ink: #16212E;
+            --c-muted: #546273;
+            --c-gold: #B88A44;
+            --c-gold-light: #DFBE7F;
+            --c-gold-dark: #8F6628;
+        }
+
+        [data-theme="burgundy-gold"] {
+            --c-ivory: #FAF7F5;
+            --c-parchment: #F2EBE6;
+            --c-border: #E2D5CC;
+            --c-deep: #3B121D;
+            --c-deep-soft: #541C2B;
+            --c-ink: #231418;
+            --c-muted: #69545A;
+            --c-gold: #B6883E;
+            --c-gold-light: #DDBB7E;
+            --c-gold-dark: #8A6223;
+        }
+
+        [data-theme="obsidian-bronze"] {
+            --c-ivory: #FAF8F5;
+            --c-parchment: #F1ECE4;
+            --c-border: #E4DDD3;
+            --c-deep: #151412;
+            --c-deep-soft: #24221E;
+            --c-ink: #151412;
+            --c-muted: #6B655D;
+            --c-gold: #946B43;
+            --c-gold-light: #C49F78;
+            --c-gold-dark: #72502E;
+        }
+
+        [data-theme="emerald-gold"] {
+            --c-ivory: #FAF7F2;
+            --c-parchment: #F1ECE1;
+            --c-border: #E2D9C8;
+            --c-deep: #0E2922;
+            --c-deep-soft: #173D33;
+            --c-ink: #131E1A;
+            --c-muted: #56635E;
+            --c-gold: #B08338;
+            --c-gold-light: #D9B675;
+            --c-gold-dark: #886122;
+        }
+
+        /* Subtle Architectural Heritage Pattern */
+        .heritage-pattern {
+            background-image: radial-gradient(rgba(184, 138, 68, 0.11) 1px, transparent 1px);
+            background-size: 22px 22px;
+        }
+
+        /* Animations */
         @keyframes fadeUp {
             from { opacity: 0; transform: translateY(14px); }
             to { opacity: 1; transform: translateY(0); }
@@ -75,7 +141,7 @@
         .spin-slow-reverse { animation: slowSpinReverse 30s linear infinite; }
         .float-gentle { animation: floatGentle 6s ease-in-out infinite; }
 
-        /* Stepped Right-to-Left Updates Slider (Enter Right -> Pause -> Exit Left) */
+        /* Body Highlights Slider (Enter Right -> Pause -> Exit Left) */
         .update-stage {
             position: relative;
             overflow: hidden;
@@ -85,7 +151,7 @@
             inset: 0;
             opacity: 0;
             transform: translateX(100%);
-            transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+            transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
             pointer-events: none;
         }
         .update-slide.is-active {
@@ -113,14 +179,14 @@
             animation-play-state: paused;
         }
 
-        /* Editorial Card Hover & Button Sheen */
+        /* Editorial Card & Button Sheen */
         .editorial-card {
             transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
         }
         .editorial-card:hover {
             transform: translateY(-3px);
-            box-shadow: 0 14px 30px -12px rgba(21, 20, 18, 0.10);
-            border-color: rgba(148, 107, 67, 0.45);
+            box-shadow: 0 16px 32px -14px rgba(16, 35, 59, 0.14);
+            border-color: var(--c-gold);
         }
 
         .btn-sheen {
@@ -143,25 +209,25 @@
         }
 
         .nav-btn.active {
-            color: #946B43;
-            border-bottom: 1.5px solid #946B43;
+            color: var(--c-gold);
+            border-bottom: 2px solid var(--c-gold);
         }
     </style>
 </head>
-<body class="bg-alabaster text-ink font-sans antialiased selection:bg-bronze/20 selection:text-ink min-h-screen flex flex-col">
+<body class="bg-ivory text-ink font-sans antialiased selection:bg-gold/20 selection:text-ink min-h-screen flex flex-col">
 
     <!-- =========================================================
-         TOP NAVIGATION BAR
+         CLEAN TOP NAVIGATION HEADER (No Highlights in Header)
          ========================================================= -->
-    <header class="sticky top-0 z-40 bg-alabaster/95 backdrop-blur-md border-b border-sand/90 shrink-0">
+    <header class="sticky top-0 z-40 shrink-0 bg-ivory/95 backdrop-blur-md border-b border-borderline shadow-sm">
         <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
             <!-- Brand & Logo -->
             <button type="button" onclick="navigateTo('home')" class="flex items-center gap-3 text-left group cursor-pointer">
-                <div id="site-logo-wrap" class="w-10 h-10 rounded-md border border-sand bg-limestone/60 flex items-center justify-center overflow-hidden p-0.5 shrink-0">
-                    <span class="font-serif text-lg font-semibold text-bronze">M</span>
+                <div id="site-logo-wrap" class="w-10 h-10 rounded-full border border-gold/45 bg-parchment flex items-center justify-center overflow-hidden p-0.5 shrink-0 shadow-sm">
+                    <span class="font-serif text-lg font-semibold text-gold">M</span>
                 </div>
                 <div class="leading-tight">
-                    <span id="site-brand-name" class="font-serif text-lg sm:text-xl font-semibold text-ink tracking-wide block group-hover:text-bronze transition-colors">
+                    <span id="site-brand-name" class="font-serif text-lg sm:text-xl font-semibold text-deep tracking-wide block group-hover:text-gold transition-colors">
                         Markazul Ulama Dars
                     </span>
                     <span id="site-brand-sub" class="text-[10px] uppercase tracking-[0.2em] text-muted block">
@@ -172,17 +238,17 @@
 
             <!-- Desktop Menu -->
             <nav class="hidden md:flex items-center gap-6" aria-label="Main Navigation">
-                <button type="button" data-nav="home" onclick="navigateTo('home')" class="nav-btn active py-1 text-xs uppercase tracking-[0.18em] text-ink/80 hover:text-bronze transition-colors cursor-pointer">Home</button>
-                <button type="button" data-nav="about" onclick="navigateTo('about')" class="nav-btn py-1 text-xs uppercase tracking-[0.18em] text-ink/80 hover:text-bronze transition-colors cursor-pointer">About</button>
-                <button type="button" data-nav="usthad" onclick="navigateTo('usthad')" class="nav-btn py-1 text-xs uppercase tracking-[0.18em] text-ink/80 hover:text-bronze transition-colors cursor-pointer">Usthad</button>
-                <button type="button" data-nav="programs" onclick="navigateTo('programs')" class="nav-btn py-1 text-xs uppercase tracking-[0.18em] text-ink/80 hover:text-bronze transition-colors cursor-pointer">Programs</button>
-                <button type="button" data-nav="events" onclick="navigateTo('events')" class="nav-btn py-1 text-xs uppercase tracking-[0.18em] text-ink/80 hover:text-bronze transition-colors cursor-pointer">Events</button>
-                <button type="button" data-nav="gallery" onclick="navigateTo('gallery')" class="nav-btn py-1 text-xs uppercase tracking-[0.18em] text-ink/80 hover:text-bronze transition-colors cursor-pointer">Gallery</button>
-                <button type="button" data-nav="contact" onclick="navigateTo('contact')" class="nav-btn py-1 text-xs uppercase tracking-[0.18em] text-ink/80 hover:text-bronze transition-colors cursor-pointer">Contact</button>
+                <button type="button" data-nav="home" onclick="navigateTo('home')" class="nav-btn active py-1 text-xs uppercase tracking-[0.18em] text-ink/85 hover:text-gold transition-colors cursor-pointer">Home</button>
+                <button type="button" data-nav="about" onclick="navigateTo('about')" class="nav-btn py-1 text-xs uppercase tracking-[0.18em] text-ink/85 hover:text-gold transition-colors cursor-pointer">About</button>
+                <button type="button" data-nav="usthad" onclick="navigateTo('usthad')" class="nav-btn py-1 text-xs uppercase tracking-[0.18em] text-ink/85 hover:text-gold transition-colors cursor-pointer">Usthad</button>
+                <button type="button" data-nav="programs" onclick="navigateTo('programs')" class="nav-btn py-1 text-xs uppercase tracking-[0.18em] text-ink/85 hover:text-gold transition-colors cursor-pointer">Programs</button>
+                <button type="button" data-nav="events" onclick="navigateTo('events')" class="nav-btn py-1 text-xs uppercase tracking-[0.18em] text-ink/85 hover:text-gold transition-colors cursor-pointer">Events</button>
+                <button type="button" data-nav="gallery" onclick="navigateTo('gallery')" class="nav-btn py-1 text-xs uppercase tracking-[0.18em] text-ink/85 hover:text-gold transition-colors cursor-pointer">Gallery</button>
+                <button type="button" data-nav="contact" onclick="navigateTo('contact')" class="nav-btn py-1 text-xs uppercase tracking-[0.18em] text-ink/85 hover:text-gold transition-colors cursor-pointer">Contact</button>
             </nav>
 
             <!-- Mobile Hamburger Button -->
-            <button type="button" onclick="toggleMobileMenu()" aria-label="Toggle Menu" class="md:hidden p-2 rounded-md border border-sand text-ink hover:border-bronze cursor-pointer">
+            <button type="button" onclick="toggleMobileMenu()" aria-label="Toggle Menu" class="md:hidden p-2 rounded-md border border-borderline text-ink hover:border-gold cursor-pointer">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
                 </svg>
@@ -190,7 +256,7 @@
         </div>
 
         <!-- Mobile Drawer -->
-        <div id="mobile-menu" class="hidden md:hidden border-t border-sand bg-alabaster px-5 py-3 space-y-1">
+        <div id="mobile-menu" class="hidden md:hidden border-t border-borderline bg-ivory px-5 py-3 space-y-1">
             <button type="button" data-nav="home" onclick="navigateTo('home'); toggleMobileMenu(false);" class="nav-btn active block w-full text-left py-2 text-xs uppercase tracking-[0.18em] text-ink/85">Home</button>
             <button type="button" data-nav="about" onclick="navigateTo('about'); toggleMobileMenu(false);" class="nav-btn block w-full text-left py-2 text-xs uppercase tracking-[0.18em] text-ink/85">About</button>
             <button type="button" data-nav="usthad" onclick="navigateTo('usthad'); toggleMobileMenu(false);" class="nav-btn block w-full text-left py-2 text-xs uppercase tracking-[0.18em] text-ink/85">Usthad</button>
@@ -207,369 +273,382 @@
     <main class="flex-1">
 
         <!-- ==================== VIEW 1: HOME ==================== -->
-        <section id="view-home" class="page-view view-enter max-w-6xl mx-auto px-5 sm:px-8 py-8 sm:py-10 space-y-8">
-            <!-- Hero Row -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pb-8 border-b border-sand">
-                <div class="lg:col-span-7 space-y-4">
-                    <span id="hero-eyebrow" class="stagger-1 inline-block text-[10px] uppercase tracking-[0.26em] text-bronze font-semibold">
-                        Chenakkalangadi &middot; Malappuram &middot; Kerala
-                    </span>
-                    <h1 id="hero-title" class="stagger-2 font-serif text-4xl sm:text-5xl lg:text-6xl font-medium text-ink leading-[1.08] tracking-tight">
-                        Markazul Ulama Dars
-                    </h1>
-                    <p id="hero-tagline" class="stagger-2 font-serif italic text-lg sm:text-xl text-bronze">
-                        Guidance &middot; Knowledge &middot; Righteous Generation
-                    </p>
-                    <p id="hero-desc" class="stagger-3 text-sm leading-relaxed text-muted font-light max-w-2xl">
-                        Rooted in the timeless Dars tradition of Kerala, Markazul Ulama Dars in Chenakkalangadi, Malappuram is an Islamic scholarly institution devoted to classical jurisprudence, Qur'anic exegesis, prophetic sciences, and spiritual refinement.
-                    </p>
-                    <div class="stagger-4 pt-2 flex flex-wrap items-center gap-3">
-                        <button type="button" id="hero-btn-primary" onclick="navigateTo('programs')" class="btn-sheen px-5 py-2.5 rounded-md bg-ink text-alabaster text-xs uppercase tracking-[0.18em] hover:bg-bronze transition-colors cursor-pointer">
-                            Explore Programs
-                        </button>
-                        <button type="button" id="hero-btn-secondary" onclick="navigateTo('contact')" class="px-5 py-2.5 rounded-md border border-sand bg-limestone/40 text-ink text-xs uppercase tracking-[0.18em] hover:border-bronze hover:text-bronze transition-colors cursor-pointer">
-                            Get in Touch
-                        </button>
-                    </div>
-                </div>
+        <section id="view-home" class="page-view view-enter">
+                <!-- Hero Banner -->
+                <div class="relative overflow-hidden border-b border-borderline heritage-pattern">
+                    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-10 sm:py-14">
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                            <div class="lg:col-span-7 space-y-4">
+                                <span id="hero-eyebrow" class="stagger-1 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-deep/5 border border-gold/30 text-[10px] uppercase tracking-[0.24em] text-gold-dark font-semibold">
+                                    Chenakkalangadi &middot; Malappuram &middot; Kerala
+                                </span>
+                                <h1 id="hero-title" class="stagger-2 font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold text-deep leading-[1.06] tracking-tight">
+                                    Markazul Ulama Dars
+                                </h1>
+                                <p id="hero-tagline" class="stagger-2 font-serif italic text-xl sm:text-2xl text-gold">
+                                    Guidance &middot; Knowledge &middot; Righteous Generation
+                                </p>
+                                <p id="hero-desc" class="stagger-3 text-sm sm:text-[15px] leading-relaxed text-muted font-light max-w-2xl"></p>
+                                <div class="stagger-4 pt-3 flex flex-wrap items-center gap-3">
+                                    <button type="button" id="hero-btn-primary" onclick="navigateTo('programs')" class="btn-sheen px-6 py-3 rounded-md bg-deep text-ivory text-xs uppercase tracking-[0.18em] hover:bg-gold transition-colors shadow-sm cursor-pointer">
+                                        Explore Programs
+                                    </button>
+                                    <button type="button" id="hero-btn-secondary" onclick="navigateTo('usthad')" class="px-6 py-3 rounded-md border border-gold/40 bg-ivory text-deep text-xs uppercase tracking-[0.18em] hover:border-gold hover:text-gold transition-colors cursor-pointer">
+                                        About Our Usthad
+                                    </button>
+                                </div>
+                            </div>
 
-                <!-- Right Feature Visual / Architectural Emblem -->
-                <div class="lg:col-span-5 flex items-center justify-center">
-                    <div class="relative w-full max-w-sm aspect-[4/3] rounded-lg border border-sand bg-limestone/50 overflow-hidden flex items-center justify-center p-6">
-                        <img id="hero-custom-img" src="" alt="Markazul Ulama Dars" class="hidden w-full h-full object-cover rounded" />
-                        <div id="hero-default-emblem" class="relative w-44 h-44 flex items-center justify-center float-gentle">
-                            <div class="absolute inset-0 rounded-full border border-dashed border-bronze/40 spin-slow"></div>
-                            <div class="absolute inset-4 rounded-full border border-sand spin-slow-reverse"></div>
-                            <div class="text-center px-3">
-                                <span class="font-serif text-3xl text-bronze block">M</span>
-                                <span class="text-[9px] uppercase tracking-[0.26em] text-muted block mt-1">Ilm &middot; Adab</span>
+                            <!-- Right Architectural Visual / Custom Feature Photo -->
+                            <div class="lg:col-span-5 flex items-center justify-center">
+                                <div class="relative w-full max-w-sm aspect-[4/3] rounded-2xl border border-gold/35 bg-deep text-ivory overflow-hidden flex items-center justify-center p-6 shadow-xl">
+                                    <img id="hero-custom-img" src="" alt="Markazul Ulama Dars" class="hidden w-full h-full object-cover rounded-xl" />
+                                    <div id="hero-default-emblem" class="relative w-48 h-48 flex items-center justify-center float-gentle">
+                                        <div class="absolute inset-0 rounded-full border border-dashed border-gold-light/45 spin-slow"></div>
+                                        <div class="absolute inset-4 rounded-full border border-gold-light/25 spin-slow-reverse"></div>
+                                        <div class="text-center px-4">
+                                            <span class="font-serif text-4xl text-gold-light block">M</span>
+                                            <span class="text-[9px] uppercase tracking-[0.28em] text-ivory/75 block mt-1.5">Ilm &middot; Adab &middot; Hikmah</span>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
-            </div>
 
-            <!-- Stepped Right-to-Left New Updates Slider -->
-            <div class="space-y-3">
-                <div class="flex items-center justify-between gap-3">
-                    <div class="flex items-center gap-3">
-                        <span class="w-2 h-2 rounded-full bg-bronze"></span>
-                        <h2 id="updates-heading" class="text-xs uppercase tracking-[0.22em] text-ink font-semibold">
-                            New Updates &amp; Highlights
+                <!-- Lower Home Content -->
+                <div class="max-w-6xl mx-auto px-5 sm:px-8 py-10 space-y-10">
+
+                    <!-- BODY HIGHLIGHTS & UPDATES SLIDER -->
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-2.5">
+                                <span class="relative flex h-2.5 w-2.5">
+                                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-gold opacity-75"></span>
+                                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-gold"></span>
+                                </span>
+                                <h2 id="updates-heading" class="text-xs uppercase tracking-[0.22em] text-deep font-semibold">
+                                    New Updates &amp; Highlights
+                                </h2>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span id="updates-counter" class="text-[11px] font-mono text-muted mr-1">01 / 03</span>
+                                <button type="button" onclick="stepUpdateSlide(-1)" aria-label="Previous highlight" class="w-7 h-7 rounded-md border border-borderline bg-ivory text-deep hover:border-gold hover:text-gold flex items-center justify-center transition-colors cursor-pointer">
+                                    &larr;
+                                </button>
+                                <button type="button" onclick="stepUpdateSlide(1)" aria-label="Next highlight" class="w-7 h-7 rounded-md border border-borderline bg-ivory text-deep hover:border-gold hover:text-gold flex items-center justify-center transition-colors cursor-pointer">
+                                    &rarr;
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="updates-stage" onmouseenter="pauseUpdatesSlider(true)" onmouseleave="pauseUpdatesSlider(false)" class="update-stage rounded-2xl border border-borderline bg-parchment/55 shadow-sm">
+                            <div id="updates-slides-container" class="relative min-h-[112px]"></div>
+                            <div class="h-[3px] bg-borderline/70 w-full overflow-hidden">
+                                <div id="updates-progress-bar" class="h-full bg-gold update-progress-bar"></div>
+                            </div>
+                        </div>
+                        <div id="updates-dots" class="flex items-center justify-center gap-2 pt-0.5"></div>
+                    </div>
+
+                    <!-- Featured Usthad (Round Portrait) + Vision & Mission -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                        <!-- Featured Usthad Spotlight with Round Photo -->
+                        <div class="lg:col-span-7 rounded-2xl border border-borderline bg-parchment/60 p-6 sm:p-7 flex flex-col sm:flex-row items-center sm:items-start gap-6 editorial-card">
+                            <div class="shrink-0 flex flex-col items-center">
+                                <div class="w-32 h-32 sm:w-36 sm:h-36 rounded-full p-1.5 border-2 border-gold/60 bg-ivory shadow-md">
+                                    <div id="home-usthad-photo-wrap" class="w-full h-full rounded-full overflow-hidden bg-deep/10 flex items-center justify-center">
+                                        <span class="font-serif text-4xl text-gold">U</span>
+                                    </div>
+                                </div>
+                                <span class="mt-2.5 px-2.5 py-0.5 rounded-full bg-gold/15 text-gold-dark text-[9px] uppercase tracking-[0.18em] font-semibold">
+                                    Model Mudarris
+                                </span>
+                            </div>
+                            <div class="space-y-2.5 flex-1 text-center sm:text-left">
+                                <span id="home-usthad-role" class="text-[10px] uppercase tracking-[0.22em] text-gold-dark font-semibold block">Chief Mudarris &amp; Spiritual Mentor</span>
+                                <h3 id="home-usthad-name" class="font-serif text-2xl sm:text-3xl font-semibold text-deep leading-tight">Shaikhuna Usthad Muhammadali Baqavi Omasheri</h3>
+                                <p id="home-usthad-bio" class="text-xs sm:text-sm leading-relaxed text-muted font-light line-clamp-5"></p>
+                                <p id="home-usthad-quote" class="font-serif italic text-sm text-deep/85 pt-1"></p>
+                                <div class="pt-2">
+                                    <button type="button" onclick="navigateTo('usthad')" class="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.18em] text-gold-dark font-semibold hover:text-deep transition-colors cursor-pointer">
+                                        <span>Read Full Biography</span>
+                                        <span>&rarr;</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Vision & Mission Cards -->
+                        <div class="lg:col-span-5 grid grid-cols-1 gap-4">
+                            <div class="rounded-2xl bg-deep text-ivory p-6 flex flex-col justify-between editorial-card border border-gold/25">
+                                <div class="space-y-2">
+                                    <span class="text-[10px] uppercase tracking-[0.24em] text-gold-light block">01 &middot; Aspiration</span>
+                                    <h3 id="home-vision-title" class="font-serif text-2xl font-medium text-ivory">Our Vision</h3>
+                                    <p id="home-vision-text" class="text-xs sm:text-sm leading-relaxed text-ivory/80 font-light"></p>
+                                </div>
+                            </div>
+                            <div class="rounded-2xl border border-borderline bg-ivory p-6 flex flex-col justify-between editorial-card">
+                                <div class="space-y-2">
+                                    <span class="text-[10px] uppercase tracking-[0.24em] text-gold-dark block">02 &middot; Purpose</span>
+                                    <h3 id="home-mission-title" class="font-serif text-2xl font-medium text-deep">Our Mission</h3>
+                                    <p id="home-mission-text" class="text-xs sm:text-sm leading-relaxed text-muted font-light"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Query Strip -->
+                    <div class="rounded-2xl border border-borderline bg-parchment/45 p-6 sm:p-7">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                            <div>
+                                <span class="text-[10px] uppercase tracking-[0.22em] text-gold-dark font-semibold block">Direct Correspondence</span>
+                                <h3 class="font-serif text-2xl font-semibold text-deep">Send a Quick Query</h3>
+                            </div>
+                            <span class="text-xs text-muted font-light">Admissions, Majlis timings, or scholarly inquiries</span>
+                        </div>
+                        <form onsubmit="handleHomeQuerySubmit(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                            <input id="homeQueryName" type="text" required placeholder="Your Name" class="sm:col-span-3 px-3.5 py-2.5 rounded-md border border-borderline bg-ivory text-xs text-ink focus:outline-none focus:border-gold" />
+                            <input id="homeQueryContact" type="text" required placeholder="Phone or Email" class="sm:col-span-3 px-3.5 py-2.5 rounded-md border border-borderline bg-ivory text-xs text-ink focus:outline-none focus:border-gold" />
+                            <input id="homeQueryMessage" type="text" required placeholder="Your question or message..." class="sm:col-span-4 px-3.5 py-2.5 rounded-md border border-borderline bg-ivory text-xs text-ink focus:outline-none focus:border-gold" />
+                            <button type="submit" class="sm:col-span-2 btn-sheen px-4 py-2.5 rounded-md bg-deep text-ivory text-[11px] uppercase tracking-[0.16em] hover:bg-gold transition-colors cursor-pointer">
+                                Send Query
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== VIEW 2: ABOUT ==================== -->
+            <section id="view-about" class="page-view hidden max-w-6xl mx-auto px-5 sm:px-8 py-10 space-y-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-8 border-b border-borderline">
+                    <div class="lg:col-span-7 space-y-4">
+                        <span class="text-[10px] uppercase tracking-[0.24em] text-gold-dark font-semibold block">About the Institution</span>
+                        <h2 id="about-heading" class="font-serif text-3xl sm:text-4xl font-semibold text-deep leading-tight">
+                            Preserving Sacred Scholarship in Malappuram
                         </h2>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <span id="updates-counter" class="text-[11px] font-mono text-muted mr-1">01 / 04</span>
-                        <button type="button" onclick="stepUpdateSlide(-1)" aria-label="Previous update" class="w-7 h-7 rounded border border-sand bg-alabaster text-ink hover:border-bronze hover:text-bronze flex items-center justify-center transition-colors cursor-pointer">
-                            &larr;
-                        </button>
-                        <button type="button" onclick="stepUpdateSlide(1)" aria-label="Next update" class="w-7 h-7 rounded border border-sand bg-alabaster text-ink hover:border-bronze hover:text-bronze flex items-center justify-center transition-colors cursor-pointer">
-                            &rarr;
-                        </button>
-                    </div>
-                </div>
-
-                <div id="updates-stage" onmouseenter="pauseUpdatesSlider(true)" onmouseleave="pauseUpdatesSlider(false)" class="update-stage rounded-lg border border-sand bg-limestone/45">
-                    <div id="updates-slides-container" class="relative min-h-[116px]"></div>
-                    <div class="h-0.5 bg-sand/70 w-full overflow-hidden">
-                        <div id="updates-progress-bar" class="h-full bg-bronze update-progress-bar"></div>
-                    </div>
-                </div>
-                <div id="updates-dots" class="flex items-center justify-center gap-2 pt-0.5"></div>
-            </div>
-
-            <!-- Featured Usthad + Vision & Mission Grid -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-2">
-                <!-- Featured Usthad Spotlight -->
-                <div class="lg:col-span-6 rounded-lg border border-sand bg-limestone/40 p-6 flex flex-col sm:flex-row gap-5 editorial-card">
-                    <div id="home-usthad-photo-wrap" class="w-24 h-28 sm:w-28 sm:h-36 rounded-md border border-sand bg-alabaster overflow-hidden shrink-0 flex items-center justify-center">
-                        <span class="font-serif text-3xl text-bronze/60">U</span>
-                    </div>
-                    <div class="space-y-2 flex-1">
-                        <span id="home-usthad-role" class="text-[10px] uppercase tracking-[0.2em] text-bronze block">Chief Usthad &amp; Spiritual Mentor</span>
-                        <h3 id="home-usthad-name" class="font-serif text-2xl font-medium text-ink">Principal Mudarris</h3>
-                        <p id="home-usthad-bio" class="text-xs leading-relaxed text-muted font-light"></p>
-                        <p id="home-usthad-quote" class="font-serif italic text-sm text-ink/80 pt-1"></p>
-                        <button type="button" onclick="navigateTo('usthad')" class="pt-1 text-[10px] uppercase tracking-[0.18em] text-bronze hover:text-ink transition-colors cursor-pointer">
-                            Meet Our Scholars &rarr;
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Vision & Mission Cards -->
-                <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div class="rounded-lg bg-ink text-alabaster p-5 flex flex-col justify-between editorial-card">
-                        <div class="space-y-2">
-                            <span class="text-[10px] uppercase tracking-[0.22em] text-bronze-light block">01 &middot; Aspiration</span>
-                            <h3 id="home-vision-title" class="font-serif text-2xl font-medium text-alabaster">Our Vision</h3>
-                            <p id="home-vision-text" class="text-xs leading-relaxed text-alabaster/75 font-light"></p>
+                        <p id="about-p1" class="text-sm sm:text-[15px] leading-relaxed text-muted font-light"></p>
+                        <p id="about-p2" class="text-sm sm:text-[15px] leading-relaxed text-muted font-light"></p>
+                        <div class="pt-2">
+                            <button type="button" onclick="navigateTo('contact')" class="btn-sheen px-6 py-2.5 rounded-md bg-deep text-ivory text-xs uppercase tracking-[0.18em] hover:bg-gold transition-colors cursor-pointer">
+                                Get in Touch
+                            </button>
                         </div>
                     </div>
-                    <div class="rounded-lg border border-sand bg-limestone/60 p-5 flex flex-col justify-between editorial-card">
-                        <div class="space-y-2">
-                            <span class="text-[10px] uppercase tracking-[0.22em] text-bronze block">02 &middot; Purpose</span>
-                            <h3 id="home-mission-title" class="font-serif text-2xl font-medium text-ink">Our Mission</h3>
-                            <p id="home-mission-text" class="text-xs leading-relaxed text-muted font-light"></p>
+                    <div class="lg:col-span-5 space-y-4">
+                        <div class="rounded-2xl bg-deep text-ivory p-6 space-y-2 border border-gold/25">
+                            <span class="text-[10px] uppercase tracking-[0.22em] text-gold-light block">Vision</span>
+                            <h3 id="about-vision-title" class="font-serif text-2xl font-medium">Our Vision</h3>
+                            <p id="about-vision-text" class="text-xs sm:text-sm leading-relaxed text-ivory/80 font-light"></p>
+                        </div>
+                        <div class="rounded-2xl border border-borderline bg-parchment/60 p-6 space-y-2">
+                            <span class="text-[10px] uppercase tracking-[0.22em] text-gold-dark block">Mission</span>
+                            <h3 id="about-mission-title" class="font-serif text-2xl font-medium text-deep">Our Mission</h3>
+                            <p id="about-mission-text" class="text-xs sm:text-sm leading-relaxed text-muted font-light"></p>
                         </div>
                     </div>
                 </div>
-            </div>
 
-            <!-- First-Page Quick Query Strip -->
-            <div class="rounded-lg border border-sand bg-alabaster p-6">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-                    <div>
-                        <span class="text-[10px] uppercase tracking-[0.22em] text-bronze block">Direct Correspondence</span>
-                        <h3 class="font-serif text-2xl font-medium text-ink">Send a Quick Query</h3>
-                    </div>
-                    <span class="text-xs text-muted font-light">Admissions, Majlis timings, or general inquiries</span>
+                <div class="space-y-4">
+                    <span class="text-[10px] uppercase tracking-[0.24em] text-gold-dark font-semibold block">Core Pillars</span>
+                    <div id="pillars-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
                 </div>
-                <form onsubmit="handleHomeQuerySubmit(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-3">
-                    <input id="homeQueryName" type="text" required placeholder="Your Name" class="sm:col-span-3 px-3.5 py-2.5 rounded-md border border-sand bg-limestone/30 text-xs text-ink focus:outline-none focus:border-bronze" />
-                    <input id="homeQueryContact" type="text" required placeholder="Phone or Email" class="sm:col-span-3 px-3.5 py-2.5 rounded-md border border-sand bg-limestone/30 text-xs text-ink focus:outline-none focus:border-bronze" />
-                    <input id="homeQueryMessage" type="text" required placeholder="Your question or message..." class="sm:col-span-4 px-3.5 py-2.5 rounded-md border border-sand bg-limestone/30 text-xs text-ink focus:outline-none focus:border-bronze" />
-                    <button type="submit" class="sm:col-span-2 btn-sheen px-4 py-2.5 rounded-md bg-ink text-alabaster text-[11px] uppercase tracking-[0.16em] hover:bg-bronze transition-colors cursor-pointer">
-                        Send Query
+            </section>
+
+            <!-- ==================== VIEW 3: USTHAD ==================== -->
+            <section id="view-usthad" class="page-view hidden max-w-5xl mx-auto px-5 sm:px-8 py-10 space-y-8">
+                <div class="border-b border-borderline pb-5 text-center sm:text-left">
+                    <span class="text-[10px] uppercase tracking-[0.24em] text-gold-dark font-semibold block">Scholarly Leadership</span>
+                    <h2 id="usthad-heading" class="font-serif text-3xl sm:text-4xl font-semibold text-deep mt-1">About Our Usthad</h2>
+                </div>
+                <div id="usthad-list-grid" class="space-y-8"></div>
+            </section>
+
+            <!-- ==================== VIEW 4: PROGRAMS ==================== -->
+            <section id="view-programs" class="page-view hidden max-w-6xl mx-auto px-5 sm:px-8 py-10 space-y-6">
+                <div class="border-b border-borderline pb-4">
+                    <span class="text-[10px] uppercase tracking-[0.24em] text-gold-dark font-semibold block">Academic &amp; Spiritual Life</span>
+                    <h2 id="programs-heading" class="font-serif text-3xl sm:text-4xl font-semibold text-deep mt-1">Programs &amp; Activities</h2>
+                </div>
+                <div id="programs-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
+            </section>
+
+            <!-- ==================== VIEW 5: EVENTS ==================== -->
+            <section id="view-events" class="page-view hidden max-w-6xl mx-auto px-5 sm:px-8 py-10 space-y-6">
+                <div class="border-b border-borderline pb-4">
+                    <span class="text-[10px] uppercase tracking-[0.24em] text-gold-dark font-semibold block">Institutional Calendar</span>
+                    <h2 id="events-heading" class="font-serif text-3xl sm:text-4xl font-semibold text-deep mt-1">News &amp; Upcoming Events</h2>
+                </div>
+                <div id="events-container" class="rounded-2xl border border-borderline bg-parchment/45 p-6 sm:p-8"></div>
+            </section>
+
+            <!-- ==================== VIEW 6: GALLERY ==================== -->
+            <section id="view-gallery" class="page-view hidden max-w-6xl mx-auto px-5 sm:px-8 py-10 space-y-6">
+                <div class="border-b border-borderline pb-4">
+                    <span class="text-[10px] uppercase tracking-[0.24em] text-gold-dark font-semibold block">Visual Archive</span>
+                    <h2 id="gallery-heading" class="font-serif text-3xl sm:text-4xl font-semibold text-deep mt-1">Gallery</h2>
+                </div>
+                <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            </section>
+
+            <!-- ==================== VIEW 7: CONTACT ==================== -->
+            <section id="view-contact" class="page-view hidden max-w-6xl mx-auto px-5 sm:px-8 py-10 space-y-6">
+                <div class="border-b border-borderline pb-4">
+                    <span class="text-[10px] uppercase tracking-[0.24em] text-gold-dark font-semibold block">Reach Us</span>
+                    <h2 id="contact-heading" class="font-serif text-3xl sm:text-4xl font-semibold text-deep mt-1">Contact Us</h2>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    <!-- Contact Details -->
+                    <div class="lg:col-span-5 space-y-4">
+                        <div class="rounded-2xl border border-borderline bg-parchment/55 p-6 space-y-4">
+                            <div>
+                                <span class="text-[10px] uppercase tracking-[0.2em] text-gold-dark font-semibold block mb-1">Address</span>
+                                <p id="contact-address" class="text-sm text-ink font-light leading-relaxed"></p>
+                            </div>
+                            <div class="pt-3 border-t border-borderline flex items-center justify-between gap-2">
+                                <div>
+                                    <span class="text-[10px] uppercase tracking-[0.2em] text-gold-dark font-semibold block mb-0.5">Phone</span>
+                                    <a id="contact-phone-link" href="tel:+919745675211" class="text-sm text-ink hover:text-gold transition-colors">+91 97456 75211</a>
+                                </div>
+                                <button type="button" onclick="copyText(siteData.contact.phone, 'Phone number copied')" class="px-2.5 py-1 rounded border border-borderline bg-ivory text-[10px] uppercase tracking-[0.14em] text-muted hover:border-gold hover:text-gold cursor-pointer">Copy</button>
+                            </div>
+                            <div class="pt-3 border-t border-borderline flex items-center justify-between gap-2">
+                                <div class="min-w-0">
+                                    <span class="text-[10px] uppercase tracking-[0.2em] text-gold-dark font-semibold block mb-0.5">Email</span>
+                                    <a id="contact-email-link" href="mailto:thamereenutwalaba786@gmail.com" class="text-sm text-ink hover:text-gold transition-colors break-all">thamereenutwalaba786@gmail.com</a>
+                                </div>
+                                <button type="button" onclick="copyText(siteData.contact.email, 'Email copied')" class="px-2.5 py-1 rounded border border-borderline bg-ivory text-[10px] uppercase tracking-[0.14em] text-muted hover:border-gold hover:text-gold shrink-0 cursor-pointer">Copy</button>
+                            </div>
+                            <div class="pt-3 border-t border-borderline grid grid-cols-2 gap-3">
+                                <a id="contact-instagram-link" href="#" target="_blank" rel="noopener noreferrer" class="p-3 rounded-lg border border-borderline bg-ivory hover:border-gold transition-colors">
+                                    <span class="text-[9px] uppercase tracking-[0.18em] text-gold-dark font-semibold block">Instagram</span>
+                                    <span id="contact-instagram-label" class="text-xs text-ink font-medium truncate block mt-0.5">@markazul_ulama_chelari</span>
+                                </a>
+                                <a id="contact-youtube-link" href="#" target="_blank" rel="noopener noreferrer" class="p-3 rounded-lg border border-borderline bg-ivory hover:border-gold transition-colors">
+                                    <span class="text-[9px] uppercase tracking-[0.18em] text-gold-dark font-semibold block">YouTube</span>
+                                    <span id="contact-youtube-label" class="text-xs text-ink font-medium truncate block mt-0.5">Markazul Ulama Dars</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Form -->
+                    <div class="lg:col-span-7 rounded-2xl border border-borderline bg-ivory p-6 sm:p-7">
+                        <h3 class="font-serif text-2xl font-semibold text-deep mb-4">Write to the Administration</h3>
+                        <form onsubmit="handleFormSubmit(event)" class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="fullName" class="block text-[10px] uppercase tracking-[0.18em] text-muted mb-1">Full Name</label>
+                                    <input id="fullName" type="text" required placeholder="Your name" class="w-full px-3.5 py-2.5 rounded-md border border-borderline bg-parchment/35 text-sm text-ink focus:outline-none focus:border-gold" />
+                                </div>
+                                <div>
+                                    <label for="contactInfo" class="block text-[10px] uppercase tracking-[0.18em] text-muted mb-1">Phone or Email</label>
+                                    <input id="contactInfo" type="text" required placeholder="+91 ... or email" class="w-full px-3.5 py-2.5 rounded-md border border-borderline bg-parchment/35 text-sm text-ink focus:outline-none focus:border-gold" />
+                                </div>
+                            </div>
+                            <div>
+                                <label for="message" class="block text-[10px] uppercase tracking-[0.18em] text-muted mb-1">Message</label>
+                                <textarea id="message" rows="4" required placeholder="How may we assist you?" class="w-full px-3.5 py-2.5 rounded-md border border-borderline bg-parchment/35 text-sm text-ink focus:outline-none focus:border-gold"></textarea>
+                            </div>
+                            <button type="submit" class="btn-sheen px-6 py-2.5 rounded-md bg-deep text-ivory text-xs uppercase tracking-[0.18em] hover:bg-gold transition-colors cursor-pointer">
+                                Submit Inquiry
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- =========================================================
+             INSTITUTIONAL FOOTER
+             ========================================================= -->
+        <footer class="bg-deep text-ivory/80 border-t border-gold/25 shrink-0">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8 py-6">
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pb-4 border-b border-ivory/10">
+                    <div class="text-center sm:text-left">
+                        <p id="footer-org-name" class="font-serif text-lg sm:text-xl font-medium text-ivory tracking-wide leading-tight">
+                            Markazul Ulama Dars, Chenakkalangadi
+                        </p>
+                        <p id="footer-tagline" class="font-serif italic text-xs text-gold-light tracking-wide mt-0.5">
+                            Knowledge &middot; Adab &middot; Scholarship
+                        </p>
+                    </div>
+
+                    <!-- Social Media Icon Tiles -->
+                    <div class="flex items-center justify-center gap-2.5" aria-label="Social Media Links">
+                        <a id="footer-ig-link" href="#" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram" class="w-8 h-8 rounded-md bg-deep-soft border border-ivory/10 flex items-center justify-center text-ivory/80 hover:bg-gold hover:border-gold hover:text-ivory hover:-translate-y-0.5 transition-all duration-200">
+                            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                        </a>
+                        <a id="footer-yt-link" href="#" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube" class="w-8 h-8 rounded-md bg-deep-soft border border-ivory/10 flex items-center justify-center text-ivory/80 hover:bg-gold hover:border-gold hover:text-ivory hover:-translate-y-0.5 transition-all duration-200">
+                            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                        </a>
+                        <a id="footer-wa-link" href="#" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp" class="w-8 h-8 rounded-md bg-deep-soft border border-ivory/10 flex items-center justify-center text-ivory/80 hover:bg-gold hover:border-gold hover:text-ivory hover:-translate-y-0.5 transition-all duration-200">
+                            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.28-1.65a11.87 11.87 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.18-3.46-8.42zM12.06 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.73.98 1-3.63-.24-.37a9.84 9.84 0 0 1-1.52-5.27c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.9-9.9 9.9zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>
+                        </a>
+                        <a id="footer-email-link" href="mailto:thamereenutwalaba786@gmail.com" aria-label="Email" title="Email" class="w-8 h-8 rounded-md bg-deep-soft border border-ivory/10 flex items-center justify-center text-ivory/80 hover:bg-gold hover:border-gold hover:text-ivory hover:-translate-y-0.5 transition-all duration-200">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" /></svg>
+                        </a>
+                        <a id="footer-phone-link" href="tel:+919745675211" aria-label="Phone" title="Call Us" class="w-8 h-8 rounded-md bg-deep-soft border border-ivory/10 flex items-center justify-center text-ivory/80 hover:bg-gold hover:border-gold hover:text-ivory hover:-translate-y-0.5 transition-all duration-200">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" /></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Bottom Copyright & Scroll-to-Top -->
+                <div class="pt-4 flex flex-wrap items-center justify-between gap-3 text-[11px]">
+                    <p class="text-ivory/60 font-light">
+                        &copy; <span id="year"></span> <span id="footer-copy-name">Markazul Ulama Dars, Chenakkalangadi</span> &middot; All Rights Reserved
+                    </p>
+                    <button type="button" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" aria-label="Back to top" title="Back to top" class="w-7 h-7 rounded bg-gold text-ivory flex items-center justify-center hover:bg-gold-dark transition-all duration-200 hover:-translate-y-0.5 shrink-0 cursor-pointer">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5" /></svg>
                     </button>
-                </form>
-            </div>
-        </section>
-
-        <!-- ==================== VIEW 2: ABOUT ==================== -->
-        <section id="view-about" class="page-view hidden max-w-6xl mx-auto px-5 sm:px-8 py-8 sm:py-10 space-y-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-8 border-b border-sand">
-                <div class="lg:col-span-7 space-y-4">
-                    <span class="text-[10px] uppercase tracking-[0.24em] text-bronze font-semibold block">About the Institution</span>
-                    <h2 id="about-heading" class="font-serif text-3xl sm:text-4xl font-medium text-ink leading-tight">
-                        Preserving Sacred Scholarship in Malappuram
-                    </h2>
-                    <p id="about-p1" class="text-sm leading-relaxed text-muted font-light"></p>
-                    <p id="about-p2" class="text-sm leading-relaxed text-muted font-light"></p>
-                    <div class="pt-2">
-                        <button type="button" onclick="navigateTo('contact')" class="btn-sheen px-5 py-2.5 rounded-md bg-ink text-alabaster text-xs uppercase tracking-[0.18em] hover:bg-bronze transition-colors cursor-pointer">
-                            Get in Touch
-                        </button>
-                    </div>
-                </div>
-                <div class="lg:col-span-5 space-y-4">
-                    <div class="rounded-lg bg-ink text-alabaster p-6 space-y-2">
-                        <span class="text-[10px] uppercase tracking-[0.22em] text-bronze-light block">Vision</span>
-                        <h3 id="about-vision-title" class="font-serif text-2xl font-medium">Our Vision</h3>
-                        <p id="about-vision-text" class="text-xs sm:text-sm leading-relaxed text-alabaster/80 font-light"></p>
-                    </div>
-                    <div class="rounded-lg border border-sand bg-limestone/60 p-6 space-y-2">
-                        <span class="text-[10px] uppercase tracking-[0.22em] text-bronze block">Mission</span>
-                        <h3 id="about-mission-title" class="font-serif text-2xl font-medium text-ink">Our Mission</h3>
-                        <p id="about-mission-text" class="text-xs sm:text-sm leading-relaxed text-muted font-light"></p>
-                    </div>
                 </div>
             </div>
+        </footer>
 
-            <div class="space-y-4">
-                <span class="text-[10px] uppercase tracking-[0.24em] text-bronze font-semibold block">Core Pillars</span>
-                <div id="pillars-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
-            </div>
-        </section>
-
-        <!-- ==================== VIEW 3: USTHAD ==================== -->
-        <section id="view-usthad" class="page-view hidden max-w-6xl mx-auto px-5 sm:px-8 py-8 sm:py-10 space-y-6">
-            <div class="border-b border-sand pb-4">
-                <span class="text-[10px] uppercase tracking-[0.24em] text-bronze font-semibold block">Scholarly Leadership</span>
-                <h2 id="usthad-heading" class="font-serif text-3xl sm:text-4xl font-medium text-ink mt-1">About Our Usthad</h2>
-            </div>
-            <div id="usthad-list-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-6"></div>
-        </section>
-
-        <!-- ==================== VIEW 4: PROGRAMS ==================== -->
-        <section id="view-programs" class="page-view hidden max-w-6xl mx-auto px-5 sm:px-8 py-8 sm:py-10 space-y-6">
-            <div class="border-b border-sand pb-4">
-                <span class="text-[10px] uppercase tracking-[0.24em] text-bronze font-semibold block">Academic &amp; Community Life</span>
-                <h2 id="programs-heading" class="font-serif text-3xl sm:text-4xl font-medium text-ink mt-1">Programs &amp; Activities</h2>
-            </div>
-            <div id="programs-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
-        </section>
-
-        <!-- ==================== VIEW 5: EVENTS ==================== -->
-        <section id="view-events" class="page-view hidden max-w-6xl mx-auto px-5 sm:px-8 py-8 sm:py-10 space-y-6">
-            <div class="border-b border-sand pb-4">
-                <span class="text-[10px] uppercase tracking-[0.24em] text-bronze font-semibold block">Institutional Calendar</span>
-                <h2 id="events-heading" class="font-serif text-3xl sm:text-4xl font-medium text-ink mt-1">News &amp; Upcoming Events</h2>
-            </div>
-            <div id="events-container" class="rounded-lg border border-sand bg-limestone/40 p-6 sm:p-8"></div>
-        </section>
-
-        <!-- ==================== VIEW 6: GALLERY ==================== -->
-        <section id="view-gallery" class="page-view hidden max-w-6xl mx-auto px-5 sm:px-8 py-8 sm:py-10 space-y-6">
-            <div class="border-b border-sand pb-4">
-                <span class="text-[10px] uppercase tracking-[0.24em] text-bronze font-semibold block">Visual Archive</span>
-                <h2 id="gallery-heading" class="font-serif text-3xl sm:text-4xl font-medium text-ink mt-1">Gallery</h2>
-            </div>
-            <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
-        </section>
-
-        <!-- ==================== VIEW 7: CONTACT ==================== -->
-        <section id="view-contact" class="page-view hidden max-w-6xl mx-auto px-5 sm:px-8 py-8 sm:py-10 space-y-6">
-            <div class="border-b border-sand pb-4">
-                <span class="text-[10px] uppercase tracking-[0.24em] text-bronze font-semibold block">Reach Us</span>
-                <h2 id="contact-heading" class="font-serif text-3xl sm:text-4xl font-medium text-ink mt-1">Contact Us</h2>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-                <!-- Contact Details -->
-                <div class="lg:col-span-5 space-y-4">
-                    <div class="rounded-lg border border-sand bg-limestone/45 p-5 space-y-4">
-                        <div>
-                            <span class="text-[10px] uppercase tracking-[0.2em] text-bronze block mb-1">Address</span>
-                            <p id="contact-address" class="text-sm text-ink font-light leading-relaxed"></p>
-                        </div>
-                        <div class="pt-3 border-t border-sand flex items-center justify-between gap-2">
-                            <div>
-                                <span class="text-[10px] uppercase tracking-[0.2em] text-bronze block mb-0.5">Phone</span>
-                                <a id="contact-phone-link" href="tel:+919745675211" class="text-sm text-ink hover:text-bronze transition-colors">+91 97456 75211</a>
-                            </div>
-                            <button type="button" onclick="copyText(siteData.contact.phone, 'Phone number copied')" class="px-2.5 py-1 rounded border border-sand text-[10px] uppercase tracking-[0.14em] text-muted hover:border-bronze hover:text-bronze cursor-pointer">Copy</button>
-                        </div>
-                        <div class="pt-3 border-t border-sand flex items-center justify-between gap-2">
-                            <div class="min-w-0">
-                                <span class="text-[10px] uppercase tracking-[0.2em] text-bronze block mb-0.5">Email</span>
-                                <a id="contact-email-link" href="mailto:thamereenutwalaba786@gmail.com" class="text-sm text-ink hover:text-bronze transition-colors break-all">thamereenutwalaba786@gmail.com</a>
-                            </div>
-                            <button type="button" onclick="copyText(siteData.contact.email, 'Email copied')" class="px-2.5 py-1 rounded border border-sand text-[10px] uppercase tracking-[0.14em] text-muted hover:border-bronze hover:text-bronze shrink-0 cursor-pointer">Copy</button>
-                        </div>
-                        <div class="pt-3 border-t border-sand grid grid-cols-2 gap-3">
-                            <a id="contact-instagram-link" href="#" target="_blank" rel="noopener noreferrer" class="p-3 rounded-md border border-sand bg-alabaster hover:border-bronze transition-colors">
-                                <span class="text-[9px] uppercase tracking-[0.18em] text-bronze block">Instagram</span>
-                                <span id="contact-instagram-label" class="text-xs text-ink font-medium truncate block mt-0.5">@markazul_ulama_chelari</span>
-                            </a>
-                            <a id="contact-youtube-link" href="#" target="_blank" rel="noopener noreferrer" class="p-3 rounded-md border border-sand bg-alabaster hover:border-bronze transition-colors">
-                                <span class="text-[9px] uppercase tracking-[0.18em] text-bronze block">YouTube</span>
-                                <span id="contact-youtube-label" class="text-xs text-ink font-medium truncate block mt-0.5">Markazul Ulama Dars</span>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Contact Form -->
-                <div class="lg:col-span-7 rounded-lg border border-sand bg-alabaster p-6">
-                    <h3 class="font-serif text-2xl font-medium text-ink mb-4">Write to the Administration</h3>
-                    <form onsubmit="handleFormSubmit(event)" class="space-y-4">
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div>
-                                <label for="fullName" class="block text-[10px] uppercase tracking-[0.18em] text-muted mb-1">Full Name</label>
-                                <input id="fullName" type="text" required placeholder="Your name" class="w-full px-3.5 py-2.5 rounded-md border border-sand bg-limestone/30 text-sm text-ink focus:outline-none focus:border-bronze" />
-                            </div>
-                            <div>
-                                <label for="contactInfo" class="block text-[10px] uppercase tracking-[0.18em] text-muted mb-1">Phone or Email</label>
-                                <input id="contactInfo" type="text" required placeholder="+91 ... or email" class="w-full px-3.5 py-2.5 rounded-md border border-sand bg-limestone/30 text-sm text-ink focus:outline-none focus:border-bronze" />
-                            </div>
-                        </div>
-                        <div>
-                            <label for="message" class="block text-[10px] uppercase tracking-[0.18em] text-muted mb-1">Message</label>
-                            <textarea id="message" rows="4" required placeholder="How may we assist you?" class="w-full px-3.5 py-2.5 rounded-md border border-sand bg-limestone/30 text-sm text-ink focus:outline-none focus:border-bronze"></textarea>
-                        </div>
-                        <button type="submit" class="btn-sheen px-6 py-2.5 rounded-md bg-ink text-alabaster text-xs uppercase tracking-[0.18em] hover:bg-bronze transition-colors cursor-pointer">
-                            Submit Inquiry
-                        </button>
-                    </form>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- =========================================================
-         COMPACT INSTITUTIONAL FOOTER WITH SOCIAL LOGOS
-         ========================================================= -->
-    <footer class="bg-ink text-alabaster/80 border-t border-alabaster/10 shrink-0 relative">
-        <div class="max-w-6xl mx-auto px-5 sm:px-8 py-5">
-            <!-- Brand, Tagline & Social Icons Row -->
-            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pb-4 border-b border-alabaster/10">
-                <div class="text-center sm:text-left">
-                    <p id="footer-org-name" class="font-serif text-lg sm:text-xl font-medium text-alabaster tracking-wide leading-tight">
-                        Markazul Ulama Dars, Chenakkalangadi
-                    </p>
-                    <p id="footer-tagline" class="font-serif italic text-xs text-bronze-light tracking-wide mt-0.5">
-                        Knowledge &middot; Character &middot; Service
-                    </p>
-                </div>
-
-                <!-- Social Media Icon Tiles -->
-                <div class="flex items-center justify-center gap-2.5" aria-label="Social Media Links">
-                    <!-- Instagram -->
-                    <a id="footer-ig-link" href="#" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram" class="w-8 h-8 rounded-md bg-charcoal/90 border border-alabaster/10 flex items-center justify-center text-alabaster/80 hover:bg-bronze hover:border-bronze hover:text-alabaster hover:-translate-y-0.5 transition-all duration-200">
-                        <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-                        </svg>
-                    </a>
-                    <!-- YouTube -->
-                    <a id="footer-yt-link" href="#" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube" class="w-8 h-8 rounded-md bg-charcoal/90 border border-alabaster/10 flex items-center justify-center text-alabaster/80 hover:bg-bronze hover:border-bronze hover:text-alabaster hover:-translate-y-0.5 transition-all duration-200">
-                        <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-                        </svg>
-                    </a>
-                    <!-- WhatsApp -->
-                    <a id="footer-wa-link" href="#" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp" class="w-8 h-8 rounded-md bg-charcoal/90 border border-alabaster/10 flex items-center justify-center text-alabaster/80 hover:bg-bronze hover:border-bronze hover:text-alabaster hover:-translate-y-0.5 transition-all duration-200">
-                        <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.28-1.65a11.87 11.87 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.18-3.46-8.42zM12.06 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.73.98 1-3.63-.24-.37a9.84 9.84 0 0 1-1.52-5.27c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.9-9.9 9.9zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
-                        </svg>
-                    </a>
-                    <!-- Email -->
-                    <a id="footer-email-link" href="mailto:thamereenutwalaba786@gmail.com" aria-label="Email" title="Email" class="w-8 h-8 rounded-md bg-charcoal/90 border border-alabaster/10 flex items-center justify-center text-alabaster/80 hover:bg-bronze hover:border-bronze hover:text-alabaster hover:-translate-y-0.5 transition-all duration-200">
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
-                        </svg>
-                    </a>
-                    <!-- Phone -->
-                    <a id="footer-phone-link" href="tel:+919745675211" aria-label="Phone" title="Call Us" class="w-8 h-8 rounded-md bg-charcoal/90 border border-alabaster/10 flex items-center justify-center text-alabaster/80 hover:bg-bronze hover:border-bronze hover:text-alabaster hover:-translate-y-0.5 transition-all duration-200">
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
-                        </svg>
-                    </a>
-                </div>
-            </div>
-
-            <!-- Bottom Copyright & Scroll-to-Top -->
-            <div class="pt-3.5 flex items-center justify-between gap-3 text-[11px]">
-                <p class="text-alabaster/60 font-light">
-                    &copy; <span id="year"></span> <span id="footer-copy-name">Markazul Ulama Dars, Chenakkalangadi</span> &middot; All Rights Reserved
-                </p>
-                <button type="button" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" aria-label="Back to top" title="Back to top" class="w-7 h-7 rounded bg-bronze text-alabaster flex items-center justify-center hover:bg-bronze-dark transition-all duration-200 hover:-translate-y-0.5 shrink-0 cursor-pointer">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5" />
-                    </svg>
-                </button>
-            </div>
-        </div>
-    </footer>
-
-    <!-- =========================================================
-         LIGHTBOX MODAL FOR GALLERY & UPDATE PHOTOS
-         ========================================================= -->
-    <div id="lightbox-modal" onclick="closeLightbox()" class="hidden fixed inset-0 z-50 bg-ink/90 backdrop-blur-sm flex items-center justify-center p-4">
-        <div onclick="event.stopPropagation()" class="relative max-w-3xl w-full bg-alabaster rounded-lg overflow-hidden border border-sand shadow-2xl">
-            <button type="button" onclick="closeLightbox()" aria-label="Close" class="absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-ink/80 text-alabaster flex items-center justify-center hover:bg-bronze transition-colors cursor-pointer">
+    <!-- =================================================================
+         LIGHTBOX MODAL
+         ================================================================= -->
+    <div id="lightbox-modal" onclick="closeLightbox()" class="hidden fixed inset-0 z-50 bg-deep/90 backdrop-blur-sm flex items-center justify-center p-4">
+        <div onclick="event.stopPropagation()" class="relative max-w-3xl w-full bg-ivory rounded-xl overflow-hidden border border-gold/40 shadow-2xl">
+            <button type="button" onclick="closeLightbox()" aria-label="Close" class="absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-deep/85 text-ivory flex items-center justify-center hover:bg-gold transition-colors cursor-pointer">
                 &times;
             </button>
-            <img id="lightbox-img" src="" alt="Preview" class="w-full max-h-[72vh] object-contain bg-ink" />
+            <img id="lightbox-img" src="" alt="Preview" class="w-full max-h-[72vh] object-contain bg-deep" />
             <div class="p-4 flex items-center justify-between gap-4">
-                <p id="lightbox-caption" class="font-serif text-lg text-ink"></p>
-                <span id="lightbox-meta" class="text-[11px] uppercase tracking-[0.16em] text-bronze shrink-0"></span>
+                <p id="lightbox-caption" class="font-serif text-lg text-deep"></p>
+                <span id="lightbox-meta" class="text-[11px] uppercase tracking-[0.16em] text-gold-dark shrink-0"></span>
             </div>
         </div>
     </div>
 
-    <!-- Custom Toast Notification -->
-    <div id="toast" class="fixed bottom-6 right-6 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-ink text-alabaster border border-bronze/40 px-4 py-3 rounded-md shadow-xl text-xs tracking-wide max-w-xs"></div>
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-deep text-ivory border border-gold/50 px-4 py-3 rounded-md shadow-xl text-xs tracking-wide max-w-xs"></div>
 
-    <!-- =========================================================
+    <!-- =================================================================
          PUBLIC WEBSITE LOGIC
-         ========================================================= -->
+         ================================================================= -->
     <script>
         const LOCAL_STORAGE_KEY = 'markazul_ulama_site_data_v1';
         const LOCAL_INQUIRIES_KEY = 'markazul_ulama_inquiries_v1';
 
+        const USTHAD_FULL_BIO = [
+            "Shaikhuna usthad Muhammadali Baqavi Omasheri is a distinguished Islamic scholar whose personality reflects a remarkable combination of profound knowledge, noble character and the beauty of Adab. His life is a testament to dedication, commitment and selfless service in the field of Islamic education. With a deep sense of responsibility towards preserving the light of Islamic knowledge and passing it on to future generations, he continues to make a valuable contribution to the scholarly tradition of Kerala.",
+            "Shaikhuna is a beloved disciple of the renowned scholar Ponmala Fareed Usthad (N.M.), from whom he received special affection, guidance and blessings. He carries forward the rich scholarly heritage and noble values that he inherited from his respected teacher. The Markazul Ulama Dars, which was established in Oorakam under the inspiration and guidance of Ponmala Fareed Usthad, has today grown into a well-known name in the field of Islamic education in Kerala. Continuing this remarkable scholarly tradition, Usthad Muhammadali Baqavi Omasheri now leads Markazul Ulama Dars, Chenakkalangadi.",
+            "Born in Mundupara, Omasheri, Shaikhuna began his journey of knowledge with dedication and determination. After completing his studies at Baqiyath, he embarked on his teaching career at Alpatta Kulamb, Kodur. Subsequently, he continued his scholarly journey through several renowned centres across Kerala, leaving a lasting impression through his dedicated service to Islamic education. His journey of knowledge and service, which took him through various places and communities, has now brought him to Chenakkalangadi.",
+            "While embracing the changing needs of the modern era, Shaikhuna gives special importance to preserving the light of Islamic knowledge and the brilliance of traditional scholarship without compromising their originality and authenticity. His approach reflects a fine balance between understanding contemporary needs and safeguarding the authenticity, principles and values of traditional Islamic education. In recognition of his dedication and excellence in teaching, he was honoured with the prestigious Model Mudarris Award, instituted in the name of P.M.S.A. Pookoya Thangal.",
+            "Diversity in perspectives, intellectual sharpness in approach, clarity in convictions and humility in conduct are among the distinctive qualities that define Shaikhuna's personality. His ability to combine scholarly depth with simplicity in his interactions makes him a unique personality. These qualities are also reflected in his students. Beyond imparting knowledge, he places great emphasis on nurturing Adab, developing good character and instilling essential values of life. For him, education is not merely about academic learning; it is also about shaping individuals with discipline, humility and moral responsibility.",
+            "Under his leadership, Markazul Ulama Dars, Chenakkalangadi, stands as more than just an educational institution. It represents a centre where knowledge, Adab and noble values come together to shape the lives of students. Alongside academic and scholarly development, importance is given to personal growth, moral refinement and the cultivation of a strong Islamic character. This rich educational tradition continues to spread its light among the new generation.",
+            "Viewing knowledge as the light of life and Adab as the beauty of character, Usthad Muhammadali Baqavi Omasheri continues his scholarly mission as a worthy successor to a rich tradition of Islamic scholarship. With profound knowledge, humility and an unwavering commitment to education, his journey remains an inspiration to the present generation and those yet to come."
+        ].join("\n\n");
+
         function getDefaultSiteData() {
             return {
+                schemaVersion: 3,
+                theme: 'sapphire-gold',
+                adminPasscode: '1433',
                 brandName: 'Markazul Ulama Dars',
                 brandSub: 'Chenakkalangadi · Malappuram',
                 logoUrl: 'https://raw.githubusercontent.com/BUSA2023/Hadraiya/refs/heads/main/file_000000007cc08211be292d575072aa54.png',
@@ -577,60 +656,38 @@
                 heroEyebrow: 'Chenakkalangadi · Malappuram · Kerala',
                 heroTitle: 'Markazul Ulama Dars',
                 heroTagline: 'Guidance · Knowledge · Righteous Generation',
-                heroDesc: "Rooted in the timeless Dars tradition of Kerala, Markazul Ulama Dars in Chenakkalangadi, Malappuram is an Islamic scholarly institution devoted to classical jurisprudence, Qur'anic exegesis, prophetic sciences, and spiritual refinement. Under the close mentorship of dedicated scholars, students are nurtured to unite deep sacred knowledge with humility, moral integrity, and compassionate service to society.",
+                heroDesc: "Rooted in the timeless Dars tradition of Kerala and inspired by the scholarly legacy of Ponmala Fareed Usthad (N.M.), Markazul Ulama Dars in Chenakkalangadi, Malappuram is devoted to classical Islamic sciences, Qur'anic exegesis, prophetic wisdom, and the cultivation of Adab under the leadership of Shaikhuna Usthad Muhammadali Baqavi Omasheri.",
                 heroBtnPrimary: 'Explore Programs',
-                heroBtnSecondary: 'Get in Touch',
+                heroBtnSecondary: 'About Our Usthad',
                 footerOrg: 'Markazul Ulama Dars, Chenakkalangadi',
-                footerTagline: 'Knowledge · Character · Service',
+                footerTagline: 'Knowledge · Adab · Scholarship',
                 updatesHeading: 'New Updates & Highlights',
                 marqueeSpeed: 4,
                 updates: [
-                    {
-                        tag: 'Admission',
-                        date: 'Open Soon',
-                        title: 'New Academic Year Dars Admissions',
-                        imageUrl: ''
-                    },
-                    {
-                        tag: 'Majlis',
-                        date: 'Monthly',
-                        title: 'Weekly Spiritual Gathering & Discourse',
-                        imageUrl: ''
-                    },
-                    {
-                        tag: 'Students',
-                        date: 'Campus Life',
-                        title: 'Annual Literary & Islamic Quiz Assembly',
-                        imageUrl: ''
-                    },
-                    {
-                        tag: 'Community',
-                        date: 'Outreach',
-                        title: 'Neighborhood Welfare & Guidance Initiative',
-                        imageUrl: ''
-                    }
+                    { tag: 'Admission', date: 'Open Soon', title: 'New Academic Year Dars Admissions — Chenakkalangadi', imageUrl: '' },
+                    { tag: 'Majlis', date: 'Regular', title: 'Weekly Spiritual Gathering & Scholarly Discourse', imageUrl: '' },
+                    { tag: 'Students', date: 'Campus Life', title: 'Annual Literary & Islamic Quiz Assembly', imageUrl: '' }
                 ],
                 aboutHeading: 'Preserving Sacred Scholarship in Malappuram',
-                aboutP1: 'Markazul Ulama Dars stands as a quiet sanctuary of traditional Islamic learning in Chenakkalangadi, Malappuram. Following the centuries-old Kerala Dars heritage, we guide residential students through foundational and advanced classical texts in Fiqh, Tafsir, Hadith, and Arabic sciences.',
-                aboutP2: 'Beyond classroom instruction, our institution fosters moral discipline, brotherhood, articulate expression, and active service to the wider community.',
+                aboutP1: 'Markazul Ulama Dars stands as a sanctuary of traditional Islamic learning in Chenakkalangadi, Malappuram. Continuing the revered Kerala Dars heritage initiated under the inspiration of Ponmala Fareed Usthad (N.M.), we guide residential students through classical texts in Fiqh, Tafsir, Hadith, and Arabic sciences.',
+                aboutP2: 'Under the mentorship of Shaikhuna Usthad Muhammadali Baqavi Omasheri, our institution unites academic excellence with Adab, moral refinement, articulate expression, and strong Islamic character.',
                 visionTitle: 'Our Vision',
-                visionText: 'To nurture a righteous, knowledgeable, and service-minded generation who carry sacred wisdom with humility and illuminate society through character and compassion.',
+                visionText: 'To nurture a righteous, knowledgeable, and disciplined generation who carry sacred wisdom with humility and illuminate society through Adab and character.',
                 missionTitle: 'Our Mission',
-                missionText: 'To provide authentic classical Dars education paired with spiritual mentorship, literary refinement, and meaningful community outreach in Malappuram and beyond.',
+                missionText: 'To provide authentic classical Dars education paired with spiritual mentorship, moral refinement, and literary excellence in Malappuram and beyond.',
                 pillars: [
-                    { num: '01', title: 'Dars & Learning', desc: 'Systematic classical Islamic studies in jurisprudence, theology, Arabic, and Qur\'anic sciences.' },
+                    { num: '01', title: 'Dars & Learning', desc: "Systematic classical Islamic studies in jurisprudence, theology, Arabic, and Qur'anic sciences." },
                     { num: '02', title: 'Islamic Programs', desc: 'Regular spiritual Majlis, religious discourses, and commemorative scholarly assemblies.' },
-                    { num: '03', title: 'Student Activities', desc: 'Islamic quizzes, Arabic & Malayalam literary forums, and arts development.' },
-                    { num: '04', title: 'Community Service', desc: 'Social guidance, family counseling, and compassionate outreach initiatives.' }
+                    { num: '03', title: 'Student Activities', desc: 'Islamic quizzes, Arabic & Malayalam literary forums, and arts development.' }
                 ],
                 usthadHeading: 'About Our Usthad',
                 usthads: [
                     {
-                        name: 'Principal Mudarris',
-                        role: 'Chief Usthad & Spiritual Mentor',
-                        bio: 'Dedicated to teaching classical Islamic sciences and guiding students in spiritual discipline, scholarly precision, and compassionate leadership within the community.',
-                        quote: 'True scholarship is measured not merely by what is memorized, but by the humility and service it inspires.',
-                        photoUrl: ''
+                        name: 'Shaikhuna Usthad Muhammadali Baqavi Omasheri',
+                        role: 'Chief Mudarris · Markazul Ulama Dars, Chenakkalangadi',
+                        bio: USTHAD_FULL_BIO,
+                        quote: 'Knowledge is the light of life, and Adab is the beauty of character.',
+                        photoUrl: 'usthad.jpg'
                     }
                 ],
                 programsHeading: 'Programs & Activities',
@@ -643,17 +700,12 @@
                     {
                         category: 'Spiritual Outreach',
                         title: 'Islamic Programs',
-                        desc: 'Scheduled Majlis gatherings, religious discourses, and seasonal spiritual programs open to the local community for remembrance and moral renewal.'
+                        desc: 'Scheduled Majlis gatherings, religious discourses, and seasonal spiritual programs for remembrance, reflection, and moral renewal.'
                     },
                     {
                         category: 'Co-Curricular',
                         title: 'Student Activities',
                         desc: 'Weekly student assemblies featuring Islamic quizzes, eloquence training, manuscript reading, and arts and literary competitions.'
-                    },
-                    {
-                        category: 'Public Benefit',
-                        title: 'Community Service',
-                        desc: 'Charitable assistance, youth guidance, and neighborhood welfare programs rooted in the prophetic ethos of serving humanity.'
                     }
                 ],
                 eventsHeading: 'News & Upcoming Events',
@@ -663,8 +715,7 @@
                 gallery: [
                     { plate: 'Plate I', caption: 'Dars Study Hall & Library', status: 'Soon', imageUrl: '' },
                     { plate: 'Plate II', caption: 'Monthly Majlis Gathering', status: 'Soon', imageUrl: '' },
-                    { plate: 'Plate III', caption: 'Student Literary & Quiz Forum', status: 'Soon', imageUrl: '' },
-                    { plate: 'Plate IV', caption: 'Community Service Initiative', status: 'Soon', imageUrl: '' }
+                    { plate: 'Plate III', caption: 'Student Literary & Quiz Forum', status: 'Soon', imageUrl: '' }
                 ],
                 contactHeading: 'Contact Us',
                 contact: {
@@ -679,15 +730,53 @@
             };
         }
 
+        /**
+         * Safely merges incoming stored/cloud data with defaults while upgrading
+         * legacy v1 placeholder records (removing Community Service & applying
+         * Shaikhuna's new biography/photo) without overwriting genuine admin edits.
+         */
+        function normalizeSiteData(raw) {
+            const defaults = getDefaultSiteData();
+            if (!raw || typeof raw !== 'object') return defaults;
+
+            const merged = Object.assign({}, defaults, raw);
+            merged.contact = Object.assign({}, defaults.contact, raw.contact || {});
+
+            // Ensure all list collections are valid arrays
+            merged.updates = Array.isArray(merged.updates) ? merged.updates : defaults.updates;
+            merged.pillars = Array.isArray(merged.pillars) ? merged.pillars : defaults.pillars;
+            merged.usthads = Array.isArray(merged.usthads) ? merged.usthads : defaults.usthads;
+            merged.programs = Array.isArray(merged.programs) ? merged.programs : defaults.programs;
+            merged.events = Array.isArray(merged.events) ? merged.events : defaults.events;
+            merged.gallery = Array.isArray(merged.gallery) ? merged.gallery : defaults.gallery;
+
+            // Upgrade legacy v1/v2 records cleanly without losing genuine admin edits
+            if (!raw.schemaVersion || raw.schemaVersion < 2) {
+                merged.pillars = merged.pillars.filter(p => p && !/community\s*service/i.test(p.title || ''));
+                merged.programs = merged.programs.filter(pr => pr && !/community\s*service/i.test(pr.title || ''));
+                merged.updates = merged.updates.filter(u => u && !/community/i.test(u.tag || '') && !/neighborhood welfare/i.test(u.title || ''));
+                merged.gallery = merged.gallery.filter(g => g && !/community\s*service/i.test(g.caption || ''));
+                if (!merged.usthads.length || merged.usthads[0].name === 'Principal Mudarris') {
+                    merged.usthads = defaults.usthads;
+                }
+            }
+            if (!raw.schemaVersion || raw.schemaVersion < 3) {
+                merged.theme = defaults.theme;
+                if (!raw.updatesHeading || raw.updatesHeading === 'Highlights') {
+                    merged.updatesHeading = defaults.updatesHeading;
+                }
+            }
+            return merged;
+        }
+
         let siteData = getDefaultSiteData();
 
-        // Load any locally saved data immediately before cloud sync arrives
         try {
             const cached = localStorage.getItem(LOCAL_STORAGE_KEY);
             if (cached) {
-                siteData = Object.assign(getDefaultSiteData(), JSON.parse(cached));
+                siteData = normalizeSiteData(JSON.parse(cached));
             }
-        } catch (e) { /* ignore storage restrictions */ }
+        } catch (e) { /* ignore storage errors */ }
 
         function escapeHtml(str) {
             return String(str || '')
@@ -698,6 +787,24 @@
                 .replace(/'/g, '&#39;');
         }
 
+        function formatParagraphs(text) {
+            return String(text || '')
+                .split(/\n\s*\n/)
+                .map(p => p.trim())
+                .filter(Boolean)
+                .map(p => `<p class="text-sm sm:text-[15px] leading-[1.85] text-ink/85 font-light">${escapeHtml(p)}</p>`)
+                .join('');
+        }
+
+        function applyTheme(themeKey) {
+            const valid = ['sapphire-gold', 'burgundy-gold', 'obsidian-bronze', 'emerald-gold'];
+            const chosen = valid.includes(themeKey) ? themeKey : 'sapphire-gold';
+            document.documentElement.setAttribute('data-theme', chosen);
+        }
+
+        // =========================================================
+        // PUBLIC NAVIGATION & MODALS
+        // =========================================================
         function navigateTo(viewId) {
             document.querySelectorAll('.page-view').forEach(sec => {
                 sec.classList.add('hidden');
@@ -733,6 +840,11 @@
             document.getElementById('lightbox-modal').classList.remove('hidden');
         }
 
+        function openLightboxFromEl(el) {
+            if (!el) return;
+            openLightbox(el.dataset.lbSrc || '', el.dataset.lbCaption || '', el.dataset.lbMeta || '');
+        }
+
         function closeLightbox() {
             document.getElementById('lightbox-modal').classList.add('hidden');
         }
@@ -747,6 +859,12 @@
             toastTimer = setTimeout(() => {
                 el.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
             }, 3200);
+        };
+
+        window.updateSyncBadge = function (label) {
+            const badge = document.getElementById('sync-status-badge');
+            if (!badge) return;
+            badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-gold-light"></span><span>${escapeHtml(label)}</span>`;
         };
 
         function copyText(text, successMsg) {
@@ -765,15 +883,20 @@
             document.body.removeChild(ta);
         }
 
+        // =========================================================
+        // RENDER PUBLIC SITE
+        // =========================================================
         function renderSite() {
+            applyTheme(siteData.theme || 'sapphire-gold');
+
             // Brand & Logo
             document.getElementById('site-brand-name').textContent = siteData.brandName;
             document.getElementById('site-brand-sub').textContent = siteData.brandSub;
             const logoWrap = document.getElementById('site-logo-wrap');
             if (siteData.logoUrl) {
-                logoWrap.innerHTML = `<img src="${escapeHtml(siteData.logoUrl)}" alt="Logo" class="w-full h-full object-contain" onerror="this.parentElement.innerHTML='<span class=\\'font-serif text-lg font-semibold text-bronze\\'>M</span>'" />`;
+                logoWrap.innerHTML = `<img src="${escapeHtml(siteData.logoUrl)}" alt="Logo" class="w-full h-full object-contain" onerror="this.parentElement.innerHTML='<span class=\\'font-serif text-lg font-semibold text-gold\\'>M</span>'" />`;
             } else {
-                logoWrap.innerHTML = `<span class="font-serif text-lg font-semibold text-bronze">M</span>`;
+                logoWrap.innerHTML = `<span class="font-serif text-lg font-semibold text-gold">M</span>`;
             }
 
             // Hero
@@ -795,27 +918,30 @@
                 heroDefault.classList.remove('hidden');
             }
 
-            // Auto-Scrolling Left New Updates Strip
+            // Body Highlights Slider
             document.getElementById('updates-heading').textContent = siteData.updatesHeading || 'New Updates & Highlights';
             const rawSpeed = Number(siteData.marqueeSpeed);
             const pauseSec = (rawSpeed >= 2 && rawSpeed <= 15) ? rawSpeed : 4;
             const updates = (siteData.updates && siteData.updates.length) ? siteData.updates : getDefaultSiteData().updates;
             initUpdatesSlider(updates, pauseSec);
 
-            // Featured Usthad on Home
+            // Featured Usthad on Home (Round Portrait)
             const firstUsthad = (siteData.usthads && siteData.usthads.length) ? siteData.usthads[0] : getDefaultSiteData().usthads[0];
             document.getElementById('home-usthad-name').textContent = firstUsthad.name;
             document.getElementById('home-usthad-role').textContent = firstUsthad.role;
-            document.getElementById('home-usthad-bio').textContent = firstUsthad.bio;
+            const firstPara = String(firstUsthad.bio || '').split(/\n\s*\n/)[0] || '';
+            document.getElementById('home-usthad-bio').textContent = firstPara;
             document.getElementById('home-usthad-quote').textContent = firstUsthad.quote ? `"${firstUsthad.quote}"` : '';
+
             const homePhotoWrap = document.getElementById('home-usthad-photo-wrap');
+            const initialChar = escapeHtml((firstUsthad.name || 'U').charAt(0));
             if (firstUsthad.photoUrl) {
-                homePhotoWrap.innerHTML = `<img src="${escapeHtml(firstUsthad.photoUrl)}" alt="${escapeHtml(firstUsthad.name)}" onclick="openLightbox('${escapeHtml(firstUsthad.photoUrl)}', '${escapeHtml(firstUsthad.name)}', '${escapeHtml(firstUsthad.role)}')" class="w-full h-full object-cover cursor-pointer hover:scale-105 transition-transform duration-300" />`;
+                homePhotoWrap.innerHTML = `<img src="${escapeHtml(firstUsthad.photoUrl)}" alt="${escapeHtml(firstUsthad.name)}" data-lb-src="${escapeHtml(firstUsthad.photoUrl)}" data-lb-caption="${escapeHtml(firstUsthad.name)}" data-lb-meta="${escapeHtml(firstUsthad.role)}" onclick="openLightboxFromEl(this)" onerror="this.parentElement.innerHTML='<span class=\\'font-serif text-4xl text-gold\\'>${initialChar}</span>'" class="w-full h-full object-cover object-top cursor-pointer hover:scale-105 transition-transform duration-300" />`;
             } else {
-                homePhotoWrap.innerHTML = `<span class="font-serif text-3xl text-bronze/60">${escapeHtml((firstUsthad.name || 'U').charAt(0))}</span>`;
+                homePhotoWrap.innerHTML = `<span class="font-serif text-4xl text-gold">${initialChar}</span>`;
             }
 
-            // Home & About Vision / Mission
+            // Vision & Mission
             document.getElementById('home-vision-title').textContent = siteData.visionTitle;
             document.getElementById('home-vision-text').textContent = siteData.visionText;
             document.getElementById('home-mission-title').textContent = siteData.missionTitle;
@@ -832,42 +958,51 @@
             // Core Pillars
             const pillarsGrid = document.getElementById('pillars-grid');
             pillarsGrid.innerHTML = (siteData.pillars || []).map(p => `
-                <div class="rounded-lg border border-sand bg-alabaster p-5 editorial-card">
-                    <span class="font-serif text-lg text-bronze">${escapeHtml(p.num)}</span>
-                    <h4 class="font-serif text-xl font-medium text-ink mt-1 mb-2">${escapeHtml(p.title)}</h4>
-                    <p class="text-xs leading-relaxed text-muted font-light">${escapeHtml(p.desc)}</p>
+                <div class="rounded-xl border border-borderline bg-parchment/40 p-6 editorial-card">
+                    <span class="font-serif text-xl font-semibold text-gold">${escapeHtml(p.num)}</span>
+                    <h4 class="font-serif text-2xl font-semibold text-deep mt-1 mb-2">${escapeHtml(p.title)}</h4>
+                    <p class="text-xs sm:text-sm leading-relaxed text-muted font-light">${escapeHtml(p.desc)}</p>
                 </div>
             `).join('');
 
-            // Usthad Full List
+            // Usthad Full Page (Round Portrait + Editorial Multi-Paragraph Biography)
             document.getElementById('usthad-heading').textContent = siteData.usthadHeading;
             const usthadGrid = document.getElementById('usthad-list-grid');
-            usthadGrid.innerHTML = (siteData.usthads || []).map(u => `
-                <div class="rounded-lg border border-sand bg-limestone/45 p-6 flex flex-col sm:flex-row gap-5 editorial-card">
-                    <div class="w-28 h-36 rounded-md border border-sand bg-alabaster overflow-hidden shrink-0 flex items-center justify-center">
-                        ${u.photoUrl
-                            ? `<img src="${escapeHtml(u.photoUrl)}" alt="${escapeHtml(u.name)}" onclick="openLightbox('${escapeHtml(u.photoUrl)}', '${escapeHtml(u.name)}', '${escapeHtml(u.role)}')" class="w-full h-full object-cover cursor-pointer hover:scale-105 transition-transform duration-300" />`
-                            : `<span class="font-serif text-4xl text-bronze/50">${escapeHtml((u.name || 'U').charAt(0))}</span>`}
-                    </div>
-                    <div class="space-y-2 flex-1">
-                        <span class="text-[10px] uppercase tracking-[0.18em] text-bronze block">${escapeHtml(u.role)}</span>
-                        <h3 class="font-serif text-2xl font-medium text-ink">${escapeHtml(u.name)}</h3>
-                        <p class="text-xs sm:text-sm leading-relaxed text-muted font-light">${escapeHtml(u.bio)}</p>
-                        ${u.quote ? `<blockquote class="pt-2 border-t border-sand/80 font-serif italic text-sm text-ink/85">&ldquo;${escapeHtml(u.quote)}&rdquo;</blockquote>` : ''}
-                    </div>
-                </div>
-            `).join('');
+            usthadGrid.innerHTML = (siteData.usthads || []).map(u => {
+                const uInit = escapeHtml((u.name || 'U').charAt(0));
+                return `
+                    <article class="rounded-2xl border border-borderline bg-parchment/45 p-6 sm:p-10 shadow-sm space-y-7">
+                        <div class="flex flex-col md:flex-row items-center md:items-center gap-6 pb-6 border-b border-borderline">
+                            <div class="w-40 h-40 sm:w-44 sm:h-44 rounded-full p-1.5 border-2 border-gold/60 bg-ivory shadow-lg shrink-0">
+                                <div class="w-full h-full rounded-full overflow-hidden bg-deep/10 flex items-center justify-center">
+                                    ${u.photoUrl
+                                        ? `<img src="${escapeHtml(u.photoUrl)}" alt="${escapeHtml(u.name)}" data-lb-src="${escapeHtml(u.photoUrl)}" data-lb-caption="${escapeHtml(u.name)}" data-lb-meta="${escapeHtml(u.role)}" onclick="openLightboxFromEl(this)" onerror="this.parentElement.innerHTML='<span class=\\'font-serif text-5xl text-gold\\'>${uInit}</span>'" class="w-full h-full object-cover object-top cursor-pointer hover:scale-105 transition-transform duration-300" />`
+                                        : `<span class="font-serif text-5xl text-gold">${uInit}</span>`}
+                                </div>
+                            </div>
+                            <div class="text-center md:text-left space-y-2 flex-1">
+                                <span class="inline-block px-3 py-0.5 rounded-full bg-gold/15 text-gold-dark text-[10px] uppercase tracking-[0.2em] font-semibold">${escapeHtml(u.role)}</span>
+                                <h3 class="font-serif text-3xl sm:text-4xl font-semibold text-deep leading-tight">${escapeHtml(u.name)}</h3>
+                                ${u.quote ? `<blockquote class="font-serif italic text-base sm:text-lg text-gold-dark pt-1">&ldquo;${escapeHtml(u.quote)}&rdquo;</blockquote>` : ''}
+                            </div>
+                        </div>
+                        <div class="space-y-4">
+                            ${formatParagraphs(u.bio)}
+                        </div>
+                    </article>
+                `;
+            }).join('');
 
             // Programs
             document.getElementById('programs-heading').textContent = siteData.programsHeading;
             const programsGrid = document.getElementById('programs-grid');
             programsGrid.innerHTML = (siteData.programs || []).map((pr, idx) => `
-                <div class="rounded-lg border border-sand bg-alabaster p-6 editorial-card">
+                <div class="rounded-2xl border border-borderline bg-parchment/40 p-6 editorial-card">
                     <div class="flex items-center justify-between mb-2">
-                        <span class="text-[10px] uppercase tracking-[0.2em] text-bronze">${escapeHtml(pr.category)}</span>
+                        <span class="text-[10px] uppercase tracking-[0.2em] text-gold-dark font-semibold">${escapeHtml(pr.category)}</span>
                         <span class="font-serif text-sm text-muted">0${idx + 1}</span>
                     </div>
-                    <h3 class="font-serif text-2xl font-medium text-ink mb-2">${escapeHtml(pr.title)}</h3>
+                    <h3 class="font-serif text-2xl font-semibold text-deep mb-2">${escapeHtml(pr.title)}</h3>
                     <p class="text-sm leading-relaxed text-muted font-light">${escapeHtml(pr.desc)}</p>
                 </div>
             `).join('');
@@ -878,20 +1013,20 @@
             if (!siteData.events || siteData.events.length === 0) {
                 eventsContainer.innerHTML = `
                     <div class="text-center py-8 max-w-lg mx-auto space-y-2">
-                        <span class="text-[10px] uppercase tracking-[0.24em] text-bronze block">Notice Board</span>
-                        <p class="font-serif text-2xl text-ink">No Upcoming Events Listed</p>
+                        <span class="text-[10px] uppercase tracking-[0.24em] text-gold-dark font-semibold block">Notice Board</span>
+                        <p class="font-serif text-2xl font-semibold text-deep">No Upcoming Events Listed</p>
                         <p class="text-sm text-muted font-light">${escapeHtml(siteData.eventsEmptyText)}</p>
                     </div>
                 `;
             } else {
-                eventsContainer.innerHTML = `<div class="divide-y divide-sand">` + siteData.events.map(ev => `
+                eventsContainer.innerHTML = `<div class="divide-y divide-borderline">` + siteData.events.map(ev => `
                     <div class="py-4 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div class="space-y-1">
-                            <span class="text-[10px] uppercase tracking-[0.2em] text-bronze">${escapeHtml(ev.date)} ${ev.time ? '&middot; ' + escapeHtml(ev.time) : ''}</span>
-                            <h3 class="font-serif text-2xl font-medium text-ink">${escapeHtml(ev.title)}</h3>
+                            <span class="text-[10px] uppercase tracking-[0.2em] text-gold-dark font-semibold">${escapeHtml(ev.date)} ${ev.time ? '&middot; ' + escapeHtml(ev.time) : ''}</span>
+                            <h3 class="font-serif text-2xl font-semibold text-deep">${escapeHtml(ev.title)}</h3>
                             ${ev.note ? `<p class="text-xs sm:text-sm text-muted font-light">${escapeHtml(ev.note)}</p>` : ''}
                         </div>
-                        ${ev.venue ? `<span class="px-3 py-1.5 rounded bg-alabaster border border-sand text-xs text-ink shrink-0 self-start sm:self-center">${escapeHtml(ev.venue)}</span>` : ''}
+                        ${ev.venue ? `<span class="px-3 py-1.5 rounded bg-ivory border border-borderline text-xs text-ink shrink-0 self-start sm:self-center">${escapeHtml(ev.venue)}</span>` : ''}
                     </div>
                 `).join('') + `</div>`;
             }
@@ -900,23 +1035,23 @@
             document.getElementById('gallery-heading').textContent = siteData.galleryHeading;
             const galleryGrid = document.getElementById('gallery-grid');
             galleryGrid.innerHTML = (siteData.gallery || []).map((g, idx) => `
-                <figure class="rounded-lg border border-sand bg-alabaster overflow-hidden editorial-card flex flex-col">
-                    <div class="aspect-[4/3] bg-limestone/70 overflow-hidden flex items-center justify-center relative">
+                <figure class="rounded-xl border border-borderline bg-ivory overflow-hidden editorial-card flex flex-col">
+                    <div class="aspect-[4/3] bg-parchment/70 overflow-hidden flex items-center justify-center relative">
                         ${g.imageUrl
-                            ? `<img src="${escapeHtml(g.imageUrl)}" alt="${escapeHtml(g.caption)}" onclick="openLightbox('${escapeHtml(g.imageUrl)}', '${escapeHtml(g.caption)}', '${escapeHtml(g.plate || 'Plate ' + (idx + 1))}')" class="w-full h-full object-cover cursor-pointer hover:scale-105 transition-transform duration-500" />`
+                            ? `<img src="${escapeHtml(g.imageUrl)}" alt="${escapeHtml(g.caption)}" data-lb-src="${escapeHtml(g.imageUrl)}" data-lb-caption="${escapeHtml(g.caption)}" data-lb-meta="${escapeHtml(g.plate || 'Plate ' + (idx + 1))}" onclick="openLightboxFromEl(this)" class="w-full h-full object-cover cursor-pointer hover:scale-105 transition-transform duration-500" />`
                             : `<div class="text-center p-4">
-                                    <span class="font-serif italic text-lg text-bronze/75 block">${escapeHtml(g.plate || 'Plate ' + (idx + 1))}</span>
+                                    <span class="font-serif italic text-lg text-gold-dark block">${escapeHtml(g.plate || 'Plate ' + (idx + 1))}</span>
                                     <span class="text-[10px] uppercase tracking-[0.2em] text-muted mt-1 block">Photograph Forthcoming</span>
                                </div>`}
                     </div>
-                    <figcaption class="p-3.5 border-t border-sand/80 flex items-center justify-between gap-2">
-                        <span class="font-serif text-base text-ink truncate">${escapeHtml(g.caption)}</span>
-                        <span class="text-[10px] uppercase tracking-[0.16em] text-bronze shrink-0">${escapeHtml(g.status || '')}</span>
+                    <figcaption class="p-3.5 border-t border-borderline flex items-center justify-between gap-2">
+                        <span class="font-serif text-base font-medium text-deep truncate">${escapeHtml(g.caption)}</span>
+                        <span class="text-[10px] uppercase tracking-[0.16em] text-gold-dark shrink-0">${escapeHtml(g.status || '')}</span>
                     </figcaption>
                 </figure>
             `).join('');
 
-            // Contact & Footer Socials
+            // Contact & Footer
             document.getElementById('contact-heading').textContent = siteData.contactHeading;
             document.getElementById('contact-address').textContent = siteData.contact.address;
             document.getElementById('contact-phone-link').textContent = siteData.contact.phone;
@@ -940,70 +1075,9 @@
             document.getElementById('footer-phone-link').href = 'tel:' + (siteData.contact.phone || '').replace(/\s+/g, '');
         }
 
-        function saveLocalInquiry(inquiry) {
-            try {
-                const list = JSON.parse(localStorage.getItem(LOCAL_INQUIRIES_KEY) || '[]');
-                list.unshift(inquiry);
-                localStorage.setItem(LOCAL_INQUIRIES_KEY, JSON.stringify(list));
-            } catch (e) { /* ignore */ }
-        }
-
-        function handleHomeQuerySubmit(event) {
-            event.preventDefault();
-            const name = document.getElementById('homeQueryName').value.trim();
-            const contact = document.getElementById('homeQueryContact').value.trim();
-            const message = document.getElementById('homeQueryMessage').value.trim();
-            if (!name) return;
-
-            const inquiry = {
-                name,
-                contact,
-                message,
-                source: 'Home Query',
-                date: new Date().toLocaleString(),
-                createdAt: Date.now()
-            };
-            if (window.cloudBridge && window.cloudBridge.isReady()) {
-                window.cloudBridge.addInquiry(inquiry);
-            } else {
-                saveLocalInquiry(inquiry);
-            }
-            event.target.reset();
-            showToast(`Thank you, ${name}. Your query has been received.`);
-        }
-
-        function handleFormSubmit(event) {
-            event.preventDefault();
-            const name = document.getElementById('fullName').value.trim();
-            const contact = document.getElementById('contactInfo').value.trim();
-            const message = document.getElementById('message').value.trim();
-            if (!name) return;
-
-            const inquiry = {
-                name,
-                contact,
-                message,
-                source: 'Contact Page',
-                date: new Date().toLocaleString(),
-                createdAt: Date.now()
-            };
-            if (window.cloudBridge && window.cloudBridge.isReady()) {
-                window.cloudBridge.addInquiry(inquiry);
-            } else {
-                saveLocalInquiry(inquiry);
-            }
-            event.target.reset();
-            showToast(`Thank you, ${name}. Your inquiry has been received.`);
-        }
-
-        window.applyCloudSiteData = function (remoteData) {
-            if (!remoteData || typeof remoteData !== 'object') return;
-            siteData = Object.assign(getDefaultSiteData(), remoteData);
-            try { localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(siteData)); } catch (e) {}
-            renderSite();
-        };
-
-        // --- Stepped Updates Slider (Enter Right -> Pause -> Exit Left) ---
+        // =========================================================
+        // BODY HIGHLIGHTS SLIDER (Enter Right -> Pause -> Exit Left)
+        // =========================================================
         let updateSlidesData = [];
         let currentUpdateIdx = 0;
         let updateSliderTimer = null;
@@ -1026,28 +1100,28 @@
             container.innerHTML = updateSlidesData.map((u, idx) => {
                 const hasImg = Boolean(u.imageUrl);
                 const clickAttr = hasImg
-                    ? `onclick="openLightbox('${escapeHtml(u.imageUrl)}', '${escapeHtml(u.title)}', '${escapeHtml(u.tag)} · ${escapeHtml(u.date)}')"`
+                    ? `data-lb-src="${escapeHtml(u.imageUrl)}" data-lb-caption="${escapeHtml(u.title)}" data-lb-meta="${escapeHtml(u.tag)} · ${escapeHtml(u.date)}" onclick="openLightboxFromEl(this)"`
                     : '';
                 return `
                     <div data-slide-idx="${idx}" class="update-slide ${idx === 0 ? 'is-active' : ''} p-4 sm:p-5 flex items-center gap-4 sm:gap-5">
-                        <div ${clickAttr} class="w-20 h-20 sm:w-24 sm:h-20 rounded-md bg-alabaster border border-sand overflow-hidden shrink-0 flex items-center justify-center ${hasImg ? 'cursor-pointer group' : ''}">
+                        <div ${clickAttr} class="w-20 h-20 sm:w-24 sm:h-20 rounded-xl bg-deep text-gold-light border border-gold/30 overflow-hidden shrink-0 flex items-center justify-center ${hasImg ? 'cursor-pointer group' : ''}">
                             ${hasImg
                                 ? `<img src="${escapeHtml(u.imageUrl)}" alt="${escapeHtml(u.title)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />`
-                                : `<span class="font-serif text-2xl text-bronze/70">M</span>`}
+                                : `<span class="font-serif text-2xl">M</span>`}
                         </div>
                         <div class="min-w-0 flex-1">
                             <div class="flex flex-wrap items-center gap-2 mb-1">
-                                <span class="px-2 py-0.5 rounded bg-bronze/15 text-bronze text-[9px] uppercase tracking-[0.18em] font-medium">${escapeHtml(u.tag)}</span>
+                                <span class="px-2.5 py-0.5 rounded-full bg-gold/15 text-gold-dark text-[9px] uppercase tracking-[0.18em] font-semibold">${escapeHtml(u.tag)}</span>
                                 <span class="text-[11px] uppercase tracking-[0.14em] text-muted">${escapeHtml(u.date)}</span>
                             </div>
-                            <p class="font-serif text-xl sm:text-2xl font-medium text-ink leading-snug">${escapeHtml(u.title)}</p>
+                            <p class="font-serif text-xl sm:text-2xl font-semibold text-deep leading-snug">${escapeHtml(u.title)}</p>
                         </div>
                     </div>
                 `;
             }).join('');
 
             dotsWrap.innerHTML = updateSlidesData.map((_, idx) => `
-                <button type="button" onclick="goToUpdateSlide(${idx})" aria-label="Go to update ${idx + 1}" class="h-1.5 rounded-full transition-all duration-300 cursor-pointer ${idx === 0 ? 'w-6 bg-bronze' : 'w-1.5 bg-sand hover:bg-bronze/50'}"></button>
+                <button type="button" onclick="goToUpdateSlide(${idx})" aria-label="Go to highlight ${idx + 1}" class="h-1.5 rounded-full transition-all duration-300 cursor-pointer ${idx === 0 ? 'w-6 bg-gold' : 'w-1.5 bg-borderline hover:bg-gold/50'}"></button>
             `).join('');
 
             updateUpdatesCounter();
@@ -1082,18 +1156,15 @@
             const nextSlide = slides[nextIdx];
             if (!prevSlide || !nextSlide) return;
 
-            // Position incoming slide on the right without transition, then glide it into view
             nextSlide.classList.add('no-transition');
             nextSlide.classList.remove('is-active', 'is-exiting');
             void nextSlide.offsetWidth;
             nextSlide.classList.remove('no-transition');
 
-            // Glide current slide out to the left, and incoming slide in from the right
             prevSlide.classList.remove('is-active');
             prevSlide.classList.add('is-exiting');
             nextSlide.classList.add('is-active');
 
-            // Reset exiting slide off to the right after transition finishes
             setTimeout(() => {
                 if (!prevSlide.classList.contains('is-active')) {
                     prevSlide.classList.add('no-transition');
@@ -1101,14 +1172,13 @@
                     void prevSlide.offsetWidth;
                     prevSlide.classList.remove('no-transition');
                 }
-            }, 800);
+            }, 750);
 
             currentUpdateIdx = nextIdx;
 
-            // Update indicator dots
             const dots = document.querySelectorAll('#updates-dots button');
             dots.forEach((dot, i) => {
-                dot.className = `h-1.5 rounded-full transition-all duration-300 cursor-pointer ${i === currentUpdateIdx ? 'w-6 bg-bronze' : 'w-1.5 bg-sand hover:bg-bronze/50'}`;
+                dot.className = `h-1.5 rounded-full transition-all duration-300 cursor-pointer ${i === currentUpdateIdx ? 'w-6 bg-gold' : 'w-1.5 bg-borderline hover:bg-gold/50'}`;
             });
 
             updateUpdatesCounter();
@@ -1140,21 +1210,86 @@
             }
         }
 
-        // Initial Render
+        // =========================================================
+        // INQUIRIES SUBMISSION
+        // =========================================================
+        function saveLocalInquiry(inquiry) {
+            try {
+                const list = JSON.parse(localStorage.getItem(LOCAL_INQUIRIES_KEY) || '[]');
+                list.unshift(inquiry);
+                localStorage.setItem(LOCAL_INQUIRIES_KEY, JSON.stringify(list));
+            } catch (e) { /* ignore */ }
+        }
+
+        function submitInquiryPayload(name, contact, message, source) {
+            const inquiry = {
+                name,
+                contact,
+                message,
+                source,
+                date: new Date().toLocaleString(),
+                createdAt: Date.now()
+            };
+            if (window.cloudBridge && window.cloudBridge.isReady()) {
+                window.cloudBridge.addInquiry(inquiry);
+            } else {
+                saveLocalInquiry(inquiry);
+            }
+        }
+
+        function handleHomeQuerySubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('homeQueryName').value.trim();
+            const contact = document.getElementById('homeQueryContact').value.trim();
+            const message = document.getElementById('homeQueryMessage').value.trim();
+            if (!name) return;
+            submitInquiryPayload(name, contact, message, 'Home Query');
+            event.target.reset();
+            showToast(`Thank you, ${name}. Your query has been received.`);
+        }
+
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('fullName').value.trim();
+            const contact = document.getElementById('contactInfo').value.trim();
+            const message = document.getElementById('message').value.trim();
+            if (!name) return;
+            submitInquiryPayload(name, contact, message, 'Contact Page');
+            event.target.reset();
+            showToast(`Thank you, ${name}. Your inquiry has been received.`);
+        }
+
+        // Live sync when admin.html publishes to Firebase or localStorage
+        window.applyCloudSiteData = function (remoteData) {
+            if (!remoteData || typeof remoteData !== 'object') return;
+            siteData = normalizeSiteData(remoteData);
+            try { localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(siteData)); } catch (e) {}
+            renderSite();
+        };
+
+        window.addEventListener('storage', function (e) {
+            if (e.key === LOCAL_STORAGE_KEY && e.newValue) {
+                try {
+                    siteData = normalizeSiteData(JSON.parse(e.newValue));
+                    renderSite();
+                } catch (err) { /* ignore */ }
+            }
+        });
+
+        // Initial Boot
         document.getElementById('year').textContent = new Date().getFullYear();
         renderSite();
     </script>
 
-    <!-- =========================================================
+    <!-- =================================================================
          FIREBASE REAL-TIME SYNC MODULE (PUBLIC WEBSITE)
-         Paste your Firebase Config below (same config in admin.html)
-         ========================================================= -->
+         Matches admin.html Firebase Configuration
+         ================================================================= -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { getFirestore, doc, addDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-        // 1. PASTE YOUR OWN FIREBASE CONFIG HERE (must match admin.html)
         const MY_FIREBASE_CONFIG = {
             apiKey: "AIzaSyD9SgLP6Mj0lmefZy0BU20sZUoNQWf0jJU",
             authDomain: "hadra-aaa89.firebaseapp.com",
@@ -1167,38 +1302,43 @@
 
         const appId = 'markazul-ulama-dars';
         let db = null;
-        let currentUser = null;
 
         async function initFirebase() {
             try {
                 const app = initializeApp(MY_FIREBASE_CONFIG);
                 db = getFirestore(app);
-                const auth = getAuth(app);
 
-                // Attempt anonymous sign-in (works seamlessly with both Test Mode and Auth Rules)
-                try {
-                    const cred = await signInAnonymously(auth);
-                    currentUser = cred.user;
-                } catch (authErr) {
-                    console.warn('Anonymous Auth not enabled yet; using Firestore rules directly.', authErr.code);
+                // Only attempt Anonymous Auth on http/https origins; isolate so Auth never blocks Firestore
+                if (window.location && (window.location.protocol === 'http:' || window.location.protocol === 'https:')) {
+                    try {
+                        const auth = getAuth(app);
+                        await signInAnonymously(auth);
+                    } catch (authErr) {
+                        console.warn('Anonymous Auth skipped:', authErr && authErr.code ? authErr.code : authErr);
+                    }
                 }
 
-                // Live listener for updates published from admin.html
+                // Listen live for changes published from admin.html
                 const configRef = doc(db, 'artifacts', appId, 'public', 'data', 'siteConfig', 'main');
                 onSnapshot(
                     configRef,
                     (snapshot) => {
-                        if (snapshot.exists()) {
-                            const data = snapshot.data();
-                            if (data && data.payload && typeof window.applyCloudSiteData === 'function') {
-                                window.applyCloudSiteData(JSON.parse(data.payload));
+                        try {
+                            if (snapshot.exists()) {
+                                const data = snapshot.data();
+                                if (data && data.payload && typeof window.applyCloudSiteData === 'function') {
+                                    const parsed = typeof data.payload === 'string' ? JSON.parse(data.payload) : data.payload;
+                                    window.applyCloudSiteData(parsed);
+                                }
                             }
+                        } catch (parseErr) {
+                            console.warn('Skipped malformed cloud payload:', parseErr);
                         }
                     },
-                    (err) => console.error('Public sync error:', err)
+                    (err) => console.warn('Public sync unavailable (using local mode):', err && err.code ? err.code : err)
                 );
             } catch (err) {
-                console.error('Firebase init error:', err);
+                console.warn('Firebase init fallback (local mode):', err);
             }
         }
 
@@ -1210,15 +1350,15 @@
                     const inquiriesCol = collection(db, 'artifacts', appId, 'public', 'data', 'inquiries');
                     await addDoc(inquiriesCol, inquiryObj);
                 } catch (err) {
-                    console.error('Add inquiry error:', err);
+                    console.warn('Cloud inquiry save unavailable (saved locally):', err && err.code ? err.code : err);
                 }
             }
         };
 
         if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', () => initFirebase().catch(console.error));
+            document.addEventListener('DOMContentLoaded', () => initFirebase().catch(() => {}));
         } else {
-            initFirebase().catch(console.error);
+            initFirebase().catch(() => {});
         }
     </script>
 </body>
