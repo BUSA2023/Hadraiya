@@ -262,7 +262,7 @@
                 overflow-wrap: anywhere;
             }
             header nav[aria-label="Main Navigation"] {
-                flex: none;
+                gap:12px;flex: none;
                 white-space: nowrap;
             }
             header nav[aria-label="Main Navigation"] > button {
@@ -270,7 +270,28 @@
             }
         }
     </style>
-</head>
+<style>
+.portal{max-width:850px;margin:clamp(22px,5vw,60px) auto;padding:0 20px}
+.portal.narrow{max-width:590px}
+.pbox{padding:clamp(16px,3vw,32px);border:1px solid rgb(var(--c-border));background:rgb(var(--c-parchment)/.45);border-radius:18px;overflow-wrap:anywhere}
+.pbox h2,.pbox h3{font:600 2rem/1.12 "Cormorant Garamond",Georgia,serif;color:rgb(var(--c-deep));margin-bottom:14px}
+.pbox h3{font-size:1.45rem}.pbox p,.pbox small,.pbox output,.pmessage{display:block;font-size:13px;color:rgb(var(--c-muted));line-height:1.65;margin:10px 0}
+.pbox .eyebrow{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:rgb(var(--c-gold-dark));font-weight:700}
+.pfields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pbox label,.plabel{display:block;font-size:13px;font-weight:500;color:rgb(var(--c-deep));min-width:0}
+.pbox :is(input:not([type=checkbox]),select,textarea),.plabel input{display:block;width:100%;min-width:0;padding:11px 12px;border:1px solid rgb(var(--c-border));background:rgb(var(--c-ivory));border-radius:8px;margin:5px 0 10px;font:400 15px/1.4 system-ui;color:rgb(var(--c-ink))}
+.pbox :focus-visible{outline:2px solid rgb(var(--c-gold));outline-offset:2px}
+.paction,.pbox button{background:rgb(var(--c-deep));color:rgb(var(--c-ivory));padding:12px 18px;border-radius:8px;font-size:12px;font-weight:600;margin:10px 6px 0 0;transition:background .2s}
+.pbox button:hover,.paction:hover{background:rgb(var(--c-gold-dark))}
+.pbox button:disabled{opacity:.55}.pbox .secondary{background:transparent;color:rgb(var(--c-deep));border:1px solid rgb(var(--c-border))}
+.pbox article,.pbox details{padding:16px 0;border-top:1px solid rgb(var(--c-border));font-size:14px}
+.pbox summary{cursor:pointer;font-weight:600}.pbox table{width:100%;font-size:14px;text-align:left;table-layout:fixed}.pbox :is(th,td){padding:10px 4px;border-bottom:1px solid rgb(var(--c-border))}
+.pbox td:last-child,.pbox th:last-child{text-align:right}.pbox output{font-weight:600}
+@keyframes panelIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.admin-panel:not(.hidden),.pbox details[open] section,.pbox:not([hidden]){animation:panelIn .36s ease-out}
+@media(max-width:600px){.pfields{grid-template-columns:1fr;gap:4px}.pbox input{font-size:16px!important}}
+@media(prefers-reduced-motion:reduce){.admin-panel,.page-view,.pbox,.pbox *{animation:none!important}}
+</style></head>
 <body class="bg-ivory text-ink font-sans antialiased selection:bg-gold/20 selection:text-ink min-h-screen flex flex-col">
 
     <!-- =========================================================
@@ -302,7 +323,8 @@
                 <button type="button" data-nav="events" onclick="navigateTo('events')" class="nav-btn py-1 text-xs uppercase tracking-[0.18em] text-ink/85 hover:text-gold transition-colors cursor-pointer">Events</button>
                 <button type="button" data-nav="gallery" onclick="navigateTo('gallery')" class="nav-btn py-1 text-xs uppercase tracking-[0.18em] text-ink/85 hover:text-gold transition-colors cursor-pointer">Gallery</button>
                 <button type="button" data-nav="contact" onclick="navigateTo('contact')" class="nav-btn py-1 text-xs uppercase tracking-[0.18em] text-ink/85 hover:text-gold transition-colors cursor-pointer">Contact</button>
-                <button type="button" onclick="toggleStudentSidebar(true)" class="btn-sheen ml-1 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-deep text-ivory text-[11px] uppercase tracking-[0.16em] hover:bg-gold transition-colors shadow-sm cursor-pointer">
+<button type="button" data-nav="apply" onclick="navigateTo('apply')" class="nav-btn py-1 text-xs uppercase tracking-[0.18em] text-ink/85 hover:text-gold transition-colors cursor-pointer">Admissions</button>
+                <button type="button" onclick="navigateTo('student')" class="btn-sheen ml-1 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-deep text-ivory text-[11px] uppercase tracking-[0.16em] hover:bg-gold transition-colors shadow-sm cursor-pointer">
                     <svg class="w-3.5 h-3.5 text-gold-light" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342" /></svg>
                     <span>Student Portal</span>
                 </button>
@@ -310,7 +332,7 @@
 
             <!-- Mobile Buttons -->
             <div class="xl:hidden flex items-center gap-2">
-                <button type="button" onclick="toggleStudentSidebar(true)" class="px-2.5 py-1.5 rounded-md bg-deep text-ivory text-[10px] uppercase tracking-[0.14em] hover:bg-gold transition-colors cursor-pointer">
+                <button type="button" onclick="navigateTo('student')" class="px-2.5 py-1.5 rounded-md bg-deep text-ivory text-[10px] uppercase tracking-[0.14em] hover:bg-gold transition-colors cursor-pointer">
                     Students
                 </button>
                 <button type="button" onclick="toggleMobileMenu()" aria-label="Toggle Menu" class="p-2 rounded-md border border-borderline text-ink hover:border-gold cursor-pointer">
@@ -330,12 +352,13 @@
             <button type="button" data-nav="events" onclick="navigateTo('events'); toggleMobileMenu(false);" class="nav-btn block w-full text-left py-2 text-xs uppercase tracking-[0.18em] text-ink/85">Events</button>
             <button type="button" data-nav="gallery" onclick="navigateTo('gallery'); toggleMobileMenu(false);" class="nav-btn block w-full text-left py-2 text-xs uppercase tracking-[0.18em] text-ink/85">Gallery</button>
             <button type="button" data-nav="contact" onclick="navigateTo('contact'); toggleMobileMenu(false);" class="nav-btn block w-full text-left py-2 text-xs uppercase tracking-[0.18em] text-ink/85">Contact</button>
-            <button type="button" onclick="toggleMobileMenu(false); toggleStudentSidebar(true);" class="mt-2 w-full py-2.5 rounded-md bg-deep text-ivory text-xs uppercase tracking-[0.18em] text-center">Open Student Portal</button>
+<button type="button" data-nav="apply" onclick="navigateTo('apply'); toggleMobileMenu(false);" class="nav-btn block w-full text-left py-2 text-xs uppercase tracking-[0.18em] text-ink/85">Admissions</button>
+            <button type="button" onclick="toggleMobileMenu(false); navigateTo('student');" class="mt-2 w-full py-2.5 rounded-md bg-deep text-ivory text-xs uppercase tracking-[0.18em] text-center">Open Student Portal</button>
         </div>
     </header>
 
     <!-- Floating Side Tab for Student Portal (Desktop Quick Access) -->
-    <button type="button" onclick="toggleStudentSidebar(true)" aria-label="Open Student Portal Sidebar" class="hidden 2xl:flex fixed right-0 top-1/2 -translate-y-1/2 z-30 items-center gap-2 px-2.5 py-4 rounded-l-xl bg-deep text-ivory border border-r-0 border-gold/40 shadow-lg hover:bg-gold transition-all duration-300 cursor-pointer" style="writing-mode: vertical-rl; text-orientation: mixed;">
+    <button type="button" onclick="navigateTo('student')" aria-label="Open Student Portal Sidebar" class="hidden 2xl:flex fixed right-0 top-1/2 -translate-y-1/2 z-30 items-center gap-2 px-2.5 py-4 rounded-l-xl bg-deep text-ivory border border-r-0 border-gold/40 shadow-lg hover:bg-gold transition-all duration-300 cursor-pointer" style="writing-mode: vertical-rl; text-orientation: mixed;">
         <span class="text-[10px] uppercase tracking-[0.24em] font-semibold">Student Portal</span>
     </button>
 
@@ -435,7 +458,7 @@
                                     </button>
                                     <button type="button" id="hero-btn-secondary" onclick="navigateTo('usthad')" class="px-6 py-3 rounded-md border border-gold/40 bg-ivory text-deep text-xs uppercase tracking-[0.18em] hover:border-gold hover:text-gold transition-colors cursor-pointer">
                                         About Our Usthad
-                                    </button>
+                                    </button><button type="button" class="paction" onclick="navigateTo('apply')">Apply for admission →</button>
                                 </div>
                             </div>
 
@@ -699,7 +722,20 @@
                     </div>
                 </div>
             </section>
-        </main>
+        <section class="page-view hidden portal narrow" id="view-student">
+<form id="studentLogin" class="pbox"><p class="eyebrow">Student portal</p><h2>Student login</h2><p>Enter your register number exactly as issued, including any leading zeros.</p>
+<label>Register number<input type="text" name="register" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="50" placeholder="Enter register number" required></label><label>Password<input type="password" name="password" autocomplete="current-password" required></label>
+<button>Sign in</button><output role="status"></output></form>
+<div class="pbox" id="studentHome" hidden><p class="eyebrow">My student portal</p><div id="results"></div><button onclick="toggleStudentSidebar(true)">Notices &amp; study materials</button><button id="leave" class="secondary">Sign out</button></div></section>
+<section class="page-view hidden portal" id="view-apply"><form class="pbox" id="applyForm" autocomplete="off">
+<p class="eyebrow">Markazul Ulama Dars</p><h2>Application for admission</h2><p>Enter the applicant’s details and a parent or guardian’s contact number. Fields marked optional can be left blank.</p>
+<div class="pfields"><label>Student’s full name<input required name="student" maxlength="100"></label><label>Date of birth<input required type="date" name="dob" min="1900-01-01"></label>
+<label>Father’s or guardian’s name<input name="father" required maxlength="100"></label><label>Parent or guardian phone<input type="tel" name="phone" inputmode="numeric" required pattern="[6-9][0-9]{9}" placeholder="10-digit Indian number"></label>
+<label>Class or programme requested<input name="course" required maxlength="100"></label><label>Previous school or Dars (optional)<input name="school" maxlength="120"></label>
+<label>Town or village<input name="town" required maxlength="100"></label><label>Aadhaar last 4 digits (optional)<input name="last4" inputmode="numeric" pattern="[0-9]{4}" placeholder="Last four digits only"></label></div>
+<p>Do not enter a full Aadhaar number. The admissions team will use these details to review your application and contact you.</p>
+<label><input type="checkbox" required> I am the applicant or an authorised parent or guardian, and I agree to this use of the details.</label>
+<button>Submit application</button><output role="status"></output></form></section></main>
 
         <!-- =========================================================
              INSTITUTIONAL FOOTER
@@ -788,7 +824,7 @@
             return {
                 schemaVersion: 3,
                 theme: 'sapphire-gold',
-                adminPasscode: '1433',
+                
                 brandName: 'Markazul Ulama Dars',
                 brandSub: 'Chenakkalangadi · Malappuram',
                 logoUrl: 'https://raw.githubusercontent.com/BUSA2023/Hadraiya/refs/heads/main/file_000000007cc08211be292d575072aa54.png',
@@ -928,7 +964,7 @@
                     merged.updatesHeading = defaults.updatesHeading;
                 }
             }
-            return merged;
+            delete merged.adminPasscode; return merged;
         }
 
         let siteData = getDefaultSiteData();
@@ -1536,10 +1572,59 @@
          FIREBASE REAL-TIME SYNC MODULE (PUBLIC WEBSITE)
          Matches admin.html Firebase Configuration
          ================================================================= -->
-    <script type="module">
+    <script>
+const el=id=>document.getElementById(id);
+const msg=(form,t)=>form.querySelector('output').textContent=t;
+async function action(form,fn){
+ const button=form.querySelector('button');button.disabled=true;
+ msg(form,'Working…');
+ try{await fn()}catch(e){msg(form,e.message||'Please try again.')}finally{button.disabled=false}
+}
+function service(){if(!window.portalAPI)throw Error('Cannot connect to Firebase. Check your connection and reload.');return window.portalAPI}
+function txt(tag,value,parent){const node=document.createElement(tag);node.textContent=value;parent.append(node);return node}
+
+const application=el('applyForm');
+application.elements.dob.max=new Date().toISOString().slice(0,10);
+application.onsubmit=e=>{e.preventDefault();action(application,async()=>{
+ const data=Object.fromEntries(new FormData(application));
+ for(const k in data)data[k]=data[k].trim();
+ if(['student','father','town','course'].some(k=>!data[k]))throw Error('Fill all required fields.');
+ if(Object.values(data).some(v=>/(?:[0-9][ -]*){12}/.test(v)))throw Error('Remove full identification numbers before submitting.');
+ if(!navigator.onLine)throw Error('You are offline. Reconnect to submit.');
+ const id=await service().apply(data);
+ application.reset();msg(application,'Application received. Keep your reference '+id+'.');
+})};
+function studentAlias(value){
+ const id=value.trim().toLowerCase();
+ if(!/^[a-z0-9][a-z0-9_-]{0,49}$/.test(id))return '';
+ return 'reg-'+id+'@students.hadra-aaa89.invalid';
+}
+const login=el('studentLogin');
+login.onsubmit=e=>{e.preventDefault();action(login,async()=>{
+ const alias=studentAlias(login.elements.register.value);
+ if(!alias)throw Error('Use letters, digits, hyphens or underscores in your register number.');
+ const record=await service().student(alias,login.elements.password.value);
+ login.reset();msg(login,'');login.hidden=true;el('studentHome').hidden=false;
+ const box=el('results');box.replaceChildren();
+ if(!record){txt('h2','Welcome',box);txt('p','Your record has not been published yet.',box);return}
+ txt('h2',record.student,box);txt('p',record.reg+' · '+record.course,box);
+ if(record.rows.length){
+ txt('h3',record.exam,box);const table=txt('table','',box);
+ const line=(cells,tag)=>{const tr=txt('tr','',table);cells.forEach(c=>txt(tag,c,tr))};
+ line(['Subject','Marks','Maximum'],'th');let earned=0,max=0;
+ record.rows.forEach(r=>{line([r.subject,r.score,r.max],'td');earned+=r.score;max+=r.max});
+ line(['Total',+earned.toFixed(2),+max.toFixed(2)],'th');
+ txt('p','Percentage · '+(100*earned/max).toFixed(2)+'%',box)
+ }else txt('p','No marks published yet.',box);
+ if(record.note)txt('p',record.note,box).style.whiteSpace='pre-wrap';
+})};
+el('leave').onclick=()=>{el('results').replaceChildren();el('studentHome').hidden=true;login.hidden=false;toggleStudentSidebar(false);window.portalAPI?.logout()};
+window.addEventListener('pagehide',()=>el('leave').click());
+</script>
+<script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, doc, addDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { getAuth, signInWithEmailAndPassword, signOut, inMemoryPersistence, setPersistence } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, getDocFromServer, serverTimestamp, updateDoc, doc, addDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         const MY_FIREBASE_CONFIG = {
             apiKey: "AIzaSyD9SgLP6Mj0lmefZy0BU20sZUoNQWf0jJU",
@@ -1559,16 +1644,22 @@
                 const app = initializeApp(MY_FIREBASE_CONFIG);
                 db = getFirestore(app);
 
-                // Only attempt Anonymous Auth on http/https origins; isolate so Auth never blocks Firestore
-                if (window.location && (window.location.protocol === 'http:' || window.location.protocol === 'https:')) {
-                    try {
-                        const auth = getAuth(app);
-                        await signInAnonymously(auth);
-                    } catch (authErr) {
-                        console.warn('Anonymous Auth skipped:', authErr && authErr.code ? authErr.code : authErr);
-                    }
-                }
 
+const auth=getAuth(app);
+await setPersistence(auth,inMemoryPersistence);
+const ref=(group,id)=>doc(db,group,id);
+const logout=()=>signOut(auth);
+
+window.portalAPI={logout,
+ async apply(data){
+ try{return (await addDoc(collection(db,'darsAdmissions'),{...data,consent:true,status:'New',createdAt:serverTimestamp()})).id}
+ catch{throw Error('Application not confirmed. Check your connection or contact the Dars.')}
+ },
+ async student(email,password){
+ try{const {user}=await signInWithEmailAndPassword(auth,email,password);
+ const snap=await getDocFromServer(ref('darsStudents',user.uid));return snap.data()}
+ catch{await logout();throw Error('Could not sign in. Check your register number and password, or contact the Dars.')}
+ }};
                 // Listen live for changes published from admin.html
                 const configRef = doc(db, 'artifacts', appId, 'public', 'data', 'siteConfig', 'main');
                 onSnapshot(
