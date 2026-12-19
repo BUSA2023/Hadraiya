@@ -362,6 +362,86 @@
  #updates-heading{font-size:10px;letter-spacing:.11em}
  #updates-counter{white-space:nowrap}
 }
+</style><style>
+
+/* Modern motion and focus treatment */
+@keyframes darsPageIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes darsItemIn{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid rgb(var(--c-gold-dark));outline-offset:3px}
+button,a{ -webkit-tap-highlight-color:transparent; }
+button{transition:background-color .22s,color .22s,border-color .22s,box-shadow .22s,transform .22s}
+button:active:not(:disabled){filter:brightness(.96)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Editorial inner-page design: all colours follow the active CMS palette. */
+.inner-page{padding-top:clamp(22px,4vw,52px);padding-bottom:clamp(35px,6vw,76px);display:flex;flex-direction:column;gap:clamp(24px,4vw,44px);overflow-wrap:anywhere}
+.inner-page.hidden{display:none!important}
+.inner-page>*+*{margin-top:0!important}
+.page-masthead{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:space-between;gap:30px;min-height:200px;padding:clamp(26px,5vw,62px);border-radius:22px;color:rgb(var(--c-ivory));background:radial-gradient(ellipse at 95% 0%,rgb(var(--c-deep-soft)),transparent 75%),rgb(var(--c-deep));overflow:hidden;box-shadow:0 12px 34px rgb(var(--c-deep)/.12)}
+.page-masthead::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.25;background-image:radial-gradient(rgb(var(--c-gold-light)/.35) 1px,transparent 1px);background-size:20px 20px;mask-image:linear-gradient(90deg,transparent 20%,black)}
+.mast-copy{max-width:780px;min-width:0;position:relative;z-index:1}
+.mast-kicker,.inner-kicker,.purpose-no{font-size:11px;text-transform:uppercase;letter-spacing:.19em;font-weight:700;display:block;line-height:1.6}
+.mast-kicker{color:rgb(var(--c-gold-light));margin-bottom:14px}
+.page-masthead h2{font-size:clamp(34px,5vw,60px);font-weight:600;letter-spacing:-.035em;line-height:1.05;margin:0;color:rgb(var(--c-ivory));text-wrap:balance}
+.mast-line,.scholar-rule,.story-divider{width:52px;height:2px;display:block;background:rgb(var(--c-gold));margin-top:22px}
+.mast-ornament{width:144px;height:144px;flex:0 0 144px;position:relative;display:grid;place-items:center;color:rgb(var(--c-gold-light))}
+.mast-ornament span{position:absolute;inset:9%;border:1px solid rgb(var(--c-gold-light)/.45);border-radius:20%;transform:rotate(45deg)}
+.mast-ornament span:nth-child(2){transform:rotate(0);inset:9%;opacity:.65}.mast-ornament span:nth-child(3){border-radius:50%;inset:0;opacity:.55;border-style:dashed;animation:slowSpin 42s linear infinite}
+.mast-ornament b{font-family:Georgia,serif;font-size:38px;font-weight:400}
+.inner-kicker{color:rgb(var(--c-gold-dark))}
+.about-story{display:grid;grid-template-columns:minmax(200px,1fr) minmax(0,2fr);gap:clamp(25px,5vw,70px);padding:clamp(6px,2vw,26px) 0;align-items:start}
+.about-index>span:first-child{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:rgb(var(--c-gold-dark))}
+.about-index h3,.section-intro h3,.scholar-bio h4{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(31px,4vw,46px);line-height:1.08;font-weight:600;color:rgb(var(--c-deep));margin:12px 0}
+.about-prose p,.scholar-prose p{font-size:clamp(14px,1.4vw,16px);line-height:1.9;font-weight:400;color:rgb(var(--c-ink)/.88);white-space:pre-line;max-width:76ch}
+.about-prose p+p,.scholar-prose p+p{margin-top:1.15em}.about-prose p:empty{display:none}
+.inner-cta{margin-top:24px;display:inline-flex;align-items:center;gap:16px;padding:12px 16px;border-radius:9px;background:rgb(var(--c-deep));color:rgb(var(--c-ivory));font-size:13px;font-weight:600}.inner-cta:hover{background:rgb(var(--c-deep-soft));transform:translateY(-2px)}
+.purpose-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.purpose-card{border-radius:19px;padding:clamp(24px,4vw,43px);border:1px solid rgb(var(--c-border));min-width:0;position:relative;overflow:hidden}.purpose-card h3{font:600 clamp(30px,3vw,40px)/1.1 "Cormorant Garamond",Georgia,serif;margin:18px 0 10px}.purpose-card p{font-size:15px;line-height:1.8;white-space:pre-line}.purpose-vision{background:rgb(var(--c-deep));color:rgb(var(--c-ivory))}.purpose-vision .purpose-no{color:rgb(var(--c-gold-light))}.purpose-mission{background:rgb(var(--c-parchment));color:rgb(var(--c-deep))}.purpose-mission .purpose-no{color:rgb(var(--c-gold-dark))}
+.section-intro{margin-bottom:18px}.section-intro h3{margin:6px 0 0}
+#pillars-grid>div,#programs-grid>div{position:relative;background:rgb(var(--c-ivory));padding:30px 26px;border-radius:16px;box-shadow:0 8px 25px rgb(var(--c-deep)/.055);overflow:hidden;min-height:155px}
+#pillars-grid>div::before,#programs-grid>div::before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:rgb(var(--c-gold));opacity:.85}
+#pillars-grid p,#programs-grid p{font-size:14px;font-weight:400;line-height:1.75}
+.scholar-card{display:grid;grid-template-columns:minmax(0, .85fr) minmax(0,1.5fr);border:1px solid rgb(var(--c-border));background:rgb(var(--c-ivory));border-radius:22px;overflow:hidden;box-shadow:0 12px 34px rgb(var(--c-deep)/.075)}
+.scholar-identity{background:radial-gradient(ellipse at 50% 10%,rgb(var(--c-deep-soft)),transparent 90%),rgb(var(--c-deep));padding:clamp(24px,4vw,42px) 24px;color:rgb(var(--c-ivory));display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center;min-width:0}
+.scholar-photo{width:min(100%,220px);aspect-ratio:1;border-radius:50%;padding:7px;border:1px solid rgb(var(--c-gold-light));background:rgb(var(--c-gold)/.13);box-shadow:0 0 0 5px rgb(var(--c-gold-light)/.10);margin-bottom:26px}.scholar-photo-inner{width:100%;height:100%;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:rgb(var(--c-deep-soft))}.scholar-photo img{object-position:50% 25%}
+.scholar-role{color:rgb(var(--c-gold-light));text-transform:uppercase;font-size:10px;letter-spacing:.16em;font-weight:600;line-height:1.6}.scholar-identity h3{font:600 clamp(29px,3.3vw,42px)/1.14 "Cormorant Garamond",Georgia,serif;margin:12px 0 0;color:rgb(var(--c-ivory))}.scholar-rule{margin-top:19px}
+.scholar-bio{padding:clamp(24px,5vw,55px);min-width:0}.scholar-bio h4{margin:9px 0 20px}.scholar-bio blockquote{margin:26px 0 0;padding:17px 20px;border-left:3px solid rgb(var(--c-gold));background:rgb(var(--c-parchment));color:rgb(var(--c-deep));font:italic 600 clamp(19px,2.3vw,25px)/1.4 "Cormorant Garamond",Georgia,serif}
+#events-container{background:rgb(var(--c-ivory));padding:clamp(20px,4vw,40px);box-shadow:0 8px 25px rgb(var(--c-deep)/.06)}
+#gallery-grid figure{border-radius:16px;box-shadow:0 8px 25px rgb(var(--c-deep)/.055)}#gallery-grid figcaption{padding:16px;flex-wrap:wrap}#gallery-grid figcaption>span:first-child{white-space:normal;overflow:visible;text-overflow:clip}
+#view-contact form input,#view-contact form textarea{border-radius:10px;padding:13px}#view-contact form{line-height:1.6}
+.portal .pbox{border-radius:20px;box-shadow:0 14px 42px rgb(var(--c-deep)/.09);border-top:3px solid rgb(var(--c-gold))}
+/* Use custom colours in the hero too; the warm logo plate retains its own contrast. */
+[data-theme=custom] #view-home .heritage-pattern{--accent:rgb(var(--c-gold-light));border-color:rgb(var(--c-gold))}
+[data-theme=custom] #hero-eyebrow:before{background:rgb(var(--c-gold-light))}
+[data-theme=custom] #hero-title{color:rgb(var(--c-ivory))}[data-theme=custom] #hero-desc{color:rgb(var(--c-ivory)/.91)}
+[data-theme=custom] #hero-btn-primary{background:rgb(var(--c-gold-light));color:rgb(var(--c-deep))}[data-theme=custom] #hero-btn-secondary{border-color:rgb(var(--c-gold-light)/.65);color:rgb(var(--c-ivory))}
+[data-theme=custom] #hero-btn-secondary:hover,[data-theme=custom] #hero-btn-primary:hover{background:rgb(var(--c-ivory));color:rgb(var(--c-deep))}
+/* Animated mobile drawer, hamburger morph and individual menu items. */
+#menu-toggle{width:38px;height:38px;display:grid;place-items:center;position:relative;border-radius:10px}
+#menu-toggle svg{overflow:visible}#menu-toggle svg path{transform-origin:12px 12px;transition:transform .28s,opacity .2s}#menu-toggle[aria-expanded=true] svg path:nth-child(1){transform:translateY(5.25px) rotate(45deg);transform-origin:12px 6.75px}#menu-toggle[aria-expanded=true] svg path:nth-child(2){opacity:0}#menu-toggle[aria-expanded=true] svg path:nth-child(3){transform:translateY(-5.25px) rotate(-45deg);transform-origin:12px 17.25px}
+#menu-toggle[aria-expanded=true]{background:rgb(var(--c-deep));color:rgb(var(--c-ivory));border-color:rgb(var(--c-deep))}
+@media(max-width:1279px){
+#mobile-menu{max-height:0;opacity:0;overflow:hidden;padding-block:0;border-top-width:0;transform:translateY(-8px);transition:max-height .28s cubic-bezier(.22,1,.36,1),opacity .22s,transform .28s,padding .28s;background:rgb(var(--c-ivory));box-shadow:0 15px 24px rgb(var(--c-deep)/.10)}
+#mobile-menu.menu-open{max-height:min(75vh,650px);opacity:1;transform:none;padding-block:12px;border-top-width:1px;overflow-y:auto}
+#mobile-menu .nav-btn{padding:11px 12px;font-size:12px;letter-spacing:.1em;border:0;border-radius:9px;display:flex;justify-content:space-between;align-items:center;transition:background .2s,color .2s}
+#mobile-menu .nav-btn::after{content:"›";font-size:17px;color:rgb(var(--c-gold-dark))}#mobile-menu .nav-btn.active{background:rgb(var(--c-parchment));color:rgb(var(--c-deep));box-shadow:inset 3px 0 rgb(var(--c-gold))}
+#mobile-menu>*:nth-child(1){--i:0}#mobile-menu>*:nth-child(2){--i:1}#mobile-menu>*:nth-child(3){--i:2}#mobile-menu>*:nth-child(4){--i:3}#mobile-menu>*:nth-child(5){--i:4}#mobile-menu>*:nth-child(6){--i:5}#mobile-menu>*:nth-child(7){--i:6}#mobile-menu>*:nth-child(8){--i:7}#mobile-menu>*:nth-child(9){--i:8}
+#mobile-menu.menu-open>*{animation:darsItemIn .35s both;animation-delay:calc(var(--i,0)*25ms)}
+} 
+.view-enter{animation:darsPageIn .42s cubic-bezier(.22,1,.36,1) both}
+.view-enter.inner-page>.page-masthead{animation:darsItemIn .47s .04s both}
+.view-enter.inner-page>:nth-child(2){animation:darsItemIn .47s .10s both}
+.view-enter.inner-page>:nth-child(3){animation:darsItemIn .47s .16s both}
+.view-enter.inner-page>:nth-child(4){animation:darsItemIn .47s .22s both}
+.view-enter .scholar-card,.view-enter #programs-grid>div,.view-enter #pillars-grid>div,.view-enter #gallery-grid>figure{animation:darsItemIn .5s .10s both}
+.view-enter :is(#programs-grid,#pillars-grid,#gallery-grid,#usthad-list-grid)>:nth-child(2){animation-delay:.16s}.view-enter :is(#programs-grid,#pillars-grid,#gallery-grid,#usthad-list-grid)>:nth-child(3){animation-delay:.22s}
+#lightbox-modal:not(.hidden){animation:darsPageIn .25s both}
+@media(max-width:680px){.inner-page{gap:24px;padding-top:20px;padding-bottom:40px}.page-masthead{min-height:170px;padding:25px 22px;border-radius:16px}.mast-ornament{position:absolute;right:-43px;top:12px;opacity:.2;transform:scale(1.35);pointer-events:none}.mast-copy{max-width:96%}.mast-kicker{font-size:10px}.about-story,.purpose-grid,.scholar-card{grid-template-columns:minmax(0,1fr)}.about-index h3 br{display:none}.about-index h3{margin-bottom:6px}.story-divider{margin-top:14px}.inner-cta{margin-top:16px}.about-story{gap:20px}.scholar-identity{padding:32px 20px}.scholar-photo{width:170px}.scholar-bio{padding:25px 21px}.scholar-card{border-radius:17px}}
+
+</style>
+<style>
+/* Keep the portrait and name at the top, even for long biographies. */
+@media(min-width:681px){.scholar-card{align-items:start;gap:24px;border:0;overflow:visible;box-shadow:none;background:none}.scholar-identity{border-radius:20px;justify-content:flex-start;box-shadow:0 12px 34px rgb(var(--c-deep)/.10)}.scholar-bio{border:1px solid rgb(var(--c-border));border-radius:20px;background:rgb(var(--c-ivory));box-shadow:0 12px 34px rgb(var(--c-deep)/.055)}}
+[data-theme=custom] button[class*="hover:bg-gold"]:hover{background:rgb(var(--c-gold-dark));color:rgb(var(--c-ivory))}
 </style></head>
 <body class="bg-ivory text-ink font-sans antialiased selection:bg-gold/20 selection:text-ink min-h-screen flex flex-col">
 
@@ -406,16 +486,16 @@
                 <button type="button" onclick="navigateTo('student')" class="px-2.5 py-1.5 rounded-md bg-deep text-ivory text-[10px] uppercase tracking-[0.14em] hover:bg-gold transition-colors cursor-pointer">
                     Students
                 </button>
-                <button type="button" onclick="toggleMobileMenu()" aria-label="Toggle Menu" class="p-2 rounded-md border border-borderline text-ink hover:border-gold cursor-pointer">
+                <button type="button" onclick="toggleMobileMenu()" id="menu-toggle" aria-controls="mobile-menu" aria-expanded="false" aria-label="Toggle Menu" class="p-2 rounded-md border border-borderline text-ink hover:border-gold cursor-pointer">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
-                    </svg>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5" />
+                    <path stroke-linecap="round" stroke-width="1.8" d="M3.75 12h16.5"/><path stroke-linecap="round" stroke-width="1.8" d="M3.75 17.25h16.5"/></svg>
                 </button>
             </div>
         </div>
 
         <!-- Mobile Drawer -->
-        <div id="mobile-menu" class="hidden xl:hidden border-t border-borderline bg-ivory px-5 py-3 space-y-1">
+        <div id="mobile-menu" inert class="hidden xl:hidden border-t border-borderline bg-ivory px-5 py-3 space-y-1">
             <button type="button" data-nav="home" onclick="navigateTo('home'); toggleMobileMenu(false);" class="nav-btn active block w-full text-left py-2 text-xs uppercase tracking-[0.18em] text-ink/85">Home</button>
             <button type="button" data-nav="about" onclick="navigateTo('about'); toggleMobileMenu(false);" class="nav-btn block w-full text-left py-2 text-xs uppercase tracking-[0.18em] text-ink/85">About</button>
             <button type="button" data-nav="usthad" onclick="navigateTo('usthad'); toggleMobileMenu(false);" class="nav-btn block w-full text-left py-2 text-xs uppercase tracking-[0.18em] text-ink/85">Usthad</button>
@@ -650,83 +730,40 @@
             </section>
 
             <!-- ==================== VIEW 2: ABOUT ==================== -->
-            <section id="view-about" class="page-view hidden max-w-6xl xl:max-w-7xl mx-auto px-5 sm:px-8 py-10 space-y-10">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-8 border-b border-borderline">
-                    <div class="lg:col-span-7 space-y-4">
-                        <span class="text-[10px] uppercase tracking-[0.24em] text-gold-dark font-semibold block">About the Institution</span>
-                        <h2 id="about-heading" class="font-serif text-3xl sm:text-4xl font-semibold text-deep leading-tight">
-                            Preserving Sacred Scholarship in Malappuram
-                        </h2>
-                        <p id="about-p1" class="text-sm sm:text-[15px] leading-relaxed text-muted font-light"></p>
-                        <p id="about-p2" class="text-sm sm:text-[15px] leading-relaxed text-muted font-light"></p>
-                        <div class="pt-2">
-                            <button type="button" onclick="navigateTo('contact')" class="btn-sheen px-6 py-2.5 rounded-md bg-deep text-ivory text-xs uppercase tracking-[0.18em] hover:bg-gold transition-colors cursor-pointer">
-                                Get in Touch
-                            </button>
-                        </div>
-                    </div>
-                    <div class="lg:col-span-5 space-y-4">
-                        <div class="rounded-2xl bg-deep text-ivory p-6 space-y-2 border border-gold/25">
-                            <span class="text-[10px] uppercase tracking-[0.22em] text-gold-light block">Vision</span>
-                            <h3 id="about-vision-title" class="font-serif text-2xl font-medium">Our Vision</h3>
-                            <p id="about-vision-text" class="text-xs sm:text-sm leading-relaxed text-ivory/80 font-light"></p>
-                        </div>
-                        <div class="rounded-2xl border border-borderline bg-parchment/60 p-6 space-y-2">
-                            <span class="text-[10px] uppercase tracking-[0.22em] text-gold-dark block">Mission</span>
-                            <h3 id="about-mission-title" class="font-serif text-2xl font-medium text-deep">Our Mission</h3>
-                            <p id="about-mission-text" class="text-xs sm:text-sm leading-relaxed text-muted font-light"></p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="space-y-4">
-                    <span class="text-[10px] uppercase tracking-[0.24em] text-gold-dark font-semibold block">Core Pillars</span>
-                    <div id="pillars-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
-                </div>
+            <section id="view-about" class="page-view hidden inner-page max-w-6xl xl:max-w-7xl mx-auto px-5 sm:px-8 py-10">
+                <div class="page-masthead"><div class="mast-copy"><span class="mast-kicker">Our institution</span><h2 id="about-heading" class="font-serif">Preserving Sacred Scholarship in Malappuram</h2><span class="mast-line"></span></div><div class="mast-ornament" aria-hidden="true"><span></span><span></span><span></span><b>عِلْم</b></div></div>
+                <div class="about-story"><div class="about-index"><span>01 / About</span><h3>Rooted in<br>knowledge.</h3><span class="story-divider"></span><button type="button" onclick="navigateTo('contact')" class="inner-cta">Get in touch <span aria-hidden="true">↗</span></button></div><div class="about-prose"><p id="about-p1"></p><p id="about-p2"></p></div></div>
+                <div class="purpose-grid"><article class="purpose-card purpose-vision"><span class="purpose-no">01 / Vision</span><h3 id="about-vision-title">Our Vision</h3><p id="about-vision-text"></p></article><article class="purpose-card purpose-mission"><span class="purpose-no">02 / Mission</span><h3 id="about-mission-title">Our Mission</h3><p id="about-mission-text"></p></article></div>
+                <div class="pillar-section"><div class="section-intro"><span class="inner-kicker">Our foundations</span><h3>Core pillars</h3></div><div id="pillars-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div></div>
             </section>
 
             <!-- ==================== VIEW 3: USTHAD ==================== -->
-            <section id="view-usthad" class="page-view hidden max-w-5xl mx-auto px-5 sm:px-8 py-10 space-y-8">
-                <div class="border-b border-borderline pb-5 text-center sm:text-left">
-                    <span class="text-[10px] uppercase tracking-[0.24em] text-gold-dark font-semibold block">Scholarly Leadership</span>
-                    <h2 id="usthad-heading" class="font-serif text-3xl sm:text-4xl font-semibold text-deep mt-1">About Our Usthad</h2>
-                </div>
+            <section id="view-usthad" class="page-view hidden inner-page max-w-6xl xl:max-w-7xl mx-auto px-5 sm:px-8 py-10 space-y-8">
+                <div class="page-masthead"><div class="mast-copy"><span class="mast-kicker">Scholarly leadership</span><h2 id="usthad-heading" class="font-serif">About Our Usthad</h2><span class="mast-line"></span></div><div class="mast-ornament" aria-hidden="true"><span></span><span></span><span></span><b>عِلْم</b></div></div>
                 <div id="usthad-list-grid" class="space-y-8"></div>
             </section>
 
             <!-- ==================== VIEW 4: PROGRAMS ==================== -->
-            <section id="view-programs" class="page-view hidden max-w-6xl xl:max-w-7xl mx-auto px-5 sm:px-8 py-10 space-y-6">
-                <div class="border-b border-borderline pb-4">
-                    <span class="text-[10px] uppercase tracking-[0.24em] text-gold-dark font-semibold block">Academic &amp; Spiritual Life</span>
-                    <h2 id="programs-heading" class="font-serif text-3xl sm:text-4xl font-semibold text-deep mt-1">Programs &amp; Activities</h2>
-                </div>
+            <section id="view-programs" class="page-view hidden inner-page max-w-6xl xl:max-w-7xl mx-auto px-5 sm:px-8 py-10 space-y-6">
+                <div class="page-masthead"><div class="mast-copy"><span class="mast-kicker">Academic & spiritual life</span><h2 id="programs-heading" class="font-serif">Programs &amp; Activities</h2><span class="mast-line"></span></div><div class="mast-ornament" aria-hidden="true"><span></span><span></span><span></span><b>أَدَب</b></div></div>
                 <div id="programs-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
             </section>
 
             <!-- ==================== VIEW 5: EVENTS ==================== -->
-            <section id="view-events" class="page-view hidden max-w-6xl xl:max-w-7xl mx-auto px-5 sm:px-8 py-10 space-y-6">
-                <div class="border-b border-borderline pb-4">
-                    <span class="text-[10px] uppercase tracking-[0.24em] text-gold-dark font-semibold block">Institutional Calendar</span>
-                    <h2 id="events-heading" class="font-serif text-3xl sm:text-4xl font-semibold text-deep mt-1">News &amp; Upcoming Events</h2>
-                </div>
+            <section id="view-events" class="page-view hidden inner-page max-w-6xl xl:max-w-7xl mx-auto px-5 sm:px-8 py-10 space-y-6">
+                <div class="page-masthead"><div class="mast-copy"><span class="mast-kicker">Institutional calendar</span><h2 id="events-heading" class="font-serif">News &amp; Upcoming Events</h2><span class="mast-line"></span></div><div class="mast-ornament" aria-hidden="true"><span></span><span></span><span></span><b>وَقْت</b></div></div>
                 <div id="events-container" class="rounded-2xl border border-borderline bg-parchment/45 p-6 sm:p-8"></div>
             </section>
 
             <!-- ==================== VIEW 6: GALLERY ==================== -->
-            <section id="view-gallery" class="page-view hidden max-w-6xl xl:max-w-7xl mx-auto px-5 sm:px-8 py-10 space-y-6">
-                <div class="border-b border-borderline pb-4">
-                    <span class="text-[10px] uppercase tracking-[0.24em] text-gold-dark font-semibold block">Visual Archive</span>
-                    <h2 id="gallery-heading" class="font-serif text-3xl sm:text-4xl font-semibold text-deep mt-1">Gallery</h2>
-                </div>
+            <section id="view-gallery" class="page-view hidden inner-page max-w-6xl xl:max-w-7xl mx-auto px-5 sm:px-8 py-10 space-y-6">
+                <div class="page-masthead"><div class="mast-copy"><span class="mast-kicker">Visual archive</span><h2 id="gallery-heading" class="font-serif">Gallery</h2><span class="mast-line"></span></div><div class="mast-ornament" aria-hidden="true"><span></span><span></span><span></span><b>ذِكْر</b></div></div>
                 <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
             </section>
 
             <!-- ==================== VIEW 7: CONTACT ==================== -->
-            <section id="view-contact" class="page-view hidden max-w-6xl xl:max-w-7xl mx-auto px-5 sm:px-8 py-10 space-y-6">
-                <div class="border-b border-borderline pb-4">
-                    <span class="text-[10px] uppercase tracking-[0.24em] text-gold-dark font-semibold block">Reach Us</span>
-                    <h2 id="contact-heading" class="font-serif text-3xl sm:text-4xl font-semibold text-deep mt-1">Contact Us</h2>
-                </div>
+            <section id="view-contact" class="page-view hidden inner-page max-w-6xl xl:max-w-7xl mx-auto px-5 sm:px-8 py-10 space-y-6">
+                <div class="page-masthead"><div class="mast-copy"><span class="mast-kicker">Reach us</span><h2 id="contact-heading" class="font-serif">Contact Us</h2><span class="mast-line"></span></div><div class="mast-ornament" aria-hidden="true"><span></span><span></span><span></span><b>سَلَام</b></div></div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
                     <!-- Contact Details -->
@@ -890,6 +927,7 @@
             return {
                 schemaVersion: 3,
                 theme: 'sapphire-gold',
+                customTheme: {primary:'#0c2d36', accent:'#ba8a3e', surface:'#f7fafa'},
                 
                 brandName: 'Markazul Ulama Dars',
                 brandSub: 'Chenakkalangadi · Malappuram',
@@ -1000,6 +1038,7 @@
             if (!raw || typeof raw !== 'object') return defaults;
 
             const merged = Object.assign({}, defaults, raw);
+            merged.customTheme=Object.fromEntries(Object.entries(defaults.customTheme).map(([key,value])=>[key,typeof raw.customTheme?.[key]==='string'&&/^#[0-9a-f]{6}$/i.test(raw.customTheme[key])?raw.customTheme[key]:value]));
             merged.contact = Object.assign({}, defaults.contact, raw.contact || {});
             merged.studentPortal = Object.assign({}, defaults.studentPortal, raw.studentPortal || {});
             merged.studentPortal.notices = Array.isArray(merged.studentPortal.notices) ? merged.studentPortal.notices : defaults.studentPortal.notices;
@@ -1060,21 +1099,49 @@
                 .join('');
         }
 
+
+        // Custom theme colours: validate inputs and derive accessible companion tones.
+        function customPalette(raw) {
+            const defaults={primary:'#0c2d36', accent:'#ba8a3e', surface:'#f7fafa'};
+            const rgb=(key)=>{const v=raw?.[key];const hex=typeof v==='string'&&/^#[0-9a-f]{6}$/i.test(v)?v:defaults[key];return [1,3,5].map(i=>parseInt(hex.slice(i,i+2),16));};
+            const mix=(a,b,n)=>a.map((v,i)=>Math.round(v*(1-n)+b[i]*n));
+            const lum=a=>a.map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4}).reduce((sum,v,i)=>sum+v*[.2126,.7152,.0722][i],0);
+            const contrast=(a,b)=>(Math.max(lum(a),lum(b))+.05)/(Math.min(lum(a),lum(b))+.05);
+            const black=[0,0,0], white=[255,255,255];
+            let deep=rgb('primary'), ivory=rgb('surface'), gold=rgb('accent');
+            for(let i=0;i<30&&lum(ivory)<.83;i++) ivory=mix(ivory,white,.16);
+            for(let i=0;i<30&&contrast(deep,ivory)<8;i++) deep=mix(deep,black,.14);
+            let dark=gold.slice(), light=gold.slice(), muted=mix(deep,ivory,.34), soft=mix(deep,ivory,.12);
+            for(let i=0;i<30&&contrast(dark,ivory)<4.8;i++) dark=mix(dark,black,.13);
+            for(let i=0;i<30&&contrast(light,deep)<5;i++) light=mix(light,white,.14);
+            for(let i=0;i<30&&contrast(muted,ivory)<4.8;i++) muted=mix(muted,black,.12);
+            return {'ivory':ivory,'parchment':mix(ivory,deep,.055),'border':mix(ivory,deep,.19),'deep':deep,'deep-soft':soft,'ink':mix(deep,black,.15),'muted':muted,'gold':gold,'gold-light':light,'gold-dark':dark};
+        }
+        function applyCustomPalette(chosen, raw) {
+            const root=document.documentElement;
+            for(const [key,value] of Object.entries(customPalette(raw))) {
+                if(chosen==='custom') root.style.setProperty('--c-'+key,value.join(' '));
+                else root.style.removeProperty('--c-'+key);
+            }
+        }
         function applyTheme(themeKey) {
-            const valid = ['sapphire-gold', 'emerald-gold', 'burgundy-gold', 'obsidian-bronze', 'teal-gold'];
+            const valid = ['sapphire-gold', 'emerald-gold', 'burgundy-gold', 'obsidian-bronze', 'teal-gold', 'custom'];
             const chosen = valid.includes(themeKey) ? themeKey : 'sapphire-gold';
             document.documentElement.setAttribute('data-theme', chosen);
+            applyCustomPalette(chosen, siteData.customTheme);
         }
 
         // =========================================================
         // STUDENT PORTAL SIDEBAR CONTROL
         // =========================================================
+        let studentSidebarTimer;
         function toggleStudentSidebar(open) {
             const wrapper = document.getElementById('student-sidebar-wrapper');
             const backdrop = document.getElementById('student-sidebar-backdrop');
             const panel = document.getElementById('student-sidebar-panel');
             if (!wrapper || !backdrop || !panel) return;
 
+            clearTimeout(studentSidebarTimer);
             if (open) {
                 wrapper.classList.remove('hidden', 'pointer-events-none');
                 requestAnimationFrame(() => {
@@ -1088,7 +1155,7 @@
                 backdrop.classList.add('opacity-0');
                 panel.classList.remove('translate-x-0');
                 panel.classList.add('translate-x-full');
-                setTimeout(() => {
+                studentSidebarTimer=setTimeout(() => {
                     wrapper.classList.add('hidden', 'pointer-events-none');
                 }, 400);
             }
@@ -1168,19 +1235,25 @@
             }
             document.querySelectorAll('.nav-btn').forEach(btn => {
                 btn.classList.toggle('active', btn.dataset.nav === viewId);
+                if(btn.dataset.nav===viewId)btn.setAttribute('aria-current','page');else btn.removeAttribute('aria-current');
             });
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            toggleMobileMenu(false);
+            window.scrollTo({top:0,behavior:'instant'});
         }
 
+        let menuCloseTimer;
         function toggleMobileMenu(forceState) {
-            const menu = document.getElementById('mobile-menu');
-            if (!menu) return;
-            if (typeof forceState === 'boolean') {
-                menu.classList.toggle('hidden', !forceState);
-            } else {
-                menu.classList.toggle('hidden');
-            }
+            const menu=document.getElementById('mobile-menu'), toggle=document.getElementById('menu-toggle');
+            if(!menu||!toggle)return;
+            const open=typeof forceState==='boolean'?forceState:toggle.getAttribute('aria-expanded')!=='true';
+            clearTimeout(menuCloseTimer);
+            toggle.setAttribute('aria-expanded',String(open));
+            menu.inert=!open;
+            if(open){menu.classList.remove('hidden');void menu.offsetWidth;menu.classList.add('menu-open');}
+            else {if(menu.contains(document.activeElement))toggle.focus({preventScroll:true});menu.classList.remove('menu-open');menuCloseTimer=setTimeout(()=>{if(toggle.getAttribute('aria-expanded')==='false')menu.classList.add('hidden');},matchMedia('(prefers-reduced-motion: reduce)').matches?0:280);}
         }
+        document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('menu-toggle')?.getAttribute('aria-expanded')==='true')toggleMobileMenu(false);});
+        matchMedia('(min-width:1280px)').addEventListener('change',e=>{if(e.matches)toggleMobileMenu(false);});
 
         function openLightbox(src, caption, meta) {
             if (!src) return;
@@ -1323,23 +1396,20 @@
             usthadGrid.innerHTML = (siteData.usthads || []).map(u => {
                 const uInit = escapeHtml((u.name || 'U').charAt(0));
                 return `
-                    <article class="rounded-2xl border border-borderline bg-parchment/45 p-6 sm:p-10 shadow-sm space-y-8 scale-in">
-                        <div class="flex flex-col md:flex-row items-center md:items-center gap-8 pb-7 border-b border-borderline">
-                            <div class="w-52 h-52 sm:w-64 sm:h-64 rounded-full p-2 border-2 border-gold/75 bg-ivory portrait-halo shrink-0">
-                                <div class="w-full h-full rounded-full overflow-hidden bg-deep/10 border border-gold/30 flex items-center justify-center">
+                    <article class="scholar-card">
+                        <div class="scholar-identity">
+                            <div class="scholar-photo"><div class="scholar-photo-inner">
                                     ${u.photoUrl
                                         ? `<img src="${escapeHtml(u.photoUrl)}" alt="${escapeHtml(u.name)}" data-lb-src="${escapeHtml(u.photoUrl)}" data-lb-caption="${escapeHtml(u.name)}" data-lb-meta="${escapeHtml(u.role)}" onclick="openLightboxFromEl(this)" onerror="this.parentElement.innerHTML='<span class=\\'font-serif text-6xl text-gold\\'>${uInit}</span>'" class="w-full h-full object-cover object-top cursor-pointer hover:scale-105 transition-transform duration-500" />`
                                         : `<span class="font-serif text-6xl text-gold">${uInit}</span>`}
-                                </div>
-                            </div>
-                            <div class="text-center md:text-left space-y-2.5 flex-1">
-                                <span class="inline-block px-3 py-1 rounded-full bg-gold/15 border border-gold/30 text-gold-dark text-[10px] uppercase tracking-[0.2em] font-semibold">${escapeHtml(u.role)}</span>
-                                <h3 class="font-serif text-3xl sm:text-4xl font-semibold text-deep leading-tight">${escapeHtml(u.name)}</h3>
-                                ${u.quote ? `<blockquote class="font-serif italic text-base sm:text-lg text-gold-dark pt-1">&ldquo;${escapeHtml(u.quote)}&rdquo;</blockquote>` : ''}
-                            </div>
+                            </div></div>
+                            <span class="scholar-role">${escapeHtml(u.role)}</span>
+                            <h3>${escapeHtml(u.name)}</h3>
+                            <span class="scholar-rule"></span>
                         </div>
-                        <div class="space-y-4">
-                            ${formatParagraphs(u.bio)}
+                        <div class="scholar-bio"><span class="inner-kicker">Profile &amp; biography</span><h4>Scholarly journey</h4>
+                            <div class="scholar-prose">${formatParagraphs(u.bio)}</div>
+                            ${u.quote ? `<blockquote>&ldquo;${escapeHtml(u.quote)}&rdquo;</blockquote>` : ''}
                         </div>
                     </article>
                 `;
