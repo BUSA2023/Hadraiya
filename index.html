@@ -26,16 +26,16 @@
                             sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
                         },
                         colors: {
-                            ivory: 'var(--c-ivory)',
-                            parchment: 'var(--c-parchment)',
-                            borderline: 'var(--c-border)',
-                            deep: 'var(--c-deep)',
-                            'deep-soft': 'var(--c-deep-soft)',
-                            ink: 'var(--c-ink)',
-                            muted: 'var(--c-muted)',
-                            gold: 'var(--c-gold)',
-                            'gold-light': 'var(--c-gold-light)',
-                            'gold-dark': 'var(--c-gold-dark)',
+                            ivory: 'rgb(var(--c-ivory) / <alpha-value>)',
+                            parchment: 'rgb(var(--c-parchment) / <alpha-value>)',
+                            borderline: 'rgb(var(--c-border) / <alpha-value>)',
+                            deep: 'rgb(var(--c-deep) / <alpha-value>)',
+                            'deep-soft': 'rgb(var(--c-deep-soft) / <alpha-value>)',
+                            ink: 'rgb(var(--c-ink) / <alpha-value>)',
+                            muted: 'rgb(var(--c-muted) / <alpha-value>)',
+                            gold: 'rgb(var(--c-gold) / <alpha-value>)',
+                            'gold-light': 'rgb(var(--c-gold-light) / <alpha-value>)',
+                            'gold-dark': 'rgb(var(--c-gold-dark) / <alpha-value>)',
                         }
                     }
                 }
@@ -45,72 +45,89 @@
 
     <style>
         /* =========================================================
-           THEME PALETTES (Switchable from Separate admin.html)
-           Default: Royal Midnight Sapphire, Warm Ivory & Champagne Gold
+           COORDINATED THEME PALETTES (Switchable from admin.html)
+           RGB channels enable crisp Tailwind opacity modifiers
            ========================================================= */
         :root,
         [data-theme="sapphire-gold"] {
-            --c-ivory: #F9F7F3;
-            --c-parchment: #EFECE4;
-            --c-border: #DED8CA;
-            --c-deep: #10233B;
-            --c-deep-soft: #1B3556;
-            --c-ink: #16212E;
-            --c-muted: #546273;
-            --c-gold: #B88A44;
-            --c-gold-light: #DFBE7F;
-            --c-gold-dark: #8F6628;
-        }
-
-        [data-theme="burgundy-gold"] {
-            --c-ivory: #FAF7F5;
-            --c-parchment: #F2EBE6;
-            --c-border: #E2D5CC;
-            --c-deep: #3B121D;
-            --c-deep-soft: #541C2B;
-            --c-ink: #231418;
-            --c-muted: #69545A;
-            --c-gold: #B6883E;
-            --c-gold-light: #DDBB7E;
-            --c-gold-dark: #8A6223;
-        }
-
-        [data-theme="obsidian-bronze"] {
-            --c-ivory: #FAF8F5;
-            --c-parchment: #F1ECE4;
-            --c-border: #E4DDD3;
-            --c-deep: #151412;
-            --c-deep-soft: #24221E;
-            --c-ink: #151412;
-            --c-muted: #6B655D;
-            --c-gold: #946B43;
-            --c-gold-light: #C49F78;
-            --c-gold-dark: #72502E;
+            --c-ivory: 249 247 243;
+            --c-parchment: 239 235 226;
+            --c-border: 219 212 197;
+            --c-deep: 14 31 54;
+            --c-deep-soft: 24 49 82;
+            --c-ink: 20 31 46;
+            --c-muted: 82 97 115;
+            --c-gold: 184 138 62;
+            --c-gold-light: 230 198 135;
+            --c-gold-dark: 138 98 34;
         }
 
         [data-theme="emerald-gold"] {
-            --c-ivory: #FAF7F2;
-            --c-parchment: #F1ECE1;
-            --c-border: #E2D9C8;
-            --c-deep: #0E2922;
-            --c-deep-soft: #173D33;
-            --c-ink: #131E1A;
-            --c-muted: #56635E;
-            --c-gold: #B08338;
-            --c-gold-light: #D9B675;
-            --c-gold-dark: #886122;
+            --c-ivory: 249 247 242;
+            --c-parchment: 238 234 223;
+            --c-border: 217 210 193;
+            --c-deep: 12 43 35;
+            --c-deep-soft: 21 64 53;
+            --c-ink: 18 33 28;
+            --c-muted: 81 99 93;
+            --c-gold: 181 134 52;
+            --c-gold-light: 229 196 130;
+            --c-gold-dark: 135 96 29;
+        }
+
+        [data-theme="burgundy-gold"] {
+            --c-ivory: 251 247 245;
+            --c-parchment: 242 234 230;
+            --c-border: 224 210 203;
+            --c-deep: 58 18 29;
+            --c-deep-soft: 84 28 43;
+            --c-ink: 36 18 23;
+            --c-muted: 105 82 88;
+            --c-gold: 184 136 60;
+            --c-gold-light: 232 199 138;
+            --c-gold-dark: 138 97 32;
+        }
+
+        [data-theme="obsidian-bronze"] {
+            --c-ivory: 250 248 245;
+            --c-parchment: 240 235 227;
+            --c-border: 224 216 205;
+            --c-deep: 22 20 18;
+            --c-deep-soft: 39 36 32;
+            --c-ink: 22 20 18;
+            --c-muted: 105 98 90;
+            --c-gold: 158 113 68;
+            --c-gold-light: 212 175 135;
+            --c-gold-dark: 118 82 46;
+        }
+
+        [data-theme="teal-gold"] {
+            --c-ivory: 247 250 250;
+            --c-parchment: 234 241 241;
+            --c-border: 208 220 220;
+            --c-deep: 12 45 54;
+            --c-deep-soft: 21 67 79;
+            --c-ink: 18 36 41;
+            --c-muted: 78 102 108;
+            --c-gold: 186 138 62;
+            --c-gold-light: 232 198 136;
+            --c-gold-dark: 140 99 35;
         }
 
         /* Subtle Architectural Heritage Pattern */
         .heritage-pattern {
-            background-image: radial-gradient(rgba(184, 138, 68, 0.11) 1px, transparent 1px);
+            background-image: radial-gradient(rgb(var(--c-gold) / 0.14) 1px, transparent 1px);
             background-size: 22px 22px;
         }
 
-        /* Animations */
+        /* Professional Animations */
         @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(14px); }
+            from { opacity: 0; transform: translateY(18px); }
             to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
         }
         @keyframes slowSpin {
             from { transform: rotate(0deg); }
@@ -122,7 +139,11 @@
         }
         @keyframes floatGentle {
             0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-6px); }
+            50% { transform: translateY(-7px); }
+        }
+        @keyframes haloGlow {
+            0%, 100% { box-shadow: 0 0 0 0 rgb(var(--c-gold) / 0.25), 0 18px 36px -12px rgb(var(--c-deep) / 0.25); }
+            50% { box-shadow: 0 0 0 8px rgb(var(--c-gold) / 0.08), 0 22px 42px -12px rgb(var(--c-deep) / 0.30); }
         }
         @keyframes slideProgress {
             from { transform: scaleX(0); }
@@ -130,16 +151,18 @@
         }
 
         .view-enter {
-            animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
-        .stagger-1 { opacity: 0; animation: fadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.06s forwards; }
-        .stagger-2 { opacity: 0; animation: fadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.14s forwards; }
-        .stagger-3 { opacity: 0; animation: fadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.22s forwards; }
-        .stagger-4 { opacity: 0; animation: fadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.30s forwards; }
+        .stagger-1 { opacity: 0; animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.06s forwards; }
+        .stagger-2 { opacity: 0; animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.14s forwards; }
+        .stagger-3 { opacity: 0; animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.22s forwards; }
+        .stagger-4 { opacity: 0; animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.30s forwards; }
+        .scale-in { animation: scaleIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
 
         .spin-slow { animation: slowSpin 42s linear infinite; }
         .spin-slow-reverse { animation: slowSpinReverse 30s linear infinite; }
         .float-gentle { animation: floatGentle 6s ease-in-out infinite; }
+        .portrait-halo { animation: haloGlow 5s ease-in-out infinite; }
 
         /* Body Highlights Slider (Enter Right -> Pause -> Exit Left) */
         .update-stage {
@@ -181,12 +204,12 @@
 
         /* Editorial Card & Button Sheen */
         .editorial-card {
-            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
         }
         .editorial-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 16px 32px -14px rgba(16, 35, 59, 0.14);
-            border-color: var(--c-gold);
+            transform: translateY(-4px);
+            box-shadow: 0 18px 36px -14px rgb(var(--c-deep) / 0.16);
+            border-color: rgb(var(--c-gold));
         }
 
         .btn-sheen {
@@ -200,7 +223,7 @@
             left: -120%;
             width: 60%;
             height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.22), transparent);
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.24), transparent);
             transform: skewX(-20deg);
             transition: left 0.65s ease;
         }
@@ -208,9 +231,20 @@
             left: 140%;
         }
 
+        .nav-btn {
+            position: relative;
+        }
         .nav-btn.active {
-            color: var(--c-gold);
-            border-bottom: 2px solid var(--c-gold);
+            color: rgb(var(--c-gold));
+            border-bottom: 2px solid rgb(var(--c-gold));
+        }
+
+        /* Student Portal Sidebar Slide Transition */
+        #student-sidebar-panel {
+            transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        #student-sidebar-backdrop {
+            transition: opacity 0.35s ease;
         }
     </style>
 </head>
@@ -237,7 +271,7 @@
             </button>
 
             <!-- Desktop Menu -->
-            <nav class="hidden md:flex items-center gap-6" aria-label="Main Navigation">
+            <nav class="hidden md:flex items-center gap-5" aria-label="Main Navigation">
                 <button type="button" data-nav="home" onclick="navigateTo('home')" class="nav-btn active py-1 text-xs uppercase tracking-[0.18em] text-ink/85 hover:text-gold transition-colors cursor-pointer">Home</button>
                 <button type="button" data-nav="about" onclick="navigateTo('about')" class="nav-btn py-1 text-xs uppercase tracking-[0.18em] text-ink/85 hover:text-gold transition-colors cursor-pointer">About</button>
                 <button type="button" data-nav="usthad" onclick="navigateTo('usthad')" class="nav-btn py-1 text-xs uppercase tracking-[0.18em] text-ink/85 hover:text-gold transition-colors cursor-pointer">Usthad</button>
@@ -245,14 +279,23 @@
                 <button type="button" data-nav="events" onclick="navigateTo('events')" class="nav-btn py-1 text-xs uppercase tracking-[0.18em] text-ink/85 hover:text-gold transition-colors cursor-pointer">Events</button>
                 <button type="button" data-nav="gallery" onclick="navigateTo('gallery')" class="nav-btn py-1 text-xs uppercase tracking-[0.18em] text-ink/85 hover:text-gold transition-colors cursor-pointer">Gallery</button>
                 <button type="button" data-nav="contact" onclick="navigateTo('contact')" class="nav-btn py-1 text-xs uppercase tracking-[0.18em] text-ink/85 hover:text-gold transition-colors cursor-pointer">Contact</button>
+                <button type="button" onclick="toggleStudentSidebar(true)" class="btn-sheen ml-1 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-deep text-ivory text-[11px] uppercase tracking-[0.16em] hover:bg-gold transition-colors shadow-sm cursor-pointer">
+                    <svg class="w-3.5 h-3.5 text-gold-light" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342" /></svg>
+                    <span>Student Portal</span>
+                </button>
             </nav>
 
-            <!-- Mobile Hamburger Button -->
-            <button type="button" onclick="toggleMobileMenu()" aria-label="Toggle Menu" class="md:hidden p-2 rounded-md border border-borderline text-ink hover:border-gold cursor-pointer">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
-                </svg>
-            </button>
+            <!-- Mobile Buttons -->
+            <div class="md:hidden flex items-center gap-2">
+                <button type="button" onclick="toggleStudentSidebar(true)" class="px-2.5 py-1.5 rounded-md bg-deep text-ivory text-[10px] uppercase tracking-[0.14em] hover:bg-gold transition-colors cursor-pointer">
+                    Students
+                </button>
+                <button type="button" onclick="toggleMobileMenu()" aria-label="Toggle Menu" class="p-2 rounded-md border border-borderline text-ink hover:border-gold cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+                    </svg>
+                </button>
+            </div>
         </div>
 
         <!-- Mobile Drawer -->
@@ -264,8 +307,82 @@
             <button type="button" data-nav="events" onclick="navigateTo('events'); toggleMobileMenu(false);" class="nav-btn block w-full text-left py-2 text-xs uppercase tracking-[0.18em] text-ink/85">Events</button>
             <button type="button" data-nav="gallery" onclick="navigateTo('gallery'); toggleMobileMenu(false);" class="nav-btn block w-full text-left py-2 text-xs uppercase tracking-[0.18em] text-ink/85">Gallery</button>
             <button type="button" data-nav="contact" onclick="navigateTo('contact'); toggleMobileMenu(false);" class="nav-btn block w-full text-left py-2 text-xs uppercase tracking-[0.18em] text-ink/85">Contact</button>
+            <button type="button" onclick="toggleMobileMenu(false); toggleStudentSidebar(true);" class="mt-2 w-full py-2.5 rounded-md bg-deep text-ivory text-xs uppercase tracking-[0.18em] text-center">Open Student Portal</button>
         </div>
     </header>
+
+    <!-- Floating Side Tab for Student Portal (Desktop Quick Access) -->
+    <button type="button" onclick="toggleStudentSidebar(true)" aria-label="Open Student Portal Sidebar" class="hidden lg:flex fixed right-0 top-1/2 -translate-y-1/2 z-30 items-center gap-2 px-2.5 py-4 rounded-l-xl bg-deep text-ivory border border-r-0 border-gold/40 shadow-lg hover:bg-gold transition-all duration-300 cursor-pointer" style="writing-mode: vertical-rl; text-orientation: mixed;">
+        <span class="text-[10px] uppercase tracking-[0.24em] font-semibold">Student Portal</span>
+    </button>
+
+    <!-- =========================================================
+         STUDENT PORTAL SLIDE-OVER SIDEBAR (Editable via admin.html)
+         ========================================================= -->
+    <div id="student-sidebar-wrapper" class="fixed inset-0 z-50 pointer-events-none hidden">
+        <!-- Backdrop -->
+        <div id="student-sidebar-backdrop" onclick="toggleStudentSidebar(false)" class="absolute inset-0 bg-deep/65 backdrop-blur-xs opacity-0"></div>
+
+        <!-- Slide-over Panel -->
+        <aside id="student-sidebar-panel" class="absolute top-0 right-0 h-full w-full max-w-md bg-ivory border-l border-gold/35 shadow-2xl translate-x-full flex flex-col">
+            <!-- Sidebar Header -->
+            <div class="bg-deep text-ivory px-6 py-5 border-b border-gold/30 flex items-start justify-between gap-3 shrink-0">
+                <div>
+                    <span class="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.24em] text-gold-light font-semibold">
+                        <span class="w-1.5 h-1.5 rounded-full bg-gold-light"></span>
+                        <span id="sp-term">Academic Year 2026–2027</span>
+                    </span>
+                    <h2 id="sp-title" class="font-serif text-2xl font-semibold text-ivory mt-0.5">Student Portal</h2>
+                </div>
+                <button type="button" onclick="toggleStudentSidebar(false)" aria-label="Close Student Portal" class="w-8 h-8 rounded-full bg-deep-soft border border-ivory/15 text-ivory hover:bg-gold hover:border-gold flex items-center justify-center transition-colors cursor-pointer">
+                    &times;
+                </button>
+            </div>
+
+            <!-- Sidebar Body -->
+            <div class="flex-1 overflow-y-auto p-6 space-y-6">
+                <!-- Welcome Notice -->
+                <div class="p-4 rounded-xl bg-parchment/75 border border-gold/30">
+                    <p id="sp-welcome" class="text-xs sm:text-sm leading-relaxed text-ink/85 font-light"></p>
+                </div>
+
+                <!-- Student Notices -->
+                <div class="space-y-2.5">
+                    <div class="flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-gold"></span>
+                        <h3 class="text-[11px] uppercase tracking-[0.2em] text-deep font-semibold">Notices &amp; Exam Alerts</h3>
+                    </div>
+                    <div id="sp-notices-list" class="space-y-2.5"></div>
+                </div>
+
+                <!-- Daily Dars Schedule -->
+                <div class="space-y-2.5">
+                    <div class="flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-gold"></span>
+                        <h3 class="text-[11px] uppercase tracking-[0.2em] text-deep font-semibold">Daily Dars Schedule</h3>
+                    </div>
+                    <div id="sp-schedule-list" class="space-y-2"></div>
+                </div>
+
+                <!-- Study Resources -->
+                <div class="space-y-2.5">
+                    <div class="flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-gold"></span>
+                        <h3 class="text-[11px] uppercase tracking-[0.2em] text-deep font-semibold">Study Resources &amp; Materials</h3>
+                    </div>
+                    <div id="sp-resources-list" class="space-y-2"></div>
+                </div>
+            </div>
+
+            <!-- Sidebar Footer -->
+            <div class="p-4 border-t border-borderline bg-parchment/50 flex items-center justify-between gap-3 shrink-0">
+                <span class="text-[11px] text-muted">Need academic assistance?</span>
+                <button type="button" onclick="toggleStudentSidebar(false); navigateTo('contact');" class="px-4 py-2 rounded-md bg-deep text-ivory text-[10px] uppercase tracking-[0.18em] hover:bg-gold transition-colors cursor-pointer">
+                    Contact Office
+                </button>
+            </div>
+        </aside>
+    </div>
 
     <!-- =========================================================
          MAIN TABBED VIEWS CONTAINER
@@ -354,15 +471,15 @@
 
                     <!-- Featured Usthad (Round Portrait) + Vision & Mission -->
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-                        <!-- Featured Usthad Spotlight with Round Photo -->
-                        <div class="lg:col-span-7 rounded-2xl border border-borderline bg-parchment/60 p-6 sm:p-7 flex flex-col sm:flex-row items-center sm:items-start gap-6 editorial-card">
+                        <!-- Featured Usthad Spotlight with Large Round Photo -->
+                        <div class="lg:col-span-7 rounded-2xl border border-borderline bg-parchment/60 p-6 sm:p-8 flex flex-col sm:flex-row items-center sm:items-center gap-7 editorial-card">
                             <div class="shrink-0 flex flex-col items-center">
-                                <div class="w-32 h-32 sm:w-36 sm:h-36 rounded-full p-1.5 border-2 border-gold/60 bg-ivory shadow-md">
-                                    <div id="home-usthad-photo-wrap" class="w-full h-full rounded-full overflow-hidden bg-deep/10 flex items-center justify-center">
-                                        <span class="font-serif text-4xl text-gold">U</span>
+                                <div class="w-44 h-44 sm:w-52 sm:h-52 rounded-full p-2 border-2 border-gold/70 bg-ivory portrait-halo">
+                                    <div id="home-usthad-photo-wrap" class="w-full h-full rounded-full overflow-hidden bg-deep/10 border border-gold/30 flex items-center justify-center">
+                                        <span class="font-serif text-5xl text-gold">U</span>
                                     </div>
                                 </div>
-                                <span class="mt-2.5 px-2.5 py-0.5 rounded-full bg-gold/15 text-gold-dark text-[9px] uppercase tracking-[0.18em] font-semibold">
+                                <span class="mt-3 px-3 py-1 rounded-full bg-gold/15 border border-gold/30 text-gold-dark text-[10px] uppercase tracking-[0.18em] font-semibold">
                                     Model Mudarris
                                 </span>
                             </div>
@@ -726,6 +843,24 @@
                     igUrl: 'https://www.instagram.com/markazul_ulama_chelari?hvrq=dTFidThidzVpNXlz',
                     ytLabel: 'Markazul Ulama Dars',
                     ytUrl: 'https://youtube.com/@wadeenajathonline1433?si=OziiqWaENmsnG6fS'
+                },
+                studentPortal: {
+                    title: 'Student Portal',
+                    academicTerm: 'Academic Year 2026–2027 · 1448 AH',
+                    welcomeNote: 'Assalamu Alaikum! Check daily Dars schedules, examination updates, and study resources updated by the administration.',
+                    notices: [
+                        { tag: 'Important', date: 'Updated', text: 'Regular Dars sessions resume after Maghrib prayer in the main hall.' },
+                        { tag: 'Exam', date: 'Upcoming', text: 'Mid-term Kitab oral and written assessments schedule will be posted shortly.' }
+                    ],
+                    schedule: [
+                        { time: '06:30 AM', subject: 'Fathul Mueen & Fiqh Studies', detail: 'Morning Dars Session' },
+                        { time: '09:30 AM', subject: 'Tafsir & Hadith Sciences', detail: 'Classical Exegesis' },
+                        { time: '07:15 PM', subject: 'Arabic Grammar & Adab', detail: 'Evening Halqa & Revision' }
+                    ],
+                    resources: [
+                        { title: 'Classical Dars Syllabus Overview', category: 'Curriculum', url: '' },
+                        { title: 'Weekly Literary Forum Guidelines', category: 'Activities', url: '' }
+                    ]
                 }
             };
         }
@@ -741,6 +876,10 @@
 
             const merged = Object.assign({}, defaults, raw);
             merged.contact = Object.assign({}, defaults.contact, raw.contact || {});
+            merged.studentPortal = Object.assign({}, defaults.studentPortal, raw.studentPortal || {});
+            merged.studentPortal.notices = Array.isArray(merged.studentPortal.notices) ? merged.studentPortal.notices : defaults.studentPortal.notices;
+            merged.studentPortal.schedule = Array.isArray(merged.studentPortal.schedule) ? merged.studentPortal.schedule : defaults.studentPortal.schedule;
+            merged.studentPortal.resources = Array.isArray(merged.studentPortal.resources) ? merged.studentPortal.resources : defaults.studentPortal.resources;
 
             // Ensure all list collections are valid arrays
             merged.updates = Array.isArray(merged.updates) ? merged.updates : defaults.updates;
@@ -797,9 +936,95 @@
         }
 
         function applyTheme(themeKey) {
-            const valid = ['sapphire-gold', 'burgundy-gold', 'obsidian-bronze', 'emerald-gold'];
+            const valid = ['sapphire-gold', 'emerald-gold', 'burgundy-gold', 'obsidian-bronze', 'teal-gold'];
             const chosen = valid.includes(themeKey) ? themeKey : 'sapphire-gold';
             document.documentElement.setAttribute('data-theme', chosen);
+        }
+
+        // =========================================================
+        // STUDENT PORTAL SIDEBAR CONTROL
+        // =========================================================
+        function toggleStudentSidebar(open) {
+            const wrapper = document.getElementById('student-sidebar-wrapper');
+            const backdrop = document.getElementById('student-sidebar-backdrop');
+            const panel = document.getElementById('student-sidebar-panel');
+            if (!wrapper || !backdrop || !panel) return;
+
+            if (open) {
+                wrapper.classList.remove('hidden', 'pointer-events-none');
+                requestAnimationFrame(() => {
+                    backdrop.classList.remove('opacity-0');
+                    backdrop.classList.add('opacity-100');
+                    panel.classList.remove('translate-x-full');
+                    panel.classList.add('translate-x-0');
+                });
+            } else {
+                backdrop.classList.remove('opacity-100');
+                backdrop.classList.add('opacity-0');
+                panel.classList.remove('translate-x-0');
+                panel.classList.add('translate-x-full');
+                setTimeout(() => {
+                    wrapper.classList.add('hidden', 'pointer-events-none');
+                }, 400);
+            }
+        }
+
+        function renderStudentPortal() {
+            const sp = (siteData && siteData.studentPortal) ? siteData.studentPortal : getDefaultSiteData().studentPortal;
+            const titleEl = document.getElementById('sp-title');
+            const termEl = document.getElementById('sp-term');
+            const welcomeEl = document.getElementById('sp-welcome');
+            if (titleEl) titleEl.textContent = sp.title || 'Student Portal';
+            if (termEl) termEl.textContent = sp.academicTerm || '';
+            if (welcomeEl) welcomeEl.textContent = sp.welcomeNote || '';
+
+            const noticesEl = document.getElementById('sp-notices-list');
+            if (noticesEl) {
+                noticesEl.innerHTML = (sp.notices && sp.notices.length)
+                    ? sp.notices.map(n => `
+                        <div class="p-3.5 rounded-xl border border-borderline bg-parchment/45 space-y-1">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="px-2 py-0.5 rounded-full bg-gold/15 text-gold-dark text-[9px] uppercase tracking-[0.16em] font-semibold">${escapeHtml(n.tag)}</span>
+                                <span class="text-[10px] text-muted">${escapeHtml(n.date)}</span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-ink leading-relaxed">${escapeHtml(n.text)}</p>
+                        </div>
+                    `).join('')
+                    : `<p class="text-xs text-muted italic">No active student notices.</p>`;
+            }
+
+            const schedEl = document.getElementById('sp-schedule-list');
+            if (schedEl) {
+                schedEl.innerHTML = (sp.schedule && sp.schedule.length)
+                    ? sp.schedule.map(s => `
+                        <div class="p-3 rounded-xl border border-borderline bg-ivory flex items-center gap-3">
+                            <span class="px-2.5 py-1 rounded-md bg-deep text-ivory text-[10px] font-mono shrink-0">${escapeHtml(s.time)}</span>
+                            <div class="min-w-0">
+                                <p class="text-xs sm:text-sm font-medium text-deep truncate">${escapeHtml(s.subject)}</p>
+                                <p class="text-[11px] text-muted truncate">${escapeHtml(s.detail)}</p>
+                            </div>
+                        </div>
+                    `).join('')
+                    : `<p class="text-xs text-muted italic">Schedule will be updated soon.</p>`;
+            }
+
+            const resEl = document.getElementById('sp-resources-list');
+            if (resEl) {
+                resEl.innerHTML = (sp.resources && sp.resources.length)
+                    ? sp.resources.map(r => {
+                        const inner = `
+                            <div>
+                                <span class="text-[9px] uppercase tracking-[0.16em] text-gold-dark font-semibold block">${escapeHtml(r.category)}</span>
+                                <span class="text-xs sm:text-sm font-medium text-deep">${escapeHtml(r.title)}</span>
+                            </div>
+                            <span class="text-xs text-gold-dark shrink-0">${r.url ? 'Open &rarr;' : 'Available'}</span>
+                        `;
+                        return r.url
+                            ? `<a href="${escapeHtml(r.url)}" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl border border-borderline bg-parchment/35 hover:border-gold flex items-center justify-between gap-2 transition-colors">${inner}</a>`
+                            : `<div class="p-3 rounded-xl border border-borderline bg-parchment/35 flex items-center justify-between gap-2">${inner}</div>`;
+                    }).join('')
+                    : `<p class="text-xs text-muted italic">No resources posted yet.</p>`;
+            }
         }
 
         // =========================================================
@@ -965,23 +1190,23 @@
                 </div>
             `).join('');
 
-            // Usthad Full Page (Round Portrait + Editorial Multi-Paragraph Biography)
+            // Usthad Full Page (Large Round Portrait + Editorial Multi-Paragraph Biography)
             document.getElementById('usthad-heading').textContent = siteData.usthadHeading;
             const usthadGrid = document.getElementById('usthad-list-grid');
             usthadGrid.innerHTML = (siteData.usthads || []).map(u => {
                 const uInit = escapeHtml((u.name || 'U').charAt(0));
                 return `
-                    <article class="rounded-2xl border border-borderline bg-parchment/45 p-6 sm:p-10 shadow-sm space-y-7">
-                        <div class="flex flex-col md:flex-row items-center md:items-center gap-6 pb-6 border-b border-borderline">
-                            <div class="w-40 h-40 sm:w-44 sm:h-44 rounded-full p-1.5 border-2 border-gold/60 bg-ivory shadow-lg shrink-0">
-                                <div class="w-full h-full rounded-full overflow-hidden bg-deep/10 flex items-center justify-center">
+                    <article class="rounded-2xl border border-borderline bg-parchment/45 p-6 sm:p-10 shadow-sm space-y-8 scale-in">
+                        <div class="flex flex-col md:flex-row items-center md:items-center gap-8 pb-7 border-b border-borderline">
+                            <div class="w-52 h-52 sm:w-64 sm:h-64 rounded-full p-2 border-2 border-gold/75 bg-ivory portrait-halo shrink-0">
+                                <div class="w-full h-full rounded-full overflow-hidden bg-deep/10 border border-gold/30 flex items-center justify-center">
                                     ${u.photoUrl
-                                        ? `<img src="${escapeHtml(u.photoUrl)}" alt="${escapeHtml(u.name)}" data-lb-src="${escapeHtml(u.photoUrl)}" data-lb-caption="${escapeHtml(u.name)}" data-lb-meta="${escapeHtml(u.role)}" onclick="openLightboxFromEl(this)" onerror="this.parentElement.innerHTML='<span class=\\'font-serif text-5xl text-gold\\'>${uInit}</span>'" class="w-full h-full object-cover object-top cursor-pointer hover:scale-105 transition-transform duration-300" />`
-                                        : `<span class="font-serif text-5xl text-gold">${uInit}</span>`}
+                                        ? `<img src="${escapeHtml(u.photoUrl)}" alt="${escapeHtml(u.name)}" data-lb-src="${escapeHtml(u.photoUrl)}" data-lb-caption="${escapeHtml(u.name)}" data-lb-meta="${escapeHtml(u.role)}" onclick="openLightboxFromEl(this)" onerror="this.parentElement.innerHTML='<span class=\\'font-serif text-6xl text-gold\\'>${uInit}</span>'" class="w-full h-full object-cover object-top cursor-pointer hover:scale-105 transition-transform duration-500" />`
+                                        : `<span class="font-serif text-6xl text-gold">${uInit}</span>`}
                                 </div>
                             </div>
-                            <div class="text-center md:text-left space-y-2 flex-1">
-                                <span class="inline-block px-3 py-0.5 rounded-full bg-gold/15 text-gold-dark text-[10px] uppercase tracking-[0.2em] font-semibold">${escapeHtml(u.role)}</span>
+                            <div class="text-center md:text-left space-y-2.5 flex-1">
+                                <span class="inline-block px-3 py-1 rounded-full bg-gold/15 border border-gold/30 text-gold-dark text-[10px] uppercase tracking-[0.2em] font-semibold">${escapeHtml(u.role)}</span>
                                 <h3 class="font-serif text-3xl sm:text-4xl font-semibold text-deep leading-tight">${escapeHtml(u.name)}</h3>
                                 ${u.quote ? `<blockquote class="font-serif italic text-base sm:text-lg text-gold-dark pt-1">&ldquo;${escapeHtml(u.quote)}&rdquo;</blockquote>` : ''}
                             </div>
@@ -1073,6 +1298,9 @@
             document.getElementById('footer-wa-link').href = phoneDigits ? ('https://wa.me/' + phoneDigits) : '#';
             document.getElementById('footer-email-link').href = 'mailto:' + (siteData.contact.email || '');
             document.getElementById('footer-phone-link').href = 'tel:' + (siteData.contact.phone || '').replace(/\s+/g, '');
+
+            // Render Student Portal Sidebar Content
+            renderStudentPortal();
         }
 
         // =========================================================
