@@ -1805,15 +1805,15 @@ function drawStudent(record,exams,requests){
  if(!requests?.length)txt('p','No requests submitted yet.',history);
  for(const r of (requests||[]).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0))){const card=txt('article','',history);txt('strong',({photo:'Photo change',condonation:'Condonation',problem:'Problem report'})[r.kind]+' · '+r.status,card);if(r.message)txt('p',r.message,card);if(r.reply)txt('p','Office reply: '+r.reply,card)}
 }
-async function refreshStudent(){const snapshot=await service().studentSnapshot();drawStudent(snapshot.record,snapshot.exams,snapshot.requests)}
+async function refreshStudent(){const snapshot=await service().studentSnapshot();if(!snapshot.record||snapshot.record.archived)throw Error('Student account is not active. Contact the office.');drawStudent(snapshot.record,snapshot.exams,snapshot.requests)}
 const login=el('studentLogin');
 login.onsubmit=e=>{e.preventDefault();action(login,async()=>{
  const alias=studentAlias(login.elements.register.value);if(!alias)throw Error('Enter a valid register number.');
  await service().student(alias,login.elements.password.value);
- try{await refreshStudent();if(!currentStudent)throw Error('Account not activated.');}catch(e){await service().logout();throw e}
+ try{await refreshStudent();if(!currentStudent)throw Error('Account not activated.');}catch(e){await service().logout();if(e.code==='permission-denied')throw Error('Student account is not active. Contact the office.');throw e}
  login.reset();msg(login,'');login.hidden=true;el('studentHome').hidden=false;selectStudentView('Results');
 })};
-el('refreshStudent').onclick=async()=>{try{await refreshStudent();el('studentRefreshMsg').textContent='Updated.'}catch{el('studentRefreshMsg').textContent='Unable to refresh. Sign in again if needed.'}};
+el('refreshStudent').onclick=async()=>{try{await refreshStudent();el('studentRefreshMsg').textContent='Updated.'}catch(e){if(e.code==='permission-denied'||/not active/i.test(e.message)){clearPrivate();await service().logout();msg(login,'Student account is not active. Contact the office.');}else el('studentRefreshMsg').textContent='Unable to refresh. Sign in again if needed.'}};
 for(const n of studentViews)el('student'+n+'Tab').onclick=()=>selectStudentView(n);
 function clearPrivate(){currentStudent=null;pendingStudentPhoto='';el('results').replaceChildren();el('studentRequestHistory').replaceChildren();el('studentPortrait').removeAttribute('src');el('studentPhotoPreview').removeAttribute('src');el('studentPhotoPreview').hidden=true;el('studentName').textContent='';el('studentReg').textContent='';el('studentCourse').textContent='';el('studentCondReg').textContent='';el('studentCondName').textContent='';el('studentProblemReg').textContent='';for(const id of ['studentPhotoForm','studentCondForm','studentProblemForm','studentPasswordForm']){el(id).reset();msg(el(id),'')}el('studentRefreshMsg').textContent='';el('studentHome').hidden=true;login.hidden=false;login.reset()}
 el('leave').onclick=()=>{clearPrivate();toggleStudentSidebar(false);window.portalAPI?.logout()};
@@ -1867,7 +1867,7 @@ window.portalAPI={logout,
  try{await signInWithEmailAndPassword(auth,email,password)}catch{throw Error('Could not sign in. Check your register number and password.')}
  },
  async studentSnapshot(){const user=auth.currentUser;if(!user)throw Error('Sign in again.');const uid=user.uid;
- const profile=await getDocFromServer(ref('darsStudents',uid));if(!profile.exists())return {record:null,exams:[],requests:[]};
+ const profile=await getDocFromServer(ref('darsStudents',uid));if(!profile.exists()||profile.data().archived)return {record:null,exams:[],requests:[]};
  const [exams,requests]=await Promise.all([getDocsFromServer(collection(db,'darsStudents',uid,'exams')),getDocsFromServer(query(collection(db,'darsStudentRequests'),where('uid','==',uid)))]);
  return {record:profile.data(),exams:exams.docs.map(d=>({...d.data(),id:d.id})),requests:requests.docs.map(d=>({...d.data(),id:d.id}))}},
  async request(data){const user=auth.currentUser;if(!user)throw Error('Sign in again.');await addDoc(collection(db,'darsStudentRequests'),{...data,uid:user.uid,status:'Pending',createdAt:serverTimestamp()})},
