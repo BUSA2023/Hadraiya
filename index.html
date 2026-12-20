@@ -442,7 +442,17 @@ button:active:not(:disabled){filter:brightness(.96)}
 /* Keep the portrait and name at the top, even for long biographies. */
 @media(min-width:681px){.scholar-card{align-items:start;gap:24px;border:0;overflow:visible;box-shadow:none;background:none}.scholar-identity{border-radius:20px;justify-content:flex-start;box-shadow:0 12px 34px rgb(var(--c-deep)/.10)}.scholar-bio{border:1px solid rgb(var(--c-border));border-radius:20px;background:rgb(var(--c-ivory));box-shadow:0 12px 34px rgb(var(--c-deep)/.055)}}
 [data-theme=custom] button[class*="hover:bg-gold"]:hover{background:rgb(var(--c-gold-dark));color:rgb(var(--c-ivory))}
-</style></head>
+</style><style>
+#updates-stage{touch-action:pan-y;cursor:grab}#updates-stage:active{cursor:grabbing}
+.glazed-vision,.glazed-mission{position:relative;overflow:hidden;color:#fff!important;border:1px solid rgb(var(--c-gold)/.55)!important;isolation:isolate;box-shadow:inset 0 1px 0 #ffffff20}
+.glazed-vision{background:radial-gradient(ellipse at 72% 4%,rgb(var(--c-gold)/.58),transparent 56%),radial-gradient(ellipse at 10% 100%,rgb(var(--c-gold)/.30),transparent 54%),rgb(var(--c-deep))!important}
+.glazed-mission{background:radial-gradient(ellipse at 75% 5%,#277e54aa,transparent 64%),radial-gradient(ellipse at 20% 98%,#11734c9c,transparent 62%),#073b2b!important}
+.glazed-vision :is(h3,p),.glazed-mission :is(h3,p){color:#fff!important}.glazed-vision span,.glazed-mission span{color:#ffe2a7!important}.glazed-vision::before,.glazed-mission::before{content:'';position:absolute;z-index:-1;inset:0;background:linear-gradient(125deg,transparent 14%,#fff0 35%,#ffffff13 49%,transparent 63%);pointer-events:none}
+#view-student{max-width:1200px;margin-inline:auto;width:100%;padding:clamp(12px,3vw,28px)}#studentLogin{max-width:480px;margin:15px auto}.student-shell{display:grid;grid-template-columns:minmax(0,270px) minmax(0,1fr);gap:18px;align-items:start}.student-shell[hidden],#studentHome [hidden]{display:none!important}.student-side.pbox{padding:19px;position:sticky;top:85px}.student-identity{display:flex;gap:12px;align-items:center;min-width:0}.student-identity h2{font-size:clamp(20px,2.4vw,29px);overflow-wrap:anywhere;margin:0}.student-identity p{font-size:12px;margin:3px 0;overflow-wrap:anywhere}.student-avatar{display:grid;place-items:center;width:64px;height:64px;flex:0 0 64px;border-radius:50%;overflow:hidden;border:2px solid rgb(var(--c-gold));background:rgb(var(--c-parchment));color:rgb(var(--c-deep));font-size:22px;font-weight:700}.student-avatar img,.student-photo-preview{width:100%;height:100%;object-fit:cover;border-radius:50%}.student-nav{display:grid;gap:7px;margin-top:18px}.student-nav button{margin:0!important;text-align:left;background:transparent!important;color:rgb(var(--c-deep))!important;border:1px solid rgb(var(--c-border))}.student-nav button[aria-pressed=true]{background:rgb(var(--c-deep))!important;color:rgb(var(--c-ivory))!important}.student-main{min-width:0;display:grid;gap:18px}.student-main .pbox{margin:0;min-width:0;overflow-wrap:anywhere}.student-photo-preview{width:112px;height:112px;border:2px solid rgb(var(--c-gold));margin-block:12px}.student-main details summary{padding:8px 0}.student-main table th:first-child,.student-main table td:first-child{width:50%}.student-main hr{border-color:rgb(var(--c-border));margin:24px 0}.student-history article p{white-space:pre-wrap}
+@media(max-width:800px){.student-shell{grid-template-columns:1fr}.student-side.pbox{position:static}.student-nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.student-nav button{padding:10px!important}.student-main .pbox{padding:17px}}
+</style>
+<style>.exam-marklist{margin:12px 0;min-width:0}.exam-marklist summary{cursor:pointer}.exam-marklist summary small{display:block;font-size:11px;font-weight:500;margin-top:4px;color:rgb(var(--c-muted))}.exam-marklist table{width:100%;table-layout:fixed;border-collapse:collapse;margin-top:12px}.exam-marklist th,.exam-marklist td{padding:10px 5px;overflow-wrap:anywhere;border-bottom:1px solid rgb(var(--c-border))}.exam-marklist th:first-child,.exam-marklist td:first-child{width:56%;text-align:left}.exam-marklist td:not(:first-child),.exam-marklist th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}.exam-marklist tfoot{background:rgb(var(--c-parchment));font-weight:700}.exam-percentage{font-weight:700;color:rgb(var(--c-deep));padding:12px 0 0}</style>
+</head>
 <body class="bg-ivory text-ink font-sans antialiased selection:bg-gold/20 selection:text-ink min-h-screen flex flex-col">
 
     <!-- =========================================================
@@ -643,12 +653,6 @@ button:active:not(:disabled){filter:brightness(.96)}
                             </div>
                             <div class="flex items-center gap-2">
                                 <span id="updates-counter" class="text-[11px] font-mono text-muted mr-1">01 / 03</span>
-                                <button type="button" onclick="stepUpdateSlide(-1)" aria-label="Previous highlight" class="w-7 h-7 rounded-md border border-borderline bg-ivory text-deep hover:border-gold hover:text-gold flex items-center justify-center transition-colors cursor-pointer">
-                                    &larr;
-                                </button>
-                                <button type="button" onclick="stepUpdateSlide(1)" aria-label="Next highlight" class="w-7 h-7 rounded-md border border-borderline bg-ivory text-deep hover:border-gold hover:text-gold flex items-center justify-center transition-colors cursor-pointer">
-                                    &rarr;
-                                </button>
                             </div>
                         </div>
 
@@ -691,14 +695,14 @@ button:active:not(:disabled){filter:brightness(.96)}
 
                         <!-- Vision & Mission Cards -->
                         <div class="lg:col-span-5 grid grid-cols-1 gap-4">
-                            <div class="rounded-2xl bg-deep text-ivory p-6 flex flex-col justify-between editorial-card border border-gold/25">
+                            <div class="glazed-vision rounded-2xl bg-deep text-ivory p-6 flex flex-col justify-between editorial-card border border-gold/25">
                                 <div class="space-y-2">
                                     <span class="text-[10px] uppercase tracking-[0.24em] text-gold-light block">01 &middot; Aspiration</span>
                                     <h3 id="home-vision-title" class="font-serif text-2xl font-medium text-ivory">Our Vision</h3>
                                     <p id="home-vision-text" class="text-xs sm:text-sm leading-relaxed text-ivory/80 font-light"></p>
                                 </div>
                             </div>
-                            <div class="rounded-2xl border border-borderline bg-ivory p-6 flex flex-col justify-between editorial-card">
+                            <div class="glazed-mission rounded-2xl border border-borderline bg-ivory p-6 flex flex-col justify-between editorial-card">
                                 <div class="space-y-2">
                                     <span class="text-[10px] uppercase tracking-[0.24em] text-gold-dark block">02 &middot; Purpose</span>
                                     <h3 id="home-mission-title" class="font-serif text-2xl font-medium text-deep">Our Mission</h3>
@@ -733,7 +737,7 @@ button:active:not(:disabled){filter:brightness(.96)}
             <section id="view-about" class="page-view hidden inner-page max-w-6xl xl:max-w-7xl mx-auto px-5 sm:px-8 py-10">
                 <div class="page-masthead"><div class="mast-copy"><span class="mast-kicker">Our institution</span><h2 id="about-heading" class="font-serif">Preserving Sacred Scholarship in Malappuram</h2><span class="mast-line"></span></div><div class="mast-ornament" aria-hidden="true"><span></span><span></span><span></span><b>عِلْم</b></div></div>
                 <div class="about-story"><div class="about-index"><span>01 / About</span><h3>Rooted in<br>knowledge.</h3><span class="story-divider"></span><button type="button" onclick="navigateTo('contact')" class="inner-cta">Get in touch <span aria-hidden="true">↗</span></button></div><div class="about-prose"><p id="about-p1"></p><p id="about-p2"></p></div></div>
-                <div class="purpose-grid"><article class="purpose-card purpose-vision"><span class="purpose-no">01 / Vision</span><h3 id="about-vision-title">Our Vision</h3><p id="about-vision-text"></p></article><article class="purpose-card purpose-mission"><span class="purpose-no">02 / Mission</span><h3 id="about-mission-title">Our Mission</h3><p id="about-mission-text"></p></article></div>
+                <div class="purpose-grid"><article class="purpose-card purpose-vision glazed-vision"><span class="purpose-no">01 / Vision</span><h3 id="about-vision-title">Our Vision</h3><p id="about-vision-text"></p></article><article class="purpose-card purpose-mission glazed-mission"><span class="purpose-no">02 / Mission</span><h3 id="about-mission-title">Our Mission</h3><p id="about-mission-text"></p></article></div>
                 <div class="pillar-section"><div class="section-intro"><span class="inner-kicker">Our foundations</span><h3>Core pillars</h3></div><div id="pillars-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div></div>
             </section>
 
@@ -825,11 +829,22 @@ button:active:not(:disabled){filter:brightness(.96)}
                     </div>
                 </div>
             </section>
-        <section class="page-view hidden portal narrow" id="view-student">
-<form id="studentLogin" class="pbox"><p class="eyebrow">Student portal</p><h2>Student login</h2><p>Enter your register number exactly as issued, including any leading zeros.</p>
-<label>Register number<input type="text" name="register" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="50" placeholder="Enter register number" required></label><label>Password<input type="password" name="password" autocomplete="current-password" required></label>
+        <section class="page-view hidden portal" id="view-student">
+<form id="studentLogin" class="pbox"><p class="eyebrow">Student portal</p><h2>Student login</h2><p>Enter your register number and password. Initial password: date of birth (DDMMYYYY), unless you have changed it.</p>
+<label>Register number<input type="text" name="register" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="50" placeholder="Enter register number" required></label><label>Password<input type="password" name="password" placeholder="Initial DOB: DDMMYYYY" autocomplete="current-password" required></label>
 <button>Sign in</button><output role="status"></output></form>
-<div class="pbox" id="studentHome" hidden><p class="eyebrow">My student portal</p><div id="results"></div><button onclick="toggleStudentSidebar(true)">Notices &amp; study materials</button><button id="leave" class="secondary">Sign out</button></div></section>
+<div id="studentHome" class="student-shell" hidden>
+ <aside class="student-side pbox"><div class="student-identity"><div class="student-avatar"><img id="studentPortrait" alt="Approved profile photo" hidden><span id="studentInitials">S</span></div><div><p class="eyebrow">Student dashboard</p><h2 id="studentName"></h2><p id="studentReg"></p><p id="studentCourse"></p></div></div>
+ <nav class="student-nav" aria-label="Student dashboard"><button id="studentResultsTab" aria-pressed="true">Exam results</button><button id="studentCondonationTab" aria-pressed="false">Condonation</button><button id="studentProblemTab" aria-pressed="false">Problem reporting</button><button id="studentPhotoTab" aria-pressed="false">Profile &amp; photo</button><button type="button" onclick="toggleStudentSidebar(true)">Notices &amp; study materials</button><button id="refreshStudent" class="secondary">Refresh</button><button id="leave" class="secondary">Sign out</button></nav><output id="studentRefreshMsg"></output></aside>
+ <div class="student-main">
+ <section id="studentResultsPanel" class="pbox"><p class="eyebrow">Academic records</p><h2>Exam results</h2><p>Choose any published examination to see your individual subject names, marks, total and percentage.</p><div id="results"></div></section>
+ <section id="studentCondonationPanel" class="pbox" hidden><p class="eyebrow">Academic assistance</p><h2>Condonation</h2><form id="studentCondForm"><p>Register number: <strong id="studentCondReg"></strong></p><p>Name: <strong id="studentCondName"></strong></p><label>Date of birth<input name="dob" type="date" required></label><label>Reason / details<textarea name="reason" required maxlength="1000" rows="4"></textarea></label><button>Submit request</button><output role="status"></output></form></section>
+ <section id="studentProblemPanel" class="pbox" hidden><p class="eyebrow">Student support</p><h2>Report a problem</h2><form id="studentProblemForm"><p>Register number: <strong id="studentProblemReg"></strong></p><label>Describe the problem<textarea name="problem" required maxlength="1000" rows="5"></textarea></label><button>Send report</button><output role="status"></output></form></section>
+ <section id="studentPhotoPanel" class="pbox" hidden><p class="eyebrow">Profile</p><h2>Request a photo change</h2><p>Your current profile photo will remain until an admin approves the new one. Photos are private to you and approved staff.</p><form id="studentPhotoForm"><label>Select a square-friendly portrait<input id="studentPhotoFile" type="file" accept="image/jpeg,image/png,image/webp" required></label><img id="studentPhotoPreview" class="student-photo-preview" alt="Proposed photo" hidden><button>Request approval</button><output role="status"></output></form><hr><h3>Change password</h3><form id="studentPasswordForm"><label>Current password<input type="password" name="oldPassword" autocomplete="current-password" required></label><label>New password (at least 10 characters)<input type="password" name="newPassword" minlength="10" autocomplete="new-password" required></label><label>Confirm password<input type="password" name="confirmPassword" minlength="10" autocomplete="new-password" required></label><button>Change password</button><output role="status"></output></form></section>
+ <section class="pbox student-history"><p class="eyebrow">My requests</p><h3>Request history</h3><div id="studentRequestHistory"></div></section>
+ </div>
+</div>
+</section>
 <section class="page-view hidden portal" id="view-apply"><form class="pbox" id="applyForm" autocomplete="off">
 <p class="eyebrow">Markazul Ulama Dars</p><h2>Application for admission</h2><p>Enter the applicant’s details and a parent or guardian’s contact number. Fields marked optional can be left blank.</p>
 <div class="pfields"><label>Student’s full name<input required name="student" maxlength="100"></label><label>Date of birth<input required type="date" name="dob" min="1900-01-01"></label>
@@ -1757,32 +1772,67 @@ function studentAlias(value){
  if(!/^[a-z0-9][a-z0-9_-]{0,49}$/.test(id))return '';
  return 'reg-'+id+'@students.hadra-aaa89.invalid';
 }
+let currentStudent=null, pendingStudentPhoto='', studentLoginBusy=false;
+const studentViews=['Results','Condonation','Problem','Photo'];
+function selectStudentView(name){
+ for(const n of studentViews){el('student'+n+'Panel').hidden=n!==name;el('student'+n+'Tab').setAttribute('aria-pressed',String(n===name))}
+}
+function drawStudent(record,exams,requests){
+ currentStudent=record||null;el('studentName').textContent=record?.student||'Student';el('studentReg').textContent=record?.reg||'';el('studentCourse').textContent=record?.course||'';
+ const image=el('studentPortrait');const photo=record?.photo;
+ if(typeof photo==='string'&&/^data:image\/jpeg;base64,/.test(photo)){image.src=photo;image.hidden=false;el('studentInitials').hidden=true}else{image.removeAttribute('src');image.hidden=true;el('studentInitials').hidden=false;el('studentInitials').textContent=(record?.student||'Student').split(/\s+/).map(v=>v[0]).slice(0,2).join('')}
+ const box=el('results');box.replaceChildren();
+ if(!record){txt('p','Your student record has not been activated. Contact the office.',box);return}
+ for(const id of ['studentCondReg','studentProblemReg'])el(id).textContent=record.reg||'';
+ el('studentCondName').textContent=record.student||'';
+ let list=[...(exams||[])];if(record.exam&&Array.isArray(record.rows)&&record.rows.length&&!list.some(e=>e.exam===record.exam))list.push({exam:record.exam,rows:record.rows,id:'legacy'});
+ list.sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(a.exam||'').localeCompare(b.exam||''));
+ if(!list.length)txt('p','No exam results published yet.',box);
+ for(const [i,exam] of list.entries()){
+  const details=txt('details','',box);details.open=i===0;details.classList.add('exam-marklist');
+  const rows=Array.isArray(exam.rows)?exam.rows:[];
+  const title=txt('summary','',details);txt('span',(exam.exam||'Exam')+(exam.date?' · '+exam.date:''),title);txt('small',rows.length+' subjects',title);
+  const table=txt('table','',details);const head=txt('thead','',table),body=txt('tbody','',table),foot=txt('tfoot','',table);
+  const line=(parent,cells,tag)=>{const tr=txt('tr','',parent);cells.forEach(c=>txt(tag,c,tr))};
+  line(head,['Subject','Marks','Maximum'],'th');let earned=0,max=0;
+  for(const r of rows){line(body,[r.subject,r.score,r.max],'td');earned+=Number(r.score);max+=Number(r.max)}
+  line(foot,['Total',+earned.toFixed(2),+max.toFixed(2)],'th');
+  if(max>0)txt('p','Percentage · '+(100*earned/max).toFixed(2)+'%',details).classList.add('exam-percentage');
+  if(exam.note)txt('p',exam.note,details).style.whiteSpace='pre-wrap';
+ }
+ if(record.note)txt('p',record.note,box).style.whiteSpace='pre-wrap';
+ const history=el('studentRequestHistory');history.replaceChildren();
+ if(!requests?.length)txt('p','No requests submitted yet.',history);
+ for(const r of (requests||[]).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0))){const card=txt('article','',history);txt('strong',({photo:'Photo change',condonation:'Condonation',problem:'Problem report'})[r.kind]+' · '+r.status,card);if(r.message)txt('p',r.message,card);if(r.reply)txt('p','Office reply: '+r.reply,card)}
+}
+async function refreshStudent(){const snapshot=await service().studentSnapshot();drawStudent(snapshot.record,snapshot.exams,snapshot.requests)}
 const login=el('studentLogin');
 login.onsubmit=e=>{e.preventDefault();action(login,async()=>{
- const alias=studentAlias(login.elements.register.value);
- if(!alias)throw Error('Use letters, digits, hyphens or underscores in your register number.');
- const record=await service().student(alias,login.elements.password.value);
- login.reset();msg(login,'');login.hidden=true;el('studentHome').hidden=false;
- const box=el('results');box.replaceChildren();
- if(!record){txt('h2','Welcome',box);txt('p','Your record has not been published yet.',box);return}
- txt('h2',record.student,box);txt('p',record.reg+' · '+record.course,box);
- if(record.rows.length){
- txt('h3',record.exam,box);const table=txt('table','',box);
- const line=(cells,tag)=>{const tr=txt('tr','',table);cells.forEach(c=>txt(tag,c,tr))};
- line(['Subject','Marks','Maximum'],'th');let earned=0,max=0;
- record.rows.forEach(r=>{line([r.subject,r.score,r.max],'td');earned+=r.score;max+=r.max});
- line(['Total',+earned.toFixed(2),+max.toFixed(2)],'th');
- txt('p','Percentage · '+(100*earned/max).toFixed(2)+'%',box)
- }else txt('p','No marks published yet.',box);
- if(record.note)txt('p',record.note,box).style.whiteSpace='pre-wrap';
+ const alias=studentAlias(login.elements.register.value);if(!alias)throw Error('Enter a valid register number.');
+ await service().student(alias,login.elements.password.value);
+ try{await refreshStudent();if(!currentStudent)throw Error('Account not activated.');}catch(e){await service().logout();throw e}
+ login.reset();msg(login,'');login.hidden=true;el('studentHome').hidden=false;selectStudentView('Results');
 })};
-el('leave').onclick=()=>{el('results').replaceChildren();el('studentHome').hidden=true;login.hidden=false;toggleStudentSidebar(false);window.portalAPI?.logout()};
+el('refreshStudent').onclick=async()=>{try{await refreshStudent();el('studentRefreshMsg').textContent='Updated.'}catch{el('studentRefreshMsg').textContent='Unable to refresh. Sign in again if needed.'}};
+for(const n of studentViews)el('student'+n+'Tab').onclick=()=>selectStudentView(n);
+function clearPrivate(){currentStudent=null;pendingStudentPhoto='';el('results').replaceChildren();el('studentRequestHistory').replaceChildren();el('studentPortrait').removeAttribute('src');el('studentPhotoPreview').removeAttribute('src');el('studentPhotoPreview').hidden=true;el('studentName').textContent='';el('studentReg').textContent='';el('studentCourse').textContent='';el('studentCondReg').textContent='';el('studentCondName').textContent='';el('studentProblemReg').textContent='';for(const id of ['studentPhotoForm','studentCondForm','studentProblemForm','studentPasswordForm']){el(id).reset();msg(el(id),'')}el('studentRefreshMsg').textContent='';el('studentHome').hidden=true;login.hidden=false;login.reset()}
+el('leave').onclick=()=>{clearPrivate();toggleStudentSidebar(false);window.portalAPI?.logout()};
 window.addEventListener('pagehide',()=>el('leave').click());
+window.addEventListener('pageshow',e=>{if(e.persisted)clearPrivate()});
+async function compressStudentPhoto(file){
+ if(!file||!/^image\/(jpeg|png|webp)$/.test(file.type)||file.size>10000000)throw Error('Choose a JPEG, PNG or WebP under 10 MB.');
+ const image=await createImageBitmap(file);try{const c=document.createElement('canvas');c.width=c.height=320;const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,320,320);const size=Math.min(image.width,image.height);ctx.drawImage(image,(image.width-size)/2,(image.height-size)/2,size,size,0,0,320,320);for(const quality of [.83,.68,.5,.35]){const result=c.toDataURL('image/jpeg',quality);if(result.length<=90000)return result}throw Error('Choose a smaller photo.')}finally{image.close()}
+}
+el('studentPhotoFile').onchange=async e=>{const form=el('studentPhotoForm');pendingStudentPhoto='';el('studentPhotoPreview').hidden=true;try{pendingStudentPhoto=await compressStudentPhoto(e.target.files[0]);if(!currentStudent){pendingStudentPhoto='';return}el('studentPhotoPreview').src=pendingStudentPhoto;el('studentPhotoPreview').hidden=false;msg(form,'Preview · submit to request approval.')}catch(e){msg(form,e.message)}};
+el('studentPhotoForm').onsubmit=e=>{e.preventDefault();action(e.target,async()=>{if(!pendingStudentPhoto)throw Error('Choose a photo first.');await service().request({kind:'photo',photo:pendingStudentPhoto});pendingStudentPhoto='';e.target.reset();el('studentPhotoPreview').removeAttribute('src');el('studentPhotoPreview').hidden=true;await refreshStudent();msg(e.target,'Photo request submitted. Your current photo stays until approval.')})};
+el('studentCondForm').onsubmit=e=>{e.preventDefault();action(e.target,async()=>{const f=e.target;await service().request({kind:'condonation',dob:f.elements.dob.value,message:f.elements.reason.value.trim()});f.reset();await refreshStudent();msg(f,'Condonation request sent.')})};
+el('studentProblemForm').onsubmit=e=>{e.preventDefault();action(e.target,async()=>{const f=e.target;await service().request({kind:'problem',message:f.elements.problem.value.trim()});f.reset();await refreshStudent();msg(f,'Problem report sent.')})};
+el('studentPasswordForm').onsubmit=e=>{e.preventDefault();action(e.target,async()=>{const f=e.target;if(f.elements.newPassword.value!==f.elements.confirmPassword.value)throw Error('Passwords do not match.');await service().changePassword(f.elements.oldPassword.value,f.elements.newPassword.value);f.reset();msg(f,'Password updated. Keep it private.')})};
 </script>
 <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInWithEmailAndPassword, signOut, inMemoryPersistence, setPersistence } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, getDocFromServer, serverTimestamp, updateDoc, doc, addDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { getAuth, signInWithEmailAndPassword, signOut, inMemoryPersistence, setPersistence, EmailAuthProvider, reauthenticateWithCredential, updatePassword } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, getDocFromServer, getDocsFromServer, query, where, serverTimestamp, updateDoc, doc, addDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         const MY_FIREBASE_CONFIG = {
             apiKey: "AIzaSyD9SgLP6Mj0lmefZy0BU20sZUoNQWf0jJU",
@@ -1814,10 +1864,15 @@ window.portalAPI={logout,
  catch{throw Error('Application not confirmed. Check your connection or contact the Dars.')}
  },
  async student(email,password){
- try{const {user}=await signInWithEmailAndPassword(auth,email,password);
- const snap=await getDocFromServer(ref('darsStudents',user.uid));return snap.data()}
- catch{await logout();throw Error('Could not sign in. Check your register number and password, or contact the Dars.')}
- }};
+ try{await signInWithEmailAndPassword(auth,email,password)}catch{throw Error('Could not sign in. Check your register number and password.')}
+ },
+ async studentSnapshot(){const user=auth.currentUser;if(!user)throw Error('Sign in again.');const uid=user.uid;
+ const profile=await getDocFromServer(ref('darsStudents',uid));if(!profile.exists())return {record:null,exams:[],requests:[]};
+ const [exams,requests]=await Promise.all([getDocsFromServer(collection(db,'darsStudents',uid,'exams')),getDocsFromServer(query(collection(db,'darsStudentRequests'),where('uid','==',uid)))]);
+ return {record:profile.data(),exams:exams.docs.map(d=>({...d.data(),id:d.id})),requests:requests.docs.map(d=>({...d.data(),id:d.id}))}},
+ async request(data){const user=auth.currentUser;if(!user)throw Error('Sign in again.');await addDoc(collection(db,'darsStudentRequests'),{...data,uid:user.uid,status:'Pending',createdAt:serverTimestamp()})},
+ async changePassword(oldPassword,newPassword){const user=auth.currentUser;if(!user||!user.email)throw Error('Sign in again.');if(newPassword.length<10||newPassword===oldPassword)throw Error('Choose a different password of at least 10 characters.');await reauthenticateWithCredential(user,EmailAuthProvider.credential(user.email,oldPassword));await updatePassword(user,newPassword)}
+ };
                 // Listen live for changes published from admin.html
                 const configRef = doc(db, 'artifacts', appId, 'public', 'data', 'siteConfig', 'main');
                 onSnapshot(
@@ -1861,5 +1916,8 @@ window.portalAPI={logout,
             initFirebase().catch(() => {});
         }
     </script>
+<script>
+(()=>{const stage=document.getElementById('updates-stage');let start=null,suppressUntil=0;stage.addEventListener('pointerdown',e=>{if(!e.isPrimary||e.button!==0)return;start={x:e.clientX,y:e.clientY,id:e.pointerId};pauseUpdatesSlider(true)});stage.addEventListener('pointermove',e=>{if(!start||e.pointerId!==start.id)return;if(Math.abs(e.clientX-start.x)>25&&Math.abs(e.clientX-start.x)>Math.abs(e.clientY-start.y)){try{stage.setPointerCapture(e.pointerId)}catch{}}});stage.addEventListener('pointerup',e=>{if(!start||e.pointerId!==start.id)return;const dx=e.clientX-start.x,dy=e.clientY-start.y;start=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.2){suppressUntil=Date.now()+400;stepUpdateSlide(dx<0?1:-1)}pauseUpdatesSlider(false)});stage.addEventListener('pointercancel',()=>{start=null;pauseUpdatesSlider(false)});stage.addEventListener('pointerleave',()=>{if(start&&!stage.hasPointerCapture(start.id)){start=null;pauseUpdatesSlider(false)}});stage.addEventListener('click',e=>{if(Date.now()<suppressUntil){e.preventDefault();e.stopImmediatePropagation()}},true);stage.tabIndex=0;stage.setAttribute('aria-label','Highlights. Swipe left or right, or use arrow keys.');stage.addEventListener('keydown',e=>{if(e.target!==stage)return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();stepUpdateSlide(e.key==='ArrowLeft'?-1:1)}})})();
+</script>
 </body>
 </html>
