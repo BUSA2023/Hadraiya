@@ -452,7 +452,10 @@ button:active:not(:disabled){filter:brightness(.96)}
 @media(max-width:800px){.student-shell{grid-template-columns:1fr}.student-side.pbox{position:static}.student-nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.student-nav button{padding:10px!important}.student-main .pbox{padding:17px}}
 </style>
 <style>.exam-marklist{margin:12px 0;min-width:0}.exam-marklist summary{cursor:pointer}.exam-marklist summary small{display:block;font-size:11px;font-weight:500;margin-top:4px;color:rgb(var(--c-muted))}.exam-marklist table{width:100%;table-layout:fixed;border-collapse:collapse;margin-top:12px}.exam-marklist th,.exam-marklist td{padding:10px 5px;overflow-wrap:anywhere;border-bottom:1px solid rgb(var(--c-border))}.exam-marklist th:first-child,.exam-marklist td:first-child{width:56%;text-align:left}.exam-marklist td:not(:first-child),.exam-marklist th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}.exam-marklist tfoot{background:rgb(var(--c-parchment));font-weight:700}.exam-percentage{font-weight:700;color:rgb(var(--c-deep));padding:12px 0 0}</style>
-</head>
+<style>
+#student-sidebar-panel [data-resource-panel][hidden]{display:none!important}.resource-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:9px 12px;border-bottom:1px solid rgb(var(--c-border));background:rgb(var(--c-ivory));flex:none}.resource-tabs button{font:600 12px/1.2 system-ui;padding:10px 5px;border-radius:7px;background:rgb(var(--c-parchment));color:rgb(var(--c-deep))}.resource-tabs button[aria-pressed=true]{background:rgb(var(--c-deep));color:rgb(var(--c-ivory))}#studentLogin[hidden],#resumeStudentSession[hidden]{display:none!important}#studentLogin .show-pass{display:flex;align-items:center;gap:8px;margin-bottom:8px}#studentLogin .show-pass input{width:auto;margin:0;accent-color:rgb(var(--c-deep))}#studentLogin .session-help{font-size:12px;line-height:1.5;padding:10px 12px;background:rgb(var(--c-parchment));border-radius:8px}#studentLogin .login-help{font-size:12px}#studentSessionStatus{display:block;color:rgb(var(--c-muted));font:400 11px/1.5 system-ui;margin-top:5px}.student-session{margin-top:15px;padding:10px 12px;border:1px solid rgb(var(--c-border));border-radius:9px;background:rgb(var(--c-parchment)/.6)}.student-session strong{font:600 11px/1.3 system-ui;color:rgb(var(--c-deep))}#studentHome .student-nav button{font-size:13px;min-height:43px}#view-student{min-height:60vh}.exam-marklist summary{display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap}.exam-marklist table{font-variant-numeric:tabular-nums}
+@media(max-width:767px){#studentHome .student-side{position:static;padding:14px}#studentHome .student-nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:12px}#studentHome .student-nav button{padding:10px 11px;font-size:12px;text-align:center}#studentHome .student-nav button:nth-child(5){grid-column:span 2}#studentHome .student-session{margin-top:9px}#studentHome .student-main{gap:12px}}
+</style></head>
 <body class="bg-ivory text-ink font-sans antialiased selection:bg-gold/20 selection:text-ink min-h-screen flex flex-col">
 
     <!-- =========================================================
@@ -485,16 +488,16 @@ button:active:not(:disabled){filter:brightness(.96)}
                 <button type="button" data-nav="gallery" onclick="navigateTo('gallery')" class="nav-btn py-1 text-xs uppercase tracking-[0.18em] text-ink/85 hover:text-gold transition-colors cursor-pointer">Gallery</button>
                 <button type="button" data-nav="contact" onclick="navigateTo('contact')" class="nav-btn py-1 text-xs uppercase tracking-[0.18em] text-ink/85 hover:text-gold transition-colors cursor-pointer">Contact</button>
 <button type="button" data-nav="apply" onclick="navigateTo('apply')" class="nav-btn py-1 text-xs uppercase tracking-[0.18em] text-ink/85 hover:text-gold transition-colors cursor-pointer">Admissions</button>
-                <button type="button" onclick="navigateTo('student')" class="btn-sheen ml-1 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-deep text-ivory text-[11px] uppercase tracking-[0.16em] hover:bg-gold transition-colors shadow-sm cursor-pointer">
+                <button type="button" onclick="navigateTo('student')" data-nav="student" class="btn-sheen ml-1 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-deep text-ivory text-[11px] uppercase tracking-[0.16em] hover:bg-gold transition-colors shadow-sm cursor-pointer">
                     <svg class="w-3.5 h-3.5 text-gold-light" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342" /></svg>
-                    <span>Student Portal</span>
+                    <span class="student-nav-label">Student Portal</span>
                 </button>
             </nav>
 
             <!-- Mobile Buttons -->
             <div class="xl:hidden flex items-center gap-2">
-                <button type="button" onclick="navigateTo('student')" class="px-2.5 py-1.5 rounded-md bg-deep text-ivory text-[10px] uppercase tracking-[0.14em] hover:bg-gold transition-colors cursor-pointer">
-                    Students
+                <button type="button" onclick="navigateTo('student')" data-nav="student" class="px-2.5 py-1.5 rounded-md bg-deep text-ivory text-[10px] uppercase tracking-[0.14em] hover:bg-gold transition-colors cursor-pointer">
+                    <span class="student-mobile-label">Students</span>
                 </button>
                 <button type="button" onclick="toggleMobileMenu()" id="menu-toggle" aria-controls="mobile-menu" aria-expanded="false" aria-label="Toggle Menu" class="p-2 rounded-md border border-borderline text-ink hover:border-gold cursor-pointer">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
@@ -514,7 +517,7 @@ button:active:not(:disabled){filter:brightness(.96)}
             <button type="button" data-nav="gallery" onclick="navigateTo('gallery'); toggleMobileMenu(false);" class="nav-btn block w-full text-left py-2 text-xs uppercase tracking-[0.18em] text-ink/85">Gallery</button>
             <button type="button" data-nav="contact" onclick="navigateTo('contact'); toggleMobileMenu(false);" class="nav-btn block w-full text-left py-2 text-xs uppercase tracking-[0.18em] text-ink/85">Contact</button>
 <button type="button" data-nav="apply" onclick="navigateTo('apply'); toggleMobileMenu(false);" class="nav-btn block w-full text-left py-2 text-xs uppercase tracking-[0.18em] text-ink/85">Admissions</button>
-            <button type="button" onclick="toggleMobileMenu(false); navigateTo('student');" class="mt-2 w-full py-2.5 rounded-md bg-deep text-ivory text-xs uppercase tracking-[0.18em] text-center">Open Student Portal</button>
+            <button type="button" data-nav="student" onclick="toggleMobileMenu(false); navigateTo('student');" class="mt-2 w-full py-2.5 rounded-md bg-deep text-ivory text-xs uppercase tracking-[0.18em] text-center">Open Student Portal</button>
         </div>
     </header>
 
@@ -546,15 +549,16 @@ button:active:not(:disabled){filter:brightness(.96)}
                 </button>
             </div>
 
+            <nav class="resource-tabs" aria-label="Study materials sections"><button type="button" data-resource-view="notices" aria-pressed="true">Notices</button><button type="button" data-resource-view="schedule" aria-pressed="false">Timetable</button><button type="button" data-resource-view="resources" aria-pressed="false">Study materials</button></nav>
             <!-- Sidebar Body -->
-            <div class="flex-1 overflow-y-auto p-6 space-y-6">
+            <div id="resourceBody" class="flex-1 overflow-y-auto p-6 space-y-6">
                 <!-- Welcome Notice -->
                 <div class="p-4 rounded-xl bg-parchment/75 border border-gold/30">
                     <p id="sp-welcome" class="text-xs sm:text-sm leading-relaxed text-ink/85 font-light"></p>
                 </div>
 
                 <!-- Student Notices -->
-                <div class="space-y-2.5">
+                <div data-resource-panel="notices" class="space-y-2.5">
                     <div class="flex items-center gap-2">
                         <span class="w-2 h-2 rounded-full bg-gold"></span>
                         <h3 class="text-[11px] uppercase tracking-[0.2em] text-deep font-semibold">Notices &amp; Exam Alerts</h3>
@@ -563,7 +567,7 @@ button:active:not(:disabled){filter:brightness(.96)}
                 </div>
 
                 <!-- Daily Dars Schedule -->
-                <div class="space-y-2.5">
+                <div data-resource-panel="schedule" hidden class="space-y-2.5">
                     <div class="flex items-center gap-2">
                         <span class="w-2 h-2 rounded-full bg-gold"></span>
                         <h3 class="text-[11px] uppercase tracking-[0.2em] text-deep font-semibold">Daily Dars Schedule</h3>
@@ -572,7 +576,7 @@ button:active:not(:disabled){filter:brightness(.96)}
                 </div>
 
                 <!-- Study Resources -->
-                <div class="space-y-2.5">
+                <div data-resource-panel="resources" hidden class="space-y-2.5">
                     <div class="flex items-center gap-2">
                         <span class="w-2 h-2 rounded-full bg-gold"></span>
                         <h3 class="text-[11px] uppercase tracking-[0.2em] text-deep font-semibold">Study Resources &amp; Materials</h3>
@@ -831,13 +835,13 @@ button:active:not(:disabled){filter:brightness(.96)}
             </section>
         <section class="page-view hidden portal" id="view-student">
 <form id="studentLogin" class="pbox"><p class="eyebrow">Student portal</p><h2>Student login</h2><p>Enter your register number and password. Initial password: date of birth (DDMMYYYY), unless you have changed it.</p>
-<label>Register number<input type="text" name="register" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="50" placeholder="Enter register number" required></label><label>Password<input type="password" name="password" placeholder="Initial DOB: DDMMYYYY" autocomplete="current-password" required></label>
-<button>Sign in</button><output role="status"></output></form>
+<label>Register number<input type="text" name="register" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="50" placeholder="Enter register number" required></label><label>Password<input type="password" name="password" placeholder="Initial DOB: DDMMYYYY" autocomplete="current-password" required></label><label class="show-pass"><input type="checkbox" id="showStudentPassword"> Show password</label><p class="session-help">Stay signed in while using this browser tab. For privacy, the portal signs out after 30 minutes of inactivity or 8 hours total.</p>
+<button>Sign in</button><button type="button" id="resumeStudentSession" hidden>Retry existing session</button><output role="status"></output><p class="login-help">Forgot your password? Contact the Dars office.</p></form>
 <div id="studentHome" class="student-shell" hidden>
  <aside class="student-side pbox"><div class="student-identity"><div class="student-avatar"><img id="studentPortrait" alt="Approved profile photo" hidden><span id="studentInitials">S</span></div><div><p class="eyebrow">Student dashboard</p><h2 id="studentName"></h2><p id="studentReg"></p><p id="studentCourse"></p></div></div>
- <nav class="student-nav" aria-label="Student dashboard"><button id="studentResultsTab" aria-pressed="true">Exam results</button><button id="studentCondonationTab" aria-pressed="false">Condonation</button><button id="studentProblemTab" aria-pressed="false">Problem reporting</button><button id="studentPhotoTab" aria-pressed="false">Profile &amp; photo</button><button type="button" onclick="toggleStudentSidebar(true)">Notices &amp; study materials</button><button id="refreshStudent" class="secondary">Refresh</button><button id="leave" class="secondary">Sign out</button></nav><output id="studentRefreshMsg"></output></aside>
+ <nav class="student-nav" aria-label="Student dashboard"><button id="studentResultsTab" aria-pressed="true">Exam results</button><button id="studentCondonationTab" aria-pressed="false">Condonation</button><button id="studentProblemTab" aria-pressed="false">Problem reporting</button><button id="studentPhotoTab" aria-pressed="false">Profile &amp; photo</button><button type="button" onclick="toggleStudentSidebar(true)">Notices &amp; study materials</button><button id="refreshStudent" class="secondary">Refresh</button><button id="leave" class="secondary">Sign out</button></nav><div class="student-session"><strong>Session status</strong><span id="studentSessionStatus" role="status">Checking…</span></div><output id="studentRefreshMsg"></output></aside>
  <div class="student-main">
- <section id="studentResultsPanel" class="pbox"><p class="eyebrow">Academic records</p><h2>Exam results</h2><p>Choose any published examination to see your individual subject names, marks, total and percentage.</p><div id="results"></div></section>
+ <section id="studentResultsPanel" class="pbox"><p class="eyebrow">Academic records</p><h2>Exam results</h2><p id="studentResultCount">Your published examinations</p><div id="results"></div></section>
  <section id="studentCondonationPanel" class="pbox" hidden><p class="eyebrow">Academic assistance</p><h2>Condonation</h2><form id="studentCondForm"><p>Register number: <strong id="studentCondReg"></strong></p><p>Name: <strong id="studentCondName"></strong></p><label>Date of birth<input name="dob" type="date" required></label><label>Reason / details<textarea name="reason" required maxlength="1000" rows="4"></textarea></label><button>Submit request</button><output role="status"></output></form></section>
  <section id="studentProblemPanel" class="pbox" hidden><p class="eyebrow">Student support</p><h2>Report a problem</h2><form id="studentProblemForm"><p>Register number: <strong id="studentProblemReg"></strong></p><label>Describe the problem<textarea name="problem" required maxlength="1000" rows="5"></textarea></label><button>Send report</button><output role="status"></output></form></section>
  <section id="studentPhotoPanel" class="pbox" hidden><p class="eyebrow">Profile</p><h2>Request a photo change</h2><p>Your current profile photo will remain until an admin approves the new one. Photos are private to you and approved staff.</p><form id="studentPhotoForm"><label>Select a square-friendly portrait<input id="studentPhotoFile" type="file" accept="image/jpeg,image/png,image/webp" required></label><img id="studentPhotoPreview" class="student-photo-preview" alt="Proposed photo" hidden><button>Request approval</button><output role="status"></output></form><hr><h3>Change password</h3><form id="studentPasswordForm"><label>Current password<input type="password" name="oldPassword" autocomplete="current-password" required></label><label>New password (at least 10 characters)<input type="password" name="newPassword" minlength="10" autocomplete="new-password" required></label><label>Confirm password<input type="password" name="confirmPassword" minlength="10" autocomplete="new-password" required></label><button>Change password</button><output role="status"></output></form></section>
@@ -1149,6 +1153,7 @@ button:active:not(:disabled){filter:brightness(.96)}
         // =========================================================
         // STUDENT PORTAL SIDEBAR CONTROL
         // =========================================================
+        document.addEventListener('DOMContentLoaded',()=>document.querySelectorAll('[data-resource-view]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-resource-view]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));document.querySelectorAll('[data-resource-panel]').forEach(x=>x.hidden=x.dataset.resourcePanel!==b.dataset.resourceView);document.getElementById('resourceBody').scrollTop=0}));
         let studentSidebarTimer;
         function toggleStudentSidebar(open) {
             const wrapper = document.getElementById('student-sidebar-wrapper');
@@ -1237,7 +1242,9 @@ button:active:not(:disabled){filter:brightness(.96)}
         // =========================================================
         // PUBLIC NAVIGATION & MODALS
         // =========================================================
-        function navigateTo(viewId) {
+        function navigateTo(viewId,historyMode='push') {
+            if(!document.getElementById('view-'+viewId))viewId='home';
+            if(historyMode!=='none'&&location.hash!=='#'+viewId){if(historyMode==='replace')history.replaceState(null,'','#'+viewId);else history.pushState(null,'','#'+viewId)}
             document.querySelectorAll('.page-view').forEach(sec => {
                 sec.classList.add('hidden');
                 sec.classList.remove('view-enter');
@@ -1248,7 +1255,7 @@ button:active:not(:disabled){filter:brightness(.96)}
                 void target.offsetWidth;
                 target.classList.add('view-enter');
             }
-            document.querySelectorAll('.nav-btn').forEach(btn => {
+            document.querySelectorAll('.nav-btn,[data-nav=student]').forEach(btn => {
                 btn.classList.toggle('active', btn.dataset.nav === viewId);
                 if(btn.dataset.nav===viewId)btn.setAttribute('aria-current','page');else btn.removeAttribute('aria-current');
             });
@@ -1256,6 +1263,8 @@ button:active:not(:disabled){filter:brightness(.96)}
             window.scrollTo({top:0,behavior:'instant'});
         }
 
+        document.addEventListener('DOMContentLoaded',()=>{const page=location.hash.slice(1);if(page&&document.getElementById('view-'+page))navigateTo(page,'none')});
+        const restorePublicView=()=>navigateTo(location.hash.slice(1)||'home','none');window.addEventListener('popstate',restorePublicView);window.addEventListener('hashchange',restorePublicView);
         let menuCloseTimer;
         function toggleMobileMenu(forceState) {
             const menu=document.getElementById('mobile-menu'), toggle=document.getElementById('menu-toggle');
@@ -1775,6 +1784,7 @@ function studentAlias(value){
 let currentStudent=null, pendingStudentPhoto='', studentLoginBusy=false;
 const studentViews=['Results','Condonation','Problem','Photo'];
 function selectStudentView(name){
+ if(!studentViews.includes(name))name='Results';try{sessionStorage.setItem('mud-student-view',name)}catch{}
  for(const n of studentViews){el('student'+n+'Panel').hidden=n!==name;el('student'+n+'Tab').setAttribute('aria-pressed',String(n===name))}
 }
 function drawStudent(record,exams,requests){
@@ -1787,7 +1797,7 @@ function drawStudent(record,exams,requests){
  el('studentCondName').textContent=record.student||'';
  let list=[...(exams||[])];if(record.exam&&Array.isArray(record.rows)&&record.rows.length&&!list.some(e=>e.exam===record.exam))list.push({exam:record.exam,rows:record.rows,id:'legacy'});
  list.sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(a.exam||'').localeCompare(b.exam||''));
- if(!list.length)txt('p','No exam results published yet.',box);
+ el('studentResultCount').textContent=list.length?list.length+' published examination'+(list.length===1?'':'s'):'No examinations published yet';if(!list.length)txt('p','Your results will appear here when they are published.',box);
  for(const [i,exam] of list.entries()){
   const details=txt('details','',box);details.open=i===0;details.classList.add('exam-marklist');
   const rows=Array.isArray(exam.rows)?exam.rows:[];
@@ -1805,20 +1815,45 @@ function drawStudent(record,exams,requests){
  if(!requests?.length)txt('p','No requests submitted yet.',history);
  for(const r of (requests||[]).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0))){const card=txt('article','',history);txt('strong',({photo:'Photo change',condonation:'Condonation',problem:'Problem report'})[r.kind]+' · '+r.status,card);if(r.message)txt('p',r.message,card);if(r.reply)txt('p','Office reply: '+r.reply,card)}
 }
-async function refreshStudent(){const snapshot=await service().studentSnapshot();if(!snapshot.record||snapshot.record.archived)throw Error('Student account is not active. Contact the office.');drawStudent(snapshot.record,snapshot.exams,snapshot.requests)}
+const STUDENT_SESSION_KEY='mud-session-v2',STUDENT_IDLE_MS=30*60*1000,STUDENT_MAX_MS=8*60*60*1000;
+let studentSession=null,sessionEnding=false,sessionRestoring=false,sessionLastTick=0;
+function readSession(){try{const x=JSON.parse(sessionStorage.getItem(STUDENT_SESSION_KEY)||'null');return x&&typeof x.uid==='string'&&Number.isFinite(x.start)&&Number.isFinite(x.last)&&x.last>=x.start?x:null}catch{return null}}
+function writeSession(){try{if(studentSession)sessionStorage.setItem(STUDENT_SESSION_KEY,JSON.stringify(studentSession));else sessionStorage.removeItem(STUDENT_SESSION_KEY)}catch{}}
+function sessionRemaining(now=Date.now()){return studentSession?Math.min(studentSession.start+STUDENT_MAX_MS-now,studentSession.last+STUDENT_IDLE_MS-now):0}
+function sessionExpired(now=Date.now()){return !studentSession||now<studentSession.start||sessionRemaining(now)<=0}
+function updateSessionLabel(){if(!studentSession)return;const now=Date.now(),elapsed=Math.max(0,Math.floor((now-studentSession.start)/60000)),left=Math.max(0,Math.ceil(sessionRemaining(now)/60000));el('studentSessionStatus').textContent='Signed in '+(elapsed>=60?Math.floor(elapsed/60)+'h '+elapsed%60+'m':elapsed+' min')+' · '+left+' min until auto sign-out';}
+function startStudentSession(uid){const now=Date.now();studentSession={uid,start:now,last:now};writeSession();updateSessionLabel()}
+function clearSession(){studentSession=null;writeSession();try{sessionStorage.removeItem('mud-student-view')}catch{}}
+async function endStudentSession(message='Signed out.'){if(sessionEnding)return;sessionEnding=true;clearSession();clearPrivate();toggleStudentSidebar(false);try{await service().logout()}catch{}finally{msg(login,message);sessionEnding=false}}
+function touchStudentSession(){if(!studentSession||sessionEnding)return;if(sessionExpired()){endStudentSession('Session expired. Please sign in again.');return}const now=Date.now();if(now-studentSession.last>=1000){studentSession.last=now;writeSession()}updateSessionLabel()}
+function checkStudentSession(){if(studentSession){if(sessionExpired())endStudentSession('Session expired. Please sign in again.');else updateSessionLabel()}}
+for(const ev of ['pointerdown','keydown','input','touchstart'])document.addEventListener(ev,touchStudentSession,{passive:true});
+setInterval(checkStudentSession,10000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkStudentSession()});
+async function refreshStudent(){if(sessionExpired())throw Error('Session expired. Please sign in again.');const snapshot=await service().studentSnapshot();if(sessionExpired()||!studentSession)throw Error('Session expired. Please sign in again.');if(!snapshot.record||snapshot.record.archived)throw Error('Student account is not active. Contact the office.');drawStudent(snapshot.record,snapshot.exams,snapshot.requests)}
 const login=el('studentLogin');
-login.onsubmit=e=>{e.preventDefault();action(login,async()=>{
- const alias=studentAlias(login.elements.register.value);if(!alias)throw Error('Enter a valid register number.');
- await service().student(alias,login.elements.password.value);
- try{await refreshStudent();if(!currentStudent)throw Error('Account not activated.');}catch(e){await service().logout();if(e.code==='permission-denied')throw Error('Student account is not active. Contact the office.');throw e}
- login.reset();msg(login,'');login.hidden=true;el('studentHome').hidden=false;selectStudentView('Results');
+el('showStudentPassword').onchange=e=>login.elements.password.type=e.target.checked?'text':'password';
+function showStudentHome(restore=false){el('resumeStudentSession').hidden=true;document.querySelectorAll('.student-nav-label').forEach(x=>x.textContent='My dashboard');document.querySelectorAll('.student-mobile-label').forEach(x=>x.textContent='Dashboard');let view='Results';if(restore)try{view=sessionStorage.getItem('mud-student-view')||'Results'}catch{}login.reset();login.elements.password.type='password';msg(login,'');login.hidden=true;el('studentHome').hidden=false;selectStudentView(view);updateSessionLabel()}
+login.onsubmit=e=>{e.preventDefault();if(studentLoginBusy||sessionRestoring)return;studentLoginBusy=true;action(login,async()=>{
+ try{const alias=studentAlias(login.elements.register.value);if(!alias)throw Error('Enter a valid register number.');
+ const user=await service().student(alias,login.elements.password.value);startStudentSession(user.uid);
+ try{await refreshStudent();showStudentHome()}catch(e){await endStudentSession(e.code==='permission-denied'?'Student account is not active. Contact the office.':e.message);throw e}
+ }finally{studentLoginBusy=false}
 })};
-el('refreshStudent').onclick=async()=>{try{await refreshStudent();el('studentRefreshMsg').textContent='Updated.'}catch(e){if(e.code==='permission-denied'||/not active/i.test(e.message)){clearPrivate();await service().logout();msg(login,'Student account is not active. Contact the office.');}else el('studentRefreshMsg').textContent='Unable to refresh. Sign in again if needed.'}};
+async function restoreStudentSession(uid){if(studentLoginBusy||sessionEnding||sessionRestoring)return;sessionRestoring=true;
+ const button=login.querySelector('button');button.disabled=true;msg(login,'Restoring your session…');
+ try{const saved=readSession();if(!saved||saved.uid!==uid){await endStudentSession('Please sign in.');return}
+ studentSession=saved;if(sessionExpired()){await endStudentSession('Session expired. Please sign in again.');return}
+ await refreshStudent();showStudentHome(true);
+ }catch(e){if(e.code==='permission-denied'||/not active|session expired/i.test(e.message))await endStudentSession(e.code==='permission-denied'?'Student account is not active. Contact the office.':e.message);else{clearPrivate();el('resumeStudentSession').hidden=false;msg(login,'Your session is still signed in. Reconnect and retry.')}}
+ finally{button.disabled=false;sessionRestoring=false}
+}
+el('resumeStudentSession').onclick=()=>{if(studentSession)restoreStudentSession(studentSession.uid)};
+window.handleStudentAuthState=uid=>{if(studentLoginBusy||sessionEnding)return;if(uid)restoreStudentSession(uid);else{clearSession();clearPrivate()}};
+el('refreshStudent').onclick=async()=>{try{await refreshStudent();el('studentRefreshMsg').textContent='Updated.'}catch(e){if(e.code==='permission-denied'||/not active|session expired/i.test(e.message))await endStudentSession(e.code==='permission-denied'?'Student account is not active. Contact the office.':e.message);else el('studentRefreshMsg').textContent='Unable to refresh. Check your connection.'}};
 for(const n of studentViews)el('student'+n+'Tab').onclick=()=>selectStudentView(n);
-function clearPrivate(){currentStudent=null;pendingStudentPhoto='';el('results').replaceChildren();el('studentRequestHistory').replaceChildren();el('studentPortrait').removeAttribute('src');el('studentPhotoPreview').removeAttribute('src');el('studentPhotoPreview').hidden=true;el('studentName').textContent='';el('studentReg').textContent='';el('studentCourse').textContent='';el('studentCondReg').textContent='';el('studentCondName').textContent='';el('studentProblemReg').textContent='';for(const id of ['studentPhotoForm','studentCondForm','studentProblemForm','studentPasswordForm']){el(id).reset();msg(el(id),'')}el('studentRefreshMsg').textContent='';el('studentHome').hidden=true;login.hidden=false;login.reset()}
-el('leave').onclick=()=>{clearPrivate();toggleStudentSidebar(false);window.portalAPI?.logout()};
-window.addEventListener('pagehide',()=>el('leave').click());
-window.addEventListener('pageshow',e=>{if(e.persisted)clearPrivate()});
+function clearPrivate(){el('resumeStudentSession').hidden=true;document.querySelectorAll('.student-nav-label').forEach(x=>x.textContent='Student Portal');document.querySelectorAll('.student-mobile-label').forEach(x=>x.textContent='Students');currentStudent=null;pendingStudentPhoto='';el('results').replaceChildren();el('studentRequestHistory').replaceChildren();el('studentPortrait').removeAttribute('src');el('studentPortrait').hidden=true;el('studentPhotoPreview').removeAttribute('src');el('studentPhotoPreview').hidden=true;el('studentName').textContent='';el('studentReg').textContent='';el('studentCourse').textContent='';el('studentCondReg').textContent='';el('studentCondName').textContent='';el('studentProblemReg').textContent='';for(const id of ['studentPhotoForm','studentCondForm','studentProblemForm','studentPasswordForm']){el(id).reset();msg(el(id),'')}el('studentRefreshMsg').textContent='';el('studentSessionStatus').textContent='';el('studentHome').hidden=true;login.hidden=false;login.reset();login.elements.password.type='password'}
+el('leave').onclick=()=>endStudentSession();
+window.addEventListener('pageshow',e=>{if(e.persisted){checkStudentSession();if(studentSession&&!sessionEnding)refreshStudent().catch(err=>{if(err.code==='permission-denied'||/not active/i.test(err.message))endStudentSession('Student account is not active. Contact the office.')})}});
 async function compressStudentPhoto(file){
  if(!file||!/^image\/(jpeg|png|webp)$/.test(file.type)||file.size>10000000)throw Error('Choose a JPEG, PNG or WebP under 10 MB.');
  const image=await createImageBitmap(file);try{const c=document.createElement('canvas');c.width=c.height=320;const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,320,320);const size=Math.min(image.width,image.height);ctx.drawImage(image,(image.width-size)/2,(image.height-size)/2,size,size,0,0,320,320);for(const quality of [.83,.68,.5,.35]){const result=c.toDataURL('image/jpeg',quality);if(result.length<=90000)return result}throw Error('Choose a smaller photo.')}finally{image.close()}
@@ -1831,7 +1866,7 @@ el('studentPasswordForm').onsubmit=e=>{e.preventDefault();action(e.target,async(
 </script>
 <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInWithEmailAndPassword, signOut, inMemoryPersistence, setPersistence, EmailAuthProvider, reauthenticateWithCredential, updatePassword } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getAuth, signInWithEmailAndPassword, signOut, browserSessionPersistence, setPersistence, onAuthStateChanged, EmailAuthProvider, reauthenticateWithCredential, updatePassword } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { getFirestore, getDocFromServer, getDocsFromServer, query, where, serverTimestamp, updateDoc, doc, addDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         const MY_FIREBASE_CONFIG = {
@@ -1854,7 +1889,7 @@ el('studentPasswordForm').onsubmit=e=>{e.preventDefault();action(e.target,async(
 
 
 const auth=getAuth(app);
-await setPersistence(auth,inMemoryPersistence);
+await setPersistence(auth,browserSessionPersistence);
 const ref=(group,id)=>doc(db,group,id);
 const logout=()=>signOut(auth);
 
@@ -1864,7 +1899,7 @@ window.portalAPI={logout,
  catch{throw Error('Application not confirmed. Check your connection or contact the Dars.')}
  },
  async student(email,password){
- try{await signInWithEmailAndPassword(auth,email,password)}catch{throw Error('Could not sign in. Check your register number and password.')}
+ try{const {user}=await signInWithEmailAndPassword(auth,email,password);return {uid:user.uid}}catch(e){const errors={'auth/operation-not-allowed':'Student password sign-in is not enabled. Contact the office.','auth/user-disabled':'This account has been disabled. Contact the office.','auth/network-request-failed':'Connection failed. Check your internet and retry.','auth/too-many-requests':'Too many attempts. Wait a while before retrying.'};throw Error(errors[e.code]||'Could not sign in. Check your register number and password. If needed, ask the office to reset your login.')}
  },
  async studentSnapshot(){const user=auth.currentUser;if(!user)throw Error('Sign in again.');const uid=user.uid;
  const profile=await getDocFromServer(ref('darsStudents',uid));if(!profile.exists()||profile.data().archived)return {record:null,exams:[],requests:[]};
@@ -1873,6 +1908,7 @@ window.portalAPI={logout,
  async request(data){const user=auth.currentUser;if(!user)throw Error('Sign in again.');await addDoc(collection(db,'darsStudentRequests'),{...data,uid:user.uid,status:'Pending',createdAt:serverTimestamp()})},
  async changePassword(oldPassword,newPassword){const user=auth.currentUser;if(!user||!user.email)throw Error('Sign in again.');if(newPassword.length<10||newPassword===oldPassword)throw Error('Choose a different password of at least 10 characters.');await reauthenticateWithCredential(user,EmailAuthProvider.credential(user.email,oldPassword));await updatePassword(user,newPassword)}
  };
+ onAuthStateChanged(auth,user=>window.handleStudentAuthState?.(user?.uid||null));
                 // Listen live for changes published from admin.html
                 const configRef = doc(db, 'artifacts', appId, 'public', 'data', 'siteConfig', 'main');
                 onSnapshot(
